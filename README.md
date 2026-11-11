@@ -13,6 +13,8 @@ hand-category odds by the river. It is a modern rewrite of a 2009 WinForms app (
 
 ## Using the app
 
+The window opens at about 85% of the screen (16:10) and can be resized freely.
+
 Click a slot to select it, then click a deck card to place it there; the selection moves on to the next empty slot
 (You 1, You 2, Known 1, Known 2 if the known hand is on, Flop 1–3, Turn, River, wrapping). Clicking a used deck card
 selects the slot holding it. Hovering a filled slot shows a ✕ that clears it.

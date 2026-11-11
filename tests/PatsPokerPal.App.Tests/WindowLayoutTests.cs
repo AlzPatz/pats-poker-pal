@@ -45,16 +45,45 @@ public class WindowLayoutTests
     }
 
     [Theory]
-    [InlineData(2560, 1440, 1280, 800)] // fits
-    [InlineData(1440, 900, 1280, 800)] // 900 − 64 = 836 ≥ 800
-    [InlineData(1280, 864, 1280, 800)] // exactly fits
-    [InlineData(1280, 800, 1177, 736)] // k = 736/800 = 0.92
-    [InlineData(1366, 768, 1152, 720)] // k = 0.88 → 1126×704, clamped to the minimum
+    [InlineData(2880, 1800, 2360, 1475)] // h: 0.85 × 1736 = 1475.6 → 1475, w = 1475 × 1.6
+    [InlineData(1920, 1080, 1380, 863)] // h: 0.85 × 1016 = 863.6 → 863, w = 1380.8 → 1380
+    [InlineData(2560, 1440, 1870, 1169)] // h: 0.85 × 1376 = 1169.6 → 1169, w = 1870.4 → 1870
+    [InlineData(3840, 1080, 1380, 863)] // ultrawide: height bound
+    [InlineData(1440, 900, 1152, 720)] // 0.85 × 836 = 710.6 < 720, clamped to the minimum
+    [InlineData(1366, 768, 1152, 720)] // smaller than the minimum
+    [InlineData(1280, 800, 1152, 720)] // smaller than the minimum
     [InlineData(0, 0, 1280, 800)] // unknown → default
-    public void Default_size_is_1280x800_or_the_largest_whole_size_that_fits(int uw, int uh, int w, int h)
+    public void DefaultSize_is_the_largest_16x10_size_in_85_percent_of_the_screen(int uw, int uh, int w, int h)
     {
         var (dw, dh) = WindowLayout.DefaultSize(uw, uh);
         Assert.Equal(w, dw);
         Assert.Equal(h, dh);
+        Assert.True(Math.Abs(dw - dh * 1.6) <= 1.0, $"{dw}×{dh} is not 16:10 within 1px");
+    }
+
+    [Fact]
+    public void DefaultSize_on_a_2880x1800_panel_fills_about_85_percent_of_the_height()
+    {
+        var (w, h) = WindowLayout.DefaultSize(2880, 1800);
+        double available = 1800 - WindowLayout.TitleBarAllowance;
+        Assert.True(Math.Abs(w - h * 1.6) <= 1.0, $"{w}×{h} is not 16:10 within 1px");
+        Assert.True(h <= 0.85 * available, $"height {h} exceeds 85% of {available}");
+        Assert.True(h > 0.80 * available, $"height {h} is not above 80% of {available}");
+    }
+
+    [Fact]
+    public void DefaultSize_on_a_1920x1080_monitor_is_larger_than_1280x800()
+    {
+        var (w, h) = WindowLayout.DefaultSize(1920, 1080);
+        Assert.True(Math.Abs(w - h * 1.6) <= 1.0, $"{w}×{h} is not 16:10 within 1px");
+        Assert.True(w > WindowLayout.VirtualWidth && h > WindowLayout.VirtualHeight, $"{w}×{h} is not larger than 1280×800");
+    }
+
+    [Theory]
+    [InlineData(1024, 768)]
+    [InlineData(800, 600)]
+    public void DefaultSize_on_a_screen_smaller_than_the_minimum_is_the_minimum(int uw, int uh)
+    {
+        Assert.Equal((WindowLayout.MinWidth, WindowLayout.MinHeight), WindowLayout.DefaultSize(uw, uh));
     }
 }

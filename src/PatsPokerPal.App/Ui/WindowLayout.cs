@@ -47,9 +47,13 @@ public static class WindowLayout
         return new WindowFit(s, (width - VirtualWidth * s) / 2f, (height - VirtualHeight * s) / 2f);
     }
 
+    /// <summary>Share of the usable monitor area the default window fills on each axis.</summary>
+    public const double ScreenFraction = 0.85;
+
     /// <summary>
-    /// 1280×800 when it fits the usable monitor area (less the title bar allowance), otherwise the largest whole
-    /// size of the same shape that fits, never below the 1152×720 minimum. Unknown or bad bounds give 1280×800.
+    /// The largest 16:10 size that fits <see cref="ScreenFraction"/> of the usable width and of the usable height
+    /// less the title bar allowance, rounded down, never below the 1152×720 minimum. It depends only on the bounds
+    /// (no DPI query), so a HiDPI panel reported in physical pixels opens big. Unknown or bad bounds give 1280×800.
     /// </summary>
     public static (int Width, int Height) DefaultSize(int usableWidth, int usableHeight)
     {
@@ -59,14 +63,17 @@ public static class WindowLayout
             return (VirtualWidth, VirtualHeight);
         }
 
-        if (usableWidth >= VirtualWidth && availableHeight >= VirtualHeight)
+        double k = Math.Min(
+            ScreenFraction * usableWidth / VirtualWidth,
+            ScreenFraction * availableHeight / VirtualHeight);
+        // Width comes from the rounded height so the shape stays 16:10 within a pixel.
+        int h = (int)Math.Floor(VirtualHeight * k);
+        int w = h * VirtualWidth / VirtualHeight;
+        if (w < MinWidth || h < MinHeight)
         {
-            return (VirtualWidth, VirtualHeight);
+            return (MinWidth, MinHeight);
         }
 
-        double k = Math.Min(usableWidth / (double)VirtualWidth, availableHeight / (double)VirtualHeight);
-        int w = (int)Math.Floor(VirtualWidth * k);
-        int h = (int)Math.Floor(VirtualHeight * k);
-        return (Math.Max(w, MinWidth), Math.Max(h, MinHeight));
+        return (w, h);
     }
 }
