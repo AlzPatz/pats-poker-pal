@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using PatsPokerPal.App.Ui;
 using PatsPokerPal.Engine;
 
@@ -232,8 +233,70 @@ public class SceneBuilderTests
     {
         var ops = Build(BuiltStates.Get('c'));
         // You: 100% Pair.
-        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "100.00" && t.Style == Theme.CellValueTop && t.Colour == Theme.You);
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "100.0" && t.Style == Theme.CellValueTop && t.Colour == Theme.You);
         Assert.Contains(ops.OfType<RoundedRectOp>(), o => o.Colour == Theme.You.WithAlpha(0.12f));
         Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "Pair" && t.Style == Theme.LikelyValue && t.Colour == Theme.You);
+    }
+
+    private static bool IsPercentStyle(TextStyle s) =>
+        s == Theme.Headline || s == Theme.Secondary || s == Theme.Margin || s == Theme.Legend
+        || s == Theme.CellValue || s == Theme.CellValueTop;
+
+    [Theory]
+    [InlineData('a')]
+    [InlineData('b')]
+    [InlineData('c')]
+    [InlineData('d')]
+    [InlineData('e')]
+    [InlineData('f')]
+    public void No_percentage_text_has_two_decimals(char state)
+    {
+        var percentTexts = Build(BuiltStates.Get(state)).OfType<TextOp>().Where(t => IsPercentStyle(t.Style)).ToList();
+        Assert.DoesNotContain(percentTexts, t => Regex.IsMatch(t.Text, @"\d\.\d\d"));
+        if (state != 'f') // f is blocked: no odds, so no percentages to see
+        {
+            Assert.Contains(percentTexts, t => Regex.IsMatch(t.Text, @"^\d+\.\d%$"));
+        }
+    }
+
+    [Fact]
+    public void Exact_part_done_run_is_dimmed_with_progress_and_elapsed()
+    {
+        var done = BuiltStates.Get('d'); // heads-up, exact over 990 runouts
+        var vm = done with { RunState = RunState.Running, Odds = done.Odds! with { IsComplete = false, Hands = 495 } };
+        var texts = Build(vm).OfType<TextOp>().ToList();
+
+        // Heads-up draws two big blocks (you and the known hand): both headline values are dimmed.
+        var headlines = texts.Where(t => t.Style == Theme.Headline).ToList();
+        Assert.Equal(2, headlines.Count);
+        Assert.All(headlines, t => Assert.Equal(Theme.Text3, t.Colour));
+        Assert.DoesNotContain(texts, t => t.Text.StartsWith('±'));
+        Assert.Contains(texts, t => t.Style == Theme.Margin && t.Text == "50%");
+        Assert.Contains(texts, t => t.Text == "Elapsed");
+        Assert.DoesNotContain(texts, t => t.Text == "Finished in");
+        Assert.Contains(texts, t => t.Text == "Runouts enumerated");
+        Assert.Contains(texts, t => t.Text == "495 / 990");
+        Assert.Contains(texts, t => t.Text == "Exact");
+        Assert.Contains(texts, t => t.Text == "Enumerating");
+        Assert.Contains(texts, t => t.Text == "■ Stop");
+        var legend = texts.Where(t => t.Style == Theme.Legend).ToList();
+        Assert.NotEmpty(legend);
+        Assert.All(legend, t => Assert.Equal(Theme.Text3, t.Colour));
+    }
+
+    [Fact]
+    public void Exact_complete_run_shows_the_finished_look()
+    {
+        var texts = Build(BuiltStates.Get('d')).OfType<TextOp>().ToList();
+
+        var headlines = texts.Where(t => t.Style == Theme.Headline).ToList();
+        Assert.Equal(2, headlines.Count);
+        Assert.All(headlines, t => Assert.Equal(Theme.Text, t.Colour));
+        Assert.Contains(texts, t => t.Style == Theme.Margin && t.Text == "±0");
+        Assert.Contains(texts, t => t.Text == "Finished in");
+        Assert.DoesNotContain(texts, t => t.Text == "Elapsed");
+        Assert.Contains(texts, t => t.Text == "Exact · finished");
+        Assert.DoesNotContain(texts, t => t.Text.Contains(" / ", StringComparison.Ordinal));
+        Assert.All(texts.Where(t => t.Style == Theme.Legend), t => Assert.Equal(Theme.Text2, t.Colour));
     }
 }

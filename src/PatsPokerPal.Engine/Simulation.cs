@@ -272,7 +272,10 @@ internal sealed class Simulation
             ? OddsSnapshot.Outcome(t.Hands, t.TeamWin, t.TeamTie, t.TeamLose, t.TeamEquitySum, t.TeamEquitySumSq, exact)
             : null;
 
-        return new OddsSnapshot(t.Hands, handsPerSecond, exact, complete, _setup.Mode, player, second, opponents, team);
+        return new OddsSnapshot(t.Hands, handsPerSecond, exact, complete, _setup.Mode, player, second, opponents, team)
+        {
+            DealCount = DealCount,
+        };
     }
 
     private OddsSnapshot RangeSnapshot()
@@ -318,6 +321,7 @@ internal sealed class Simulation
         return new OddsSnapshot(t.Hands, handsPerSecond, exact, complete, _setup.Mode, player, second, opponents, team)
         {
             RangeFallbackPercent = fallbackPercent,
+            DealCount = DealCount,
         };
     }
 

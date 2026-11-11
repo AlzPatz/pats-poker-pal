@@ -121,6 +121,7 @@ public sealed class OddsEngine : IDisposable
             IsComplete = anyTwo.IsComplete && vsRange.IsComplete,
             AnyTwo = anyTwo,
             VsRange = vsRange,
+            DealCount = DealCount,
         };
     }
 }

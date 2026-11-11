@@ -218,9 +218,15 @@ public sealed record ViewModel
         return CardOwner.None;
     }
 
+    /// <summary>An exact enumeration that has not finished: its tally is part-done, not an estimate.</summary>
+    public bool IsEnumerating => Odds is { IsExact: true, IsComplete: false };
+
+    /// <summary>An exact enumeration that has counted every deal.</summary>
+    public bool IsExactComplete => Odds is { IsExact: true, IsComplete: true };
+
     public string StatusText => RunState switch
     {
-        RunState.Running => "Running",
+        RunState.Running => IsEnumerating ? "Enumerating" : "Running",
         RunState.ExactFinished => "Exact · finished",
         RunState.Blocked => "Waiting for cards",
         _ => "Paused",
@@ -343,19 +349,34 @@ public sealed record ViewModel
                 return Odds.Hands;
             }
 
+            return Odds.Hands / OpponentOrderings;
+        }
+    }
+
+    /// <summary>The distinct deals an exact run enumerates, divided by the same k! as <see cref="ShownHands"/>.</summary>
+    public long ShownDeals => Odds is null ? 0 : Odds.DealCount / OpponentOrderings;
+
+    /// <summary>k! for k random opponents: the orderings the engine counts as separate deals.</summary>
+    private long OpponentOrderings
+    {
+        get
+        {
             long factorial = 1;
             for (int i = 2; i <= EngineOpponents; i++)
             {
                 factorial *= i;
             }
 
-            return Odds.Hands / factorial;
+            return factorial;
         }
     }
 
-    public string FooterHandsValue => ShownHands.ToString("N0", CultureInfo.InvariantCulture);
+    /// <summary>The count; "hands / deals" while an exact run is still enumerating.</summary>
+    public string FooterHandsValue => IsEnumerating
+        ? $"{ShownHands.ToString("N0", CultureInfo.InvariantCulture)} / {ShownDeals.ToString("N0", CultureInfo.InvariantCulture)}"
+        : ShownHands.ToString("N0", CultureInfo.InvariantCulture);
 
-    public string FooterSpeedLabel => Odds is { IsExact: true } ? "Finished in" : "Speed";
+    public string FooterSpeedLabel => IsEnumerating ? "Elapsed" : Odds is { IsExact: true } ? "Finished in" : "Speed";
 
     public string FooterSpeedValue
     {
@@ -377,14 +398,4 @@ public sealed record ViewModel
     }
 
     public string FooterMethodValue => Odds is null ? "—" : Odds.IsExact ? "Exact" : "Monte Carlo";
-
-    // ---- number formats ----
-    public static string Percent2(double v) => v.ToString("0.00", CultureInfo.InvariantCulture);
-
-    /// <summary>"±0" when exact, else the 95% margin to 2 dp.</summary>
-    public static string MarginText(OutcomeStats stats, bool exact) =>
-        "±" + (exact ? "0" : Percent2(stats.EquityMarginPercent));
-
-    /// <summary>Category cell text: "0", "&lt;0.01", or 2 dp.</summary>
-    public static string CellText(double v) => v == 0 ? "0" : v < 0.01 ? "<0.01" : Percent2(v);
 }

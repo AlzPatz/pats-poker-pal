@@ -46,6 +46,10 @@ public sealed record OddsSnapshot(
     /// left after dead cards (probability-weighted when exact). 0 without a range.</summary>
     public double RangeFallbackPercent { get; init; }
 
+    /// <summary>The number of distinct deals the run enumerates when exact (<see cref="Hands"/> reaches it on
+    /// completion), or a value above the exact limit otherwise.</summary>
+    public long DealCount { get; init; }
+
     internal static CategoryDistribution Distribution(double[] counts, double denominator)
     {
         var percent = new double[counts.Length];

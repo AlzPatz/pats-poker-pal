@@ -82,7 +82,7 @@ public class LayoutTests
         var ops = new SceneBuilder(fonts).Build(BuiltStates.Get('c'));
         var headline = Assert.Single(ops.OfType<TextOp>(), t => t.Style == Theme.Headline);
         var margin = Assert.Single(ops.OfType<TextOp>(), t => t.Style == Theme.Margin);
-        Assert.Equal("60.12%", headline.Text);
+        Assert.Equal("60.1%", headline.Text);
         Assert.Equal("±0", margin.Text);
         Assert.Equal(Align.Right, headline.Align);
         Assert.Equal(Layout.HeadlineTop, headline.Y);

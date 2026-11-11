@@ -535,23 +535,28 @@ public sealed class SceneBuilder
         }
 
         var odds = vm.Odds;
-        bool exact = odds?.IsExact ?? false;
+        bool exactComplete = vm.IsExactComplete;
+        // A part-done exact enumeration walks the deals in order, so its tally is not an estimate: it is shown
+        // dimmed, with the progress in place of the ± margin.
+        string? progress = vm.IsEnumerating ? PercentFormat.Progress(odds!.Hands, odds.DealCount) : null;
         bool noOutcome = !vm.KnownOn && vm.Opponents == 0;
         float y = Layout.FirstBlockY;
         if (vm.IsPartnerMode)
         {
-            y = EquityBlock(y, "Team", Theme.You, null, odds?.Team, null, big: true, exact, noOutcome);
-            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: false, exact, noOutcome);
+            y = EquityBlock(y, "Team", Theme.You, null, odds?.Team, null, big: true, exactComplete, progress, noOutcome);
+            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: false,
+                exactComplete, progress, noOutcome);
             y = EquityBlock(y, "Partner", Theme.Partner, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
-                big: false, exact, noOutcome);
+                big: false, exactComplete, progress, noOutcome);
         }
         else
         {
-            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: true, exact, noOutcome);
+            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: true,
+                exactComplete, progress, noOutcome);
             if (vm.KnownOn)
             {
                 y = EquityBlock(y, "Known hand", Theme.Known, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
-                    big: true, exact, noOutcome);
+                    big: true, exactComplete, progress, noOutcome);
             }
         }
 
@@ -577,10 +582,15 @@ public sealed class SceneBuilder
         return columns;
     }
 
-    /// <summary>Draws one equity block from <paramref name="y"/> and returns the next block's top.</summary>
+    /// <summary>
+    /// Draws one equity block from <paramref name="y"/> and returns the next block's top. A non-null
+    /// <paramref name="progress"/> marks a part-done exact enumeration: the figures are dimmed and the progress
+    /// takes the margin's place.
+    /// </summary>
     private float EquityBlock(float y, string name, Rgba colour, Card[]? cards, OutcomeStats? stats,
-        (string Label, string Text)? made, bool big, bool exact, bool noOutcome)
+        (string Label, string Text)? made, bool big, bool exactComplete, string? progress, bool noOutcome)
     {
+        bool enumerating = progress is not null;
         float topH = big ? Layout.HeadlineLine : Layout.SecondaryLine;
         float tail = noOutcome ? 6 + 20 : Layout.BarGap + Layout.BarHeight + Layout.LegendGap + Layout.LegendLine;
         float h = Layout.BlockPadTop + topH + (made is null ? 0 : Layout.MadeLineGap + Layout.MadeLine) + tail + Layout.BlockPadBottom;
@@ -607,8 +617,9 @@ public sealed class SceneBuilder
             mx += 8;
         }
 
-        string value = stats is null ? "—" : ViewModel.Percent2(stats.EquityPercent) + "%";
-        string margin = stats is null ? "" : ViewModel.MarginText(stats, exact);
+        string value = stats is null ? "—" : PercentFormat.Value(stats.EquityPercent) + "%";
+        string margin = stats is null ? "" : progress ?? PercentFormat.Margin(stats.EquityMarginPercent, exactComplete);
+        var valueColour = enumerating ? Theme.Text3 : Theme.Text;
         var valueStyle = big ? Theme.Headline : Theme.Secondary;
         var valueFont = _fonts[valueStyle.Family].At(valueStyle.Size);
         var marginFont = _fonts[Theme.Margin.Family].At(Theme.Margin.Size);
@@ -618,12 +629,12 @@ public sealed class SceneBuilder
         if (big)
         {
             float valueRight = Layout.HeadlineRight - (margin.Length > 0 ? 4 + marginW : 0);
-            Text(valueStyle, value, valueRight, top, Theme.Text, Align.Right, topH);
+            Text(valueStyle, value, valueRight, top, valueColour, Align.Right, topH);
             Text(Theme.Margin, margin, Layout.HeadlineRight, marginTop, Theme.Text3, Align.Right);
         }
         else
         {
-            Text(valueStyle, value, mx, top, Theme.Text, Align.Left, topH);
+            Text(valueStyle, value, mx, top, valueColour, Align.Left, topH);
             Text(Theme.Margin, margin, mx + Measure(valueStyle, value) + 4, marginTop, Theme.Text3);
         }
 
@@ -676,8 +687,8 @@ public sealed class SceneBuilder
             foreach (var (label, swatch, v) in items)
             {
                 RRect(new RectF(lx, legendY + 4, 8, 8), 2, swatch);
-                string text = $"{label} {(v is double d ? ViewModel.Percent2(d) : "—")}%";
-                Text(Theme.Legend, text, lx + 14, legendY, Theme.Text2);
+                string text = $"{label} {(v is double d ? PercentFormat.Value(d) : "—")}%";
+                Text(Theme.Legend, text, lx + 14, legendY, enumerating ? Theme.Text3 : Theme.Text2);
                 lx += 14 + Measure(Theme.Legend, text) + 14;
             }
 
@@ -707,7 +718,7 @@ public sealed class SceneBuilder
             {
                 foreach (double v in c.Data.Percent)
                 {
-                    w = MathF.Max(w, Measure(Theme.CellValueTop, ViewModel.CellText(v)));
+                    w = MathF.Max(w, Measure(Theme.CellValueTop, PercentFormat.Cell(v)));
                 }
 
                 w = MathF.Max(w, Measure(Theme.LikelyValue, LikelyName(c.Data)));
@@ -768,7 +779,7 @@ public sealed class SceneBuilder
                 }
 
                 var colour = isTop ? col.Colour : v == 0 ? Theme.Text3 : Theme.Text;
-                Text(isTop ? Theme.CellValueTop : Theme.CellValue, ViewModel.CellText(v), cr, cellTop, colour, Align.Right, rowH);
+                Text(isTop ? Theme.CellValueTop : Theme.CellValue, PercentFormat.Cell(v), cr, cellTop, colour, Align.Right, rowH);
             }
 
             ry += rowH + 1;
