@@ -1,4 +1,5 @@
 using PatsPokerPal.Engine;
+using Range = PatsPokerPal.Engine.Range;
 
 namespace PatsPokerPal.App.Ui;
 
@@ -21,7 +22,9 @@ public enum InputKey
 /// operator's decisions in the ticket. <c>now</c> is fixed-step time (ticks / 60), never wall time.
 /// Deviations from the mock: with no selection the first pick goes to the first empty slot of the order (the mock
 /// starts after You 1); turning the known hand on resets partner mode to Against you; + / − and the stepper are
-/// ignored in heads-up, where the stepper is drawn disabled.
+/// ignored in heads-up, where the stepper is drawn disabled. The opponent-range strip and editor (index.html rangeBar
+/// and rangeEditor) are here too: presets, the Deck | Opponent range tabs, grid cells painted by
+/// <see cref="Drag(ViewModel, HitTarget)"/> and the bluff slider in steps of 5.
 /// </summary>
 public static class InputController
 {
@@ -78,7 +81,10 @@ public static class InputController
     {
         int slot = target.Kind is HitKind.Slot or HitKind.SlotClear ? target.Index : -1;
         Card? card = target.Kind == HitKind.DeckCard ? Card.FromIndex(target.Index) : null;
-        return vm.HoverSlot == slot && vm.HoverDeckCard == card ? vm : vm with { HoverSlot = slot, HoverDeckCard = card };
+        int cell = target.Kind == HitKind.RangeCell ? target.Index : -1;
+        return vm.HoverSlot == slot && vm.HoverDeckCard == card && vm.HoverRangeCell == cell
+            ? vm
+            : vm with { HoverSlot = slot, HoverDeckCard = card, HoverRangeCell = cell };
     }
 
     /// <summary>A left click on a target. Any click clears the entry error and the pending separator.</summary>
@@ -112,10 +118,82 @@ public static class InputController
                 return ClearCard(v);
             case HitKind.ClearAll:
                 return ClearAll(v);
+            case HitKind.RangePreset:
+                // The strip is off in heads-up: the known hand has fixed cards.
+                return v.HeadsUp || target.Index < 0 || target.Index >= Range.PresetNames.Count
+                    ? v
+                    : v with { OpponentRange = Range.Preset(Range.PresetNames[target.Index]) };
+            case HitKind.RangeTab:
+                return v.RangeTabOpen ? v : v with { RangeTabOpen = true };
+            case HitKind.DeckTab:
+                return v.RangeTabOpen ? v with { RangeTabOpen = false } : v;
+            case HitKind.RangeCell:
+            {
+                if (target.Index < 0 || target.Index >= HandClass.All.Length)
+                {
+                    return v;
+                }
+
+                // The first cell decides the drag: painting in if it was out, out if it was in.
+                var hand = HandClass.All[target.Index];
+                bool add = !v.OpponentRange.Contains(hand);
+                return v with { OpponentRange = v.OpponentRange.Toggle(hand), Drag = add ? PointerDrag.PaintAdd : PointerDrag.PaintRemove };
+            }
+
+            case HitKind.BluffSlider:
+                return BluffDisabled(v) ? v : v with { BluffPercent = SnapBluff(target.Index), Drag = PointerDrag.Slider };
             default:
                 return v;
         }
     }
+
+    /// <summary>
+    /// The left button held over a target after a click: range cells are painted in or out as the first cell
+    /// decided (With/Without, never Toggle), the slider follows its band. Anything else, or no change, returns the
+    /// same instance (scene rebuilds key on instance identity).
+    /// </summary>
+    public static ViewModel Drag(ViewModel vm, HitTarget target)
+    {
+        switch (vm.Drag)
+        {
+            case PointerDrag.PaintAdd:
+            case PointerDrag.PaintRemove:
+            {
+                if (target.Kind != HitKind.RangeCell || target.Index < 0 || target.Index >= HandClass.All.Length)
+                {
+                    return vm;
+                }
+
+                var hand = HandClass.All[target.Index];
+                var next = vm.Drag == PointerDrag.PaintAdd ? vm.OpponentRange.With(hand) : vm.OpponentRange.Without(hand);
+                return ReferenceEquals(next, vm.OpponentRange) ? vm : vm with { OpponentRange = next };
+            }
+
+            case PointerDrag.Slider:
+            {
+                if (target.Kind != HitKind.BluffSlider || BluffDisabled(vm))
+                {
+                    return vm;
+                }
+
+                int bluff = SnapBluff(target.Index);
+                return bluff == vm.BluffPercent ? vm : vm with { BluffPercent = bluff };
+            }
+
+            default:
+                return vm;
+        }
+    }
+
+    /// <summary>The left button went up: the drag ends (same instance when there was none).</summary>
+    public static ViewModel Release(ViewModel vm) => vm.Drag == PointerDrag.None ? vm : vm with { Drag = PointerDrag.None };
+
+    /// <summary>A bluff share snapped to the slider's steps of 5, within 0..100 (the mock's Math.round(frac·20)·5).</summary>
+    public static int SnapBluff(int value) =>
+        Math.Clamp((int)Math.Round(value / (double)Layout.BluffStep, MidpointRounding.AwayFromZero) * Layout.BluffStep, 0, 100);
+
+    /// <summary>The slider is disabled under Any two and in heads-up.</summary>
+    private static bool BluffDisabled(ViewModel vm) => vm.HeadsUp || vm.OpponentRange.IsAnyTwo;
 
     /// <summary>
     /// Places a deck card (index.html pick): a used card selects the slot holding it; a free card goes into the

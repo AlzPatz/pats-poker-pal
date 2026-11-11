@@ -262,59 +262,109 @@ public sealed class SceneBuilder
         }
     }
 
+    /// <summary>
+    /// The "They play" strip (index.html rangeBar): preset pills lit from the view model, the Edit/Custom pill that
+    /// opens the range tab, and the Bluffing slider at <see cref="ViewModel.BluffPercent"/>. Off at 40% in heads-up
+    /// (no hit regions); the slider is also at 40% and takes no input under Any two.
+    /// </summary>
     private void RangeStrip(ViewModel vm)
     {
         float y = Layout.RangeBarY;
         float cy = y + Layout.RangeBarHeight / 2f;
-        WithOpacity(vm.HeadsUp ? Theme.DisabledAlpha : 1f, () =>
+        bool headsUp = vm.HeadsUp;
+        bool sliderOn = !headsUp && !vm.OpponentRange.IsAnyTwo;
+        WithOpacity(headsUp ? Theme.DisabledAlpha : 1f, () =>
         {
-            string cap = vm.HeadsUp ? "Range: off in heads-up" : "They play";
-            float capW = vm.HeadsUp ? 150 : 70;
+            string cap = headsUp ? "Range: off in heads-up" : "They play";
+            float capW = headsUp ? 150 : 70;
             Text(Theme.Caps, cap, Layout.LeftInnerX, cy - 8, Theme.Text3);
 
-            // Preset pills, "Any two" on (hand ranges are a later ticket; drawn as the mock's default state).
+            // The slider group is right-aligned (margin-left: auto), so place it first.
+            float capBluffW = Measure(Theme.Caps, "Bluffing");
+            float total = capBluffW + 10 + Layout.BluffSliderWidth + 10 + 34;
+            float bx = Layout.LeftInnerRight - total;
+
+            // Preset pills, then Edit (or Custom when the range matches no preset).
+            int preset = vm.RangePresetIndex;
+            var pills = new (string Bold, string Tail, bool On, HitKind Kind, int Index)[5];
+            for (int i = 0; i < 4; i++)
+            {
+                string tail = i == 0 ? "" : " " + ViewModel.RangePresetPercents[i].ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";
+                pills[i] = (ViewModel.RangePresetLabels[i], tail, preset == i, HitKind.RangePreset, i);
+            }
+
+            // '▸' is not baked (Assets/README.md); '▶' stands in.
+            pills[4] = (vm.IsCustomRange ? "Custom" : "Edit", " ▶", vm.IsCustomRange || vm.RangeTabOpen, HitKind.RangeTab, 0);
+
+            // Shrink the pill padding (never the labels) if "Custom" would run into the slider group.
             float x = Layout.LeftInnerX + capW + 10;
-            (string Bold, string Tail, bool On)[] pills =
-            [
-                ("Any two", "", true),
-                ("Loose", " 40%", false),
-                ("Standard", " 25%", false),
-                ("Tight", " 10%", false),
-                ("Edit", " ▶", false),
-            ];
-            foreach (var (bold, rest, on) in pills)
+            float textW = 0;
+            foreach (var p in pills)
+            {
+                textW += Measure(Theme.Medium12, p.Bold) + Measure(TailStyle(p.Tail), p.Tail);
+            }
+
+            float available = bx - 10 - x - 4 * 4 - 5 * 2;
+            float pad = MathF.Max(4, MathF.Min(10, (available - textW) / 10f));
+            foreach (var (bold, rest, on, kind, index) in pills)
             {
                 float bw = Measure(Theme.Medium12, bold);
-                var restStyle = rest == " ▶" ? Theme.Caption11 : Theme.Medium12;
-                float w = 1 + 10 + bw + Measure(restStyle, rest) + 10 + 1;
+                var restStyle = TailStyle(rest);
+                float w = 1 + pad + bw + Measure(restStyle, rest) + pad + 1;
                 var r = new RectF(x, cy - 15, w, 30);
                 Bordered(r, 8, on ? Theme.Opp.WithAlpha(Theme.PillOnAlpha) : Theme.Surface2, on ? Theme.Opp : Theme.Border);
-                Text(Theme.Medium12, bold, x + 11, cy - 8, Theme.Text);
+                Text(Theme.Medium12, bold, x + 1 + pad, cy - 8, Theme.Text);
                 if (rest.Length > 0)
                 {
-                    Text(restStyle, rest, x + 11 + bw, cy - 8, on ? Theme.Text : Theme.Text2);
+                    Text(restStyle, rest, x + 1 + pad + bw, cy - 8, on ? Theme.Text : Theme.Text2);
+                }
+
+                if (!headsUp)
+                {
+                    Hit(kind, r, index);
                 }
 
                 x += w + 4;
             }
 
-            // Bluffing slider: disabled under "Any two", at 25%.
-            WithOpacity(Theme.DisabledAlpha, () =>
+            // Bluffing slider (index.html .slider): 4 px track, amber fill and a white knob with an amber halo.
+            WithOpacity(vm.OpponentRange.IsAnyTwo ? Theme.DisabledAlpha : 1f, () =>
             {
-                const float bluff = 25;
-                float capBluffW = Measure(Theme.Caps, "Bluffing");
-                float total = capBluffW + 10 + 96 + 10 + 34;
-                float bx = Layout.LeftInnerRight - total;
+                float bluff = vm.BluffPercent;
+                const float w = Layout.BluffSliderWidth;
                 Text(Theme.Caps, "Bluffing", bx, cy - 8, Theme.Text3);
                 float sx = bx + capBluffW + 10;
-                RRect(new RectF(sx, cy - 2, 96, 4), 2, Theme.BorderStrong);
-                RRect(new RectF(sx, cy - 2, 96 * bluff / 100f, 4), 2, Theme.Tie);
-                Circle(sx + 96 * bluff / 100f, cy, 10, Theme.Tie.WithAlpha(0.25f));
-                Circle(sx + 96 * bluff / 100f, cy, 7, Theme.White);
-                Text(Theme.Bluff, "25%", sx + 96 + 10, cy - 10, Theme.Tie);
+                RRect(new RectF(sx, cy - 2, w, 4), 2, Theme.BorderStrong);
+                if (bluff > 0)
+                {
+                    RRect(new RectF(sx, cy - 2, w * bluff / 100f, 4), 2, Theme.Tie);
+                }
+
+                Circle(sx + w * bluff / 100f, cy, 10, Theme.Tie.WithAlpha(0.25f));
+                Circle(sx + w * bluff / 100f, cy, 7, Theme.White);
+
+                // A setting, not a computed probability: a whole percent, not PercentFormat.
+                Text(Theme.Bluff, vm.BluffPercent.ToString(System.Globalization.CultureInfo.InvariantCulture) + "%",
+                    sx + w + 10, cy - 10, Theme.Tie);
+
+                if (sliderOn)
+                {
+                    // 21 bands over the 18 px slider box: band k (value 5k) covers the x where the mock's
+                    // Math.round(frac·20)·5 gives 5k, i.e. sx + (k ± 0.5)·4.8, clipped to the track.
+                    int steps = 100 / Layout.BluffStep;
+                    float band = w / steps;
+                    for (int k = 0; k <= steps; k++)
+                    {
+                        float x0 = MathF.Max(sx, sx + (k - 0.5f) * band);
+                        float x1 = MathF.Min(sx + w, sx + (k + 0.5f) * band);
+                        Hit(HitKind.BluffSlider, new RectF(x0, cy - 9, x1 - x0, 18), k * Layout.BluffStep);
+                    }
+                }
             });
         });
     }
+
+    private static TextStyle TailStyle(string tail) => tail == " ▶" ? Theme.Caption11 : Theme.Medium12;
 
     private void GroupLabel(float x, string text, Rgba swatch)
     {
@@ -400,14 +450,24 @@ public sealed class SceneBuilder
         float y = Layout.DeckHeadY;
         float cy = y + Layout.DeckHeadHeight / 2f;
 
-        // Deck | Opponent range tabs, Deck on.
+        // Deck | Opponent range tabs; the on tab follows RangeTabOpen.
         float deckW = Measure(Theme.Caps, "Deck");
         float rangeW = Measure(Theme.Caps, "Opponent range");
         float tabsW = 1 + 2 + (12 + deckW + 12) + 2 + (12 + rangeW + 12) + 2 + 1;
         Bordered(new RectF(Layout.LeftInnerX, y, tabsW, Layout.DeckHeadHeight), 8, Theme.Surface2, Theme.Border);
-        RRect(new RectF(Layout.LeftInnerX + 3, y + 3, 24 + deckW, 30), 6, Theme.Surface3);
-        Text(Theme.Caps, "Deck", Layout.LeftInnerX + 15, cy - 8, Theme.Text);
-        Text(Theme.Caps, "Opponent range", Layout.LeftInnerX + 3 + 24 + deckW + 2 + 12, cy - 8, Theme.Text3);
+        var deckTab = new RectF(Layout.LeftInnerX + 3, y + 3, 24 + deckW, 30);
+        var rangeTab = new RectF(deckTab.Right + 2, y + 3, 24 + rangeW, 30);
+        RRect(vm.RangeTabOpen ? rangeTab : deckTab, 6, Theme.Surface3);
+        Text(Theme.Caps, "Deck", deckTab.X + 12, cy - 8, vm.RangeTabOpen ? Theme.Text3 : Theme.Text);
+        Text(Theme.Caps, "Opponent range", rangeTab.X + 12, cy - 8, vm.RangeTabOpen ? Theme.Text : Theme.Text3);
+        Hit(HitKind.DeckTab, deckTab);
+        Hit(HitKind.RangeTab, rangeTab);
+
+        if (vm.RangeTabOpen)
+        {
+            RangeEditor(vm, Layout.LeftInnerX + tabsW + 12, cy);
+            return;
+        }
 
         // Typed-entry field ('›' is not baked; '>' stands in): placeholder when idle, the typed buffer with a caret
         // and an accent border while typing, and a red border with the message inline for a rejected card
@@ -493,6 +553,103 @@ public sealed class SceneBuilder
         Sprite(CardAtlas.Deck(card), cell, Theme.White);
     }
 
+    /// <summary>
+    /// The Opponent range tab (index.html deckhead and rangeEditor): the header "Tight · 134 combos · 10.1% of
+    /// hands" with a ghost Done button, the 13×13 grid (pairs on the diagonal, suited above, offsuit below; lit
+    /// classes in the opponent slate), and the side column with the count, notes and the 2×2 preset buttons.
+    /// </summary>
+    private void RangeEditor(ViewModel vm, float headerX, float cy)
+    {
+        var range = vm.OpponentRange;
+
+        // Header: the label in bold text, the rest in text-2; Done right-aligned (back to the Deck tab).
+        string label = vm.RangeLabel;
+        Text(Theme.Button13, label, headerX, cy - 10, Theme.Text);
+        Text(Theme.Body13, vm.RangeHeaderText[label.Length..], headerX + Measure(Theme.Button13, label), cy - 10, Theme.Text2);
+        float doneW = ButtonWidth("Done", null, 10);
+        var done = new RectF(Layout.LeftInnerRight - doneW, cy - Layout.GhostButtonHeight / 2f, doneW, Layout.GhostButtonHeight);
+        Button(done, "Done", null, ButtonKind.Ghost, false);
+        Hit(HitKind.DeckTab, done);
+
+        // 13×13 grid.
+        for (int row = 0; row < 13; row++)
+        {
+            for (int column = 0; column < 13; column++)
+            {
+                var hand = HandClass.FromGrid(row, column);
+                var cell = Layout.RangeCell(row, column);
+                Hit(HitKind.RangeCell, cell, hand.Index);
+                bool on = range.Contains(hand);
+                var fill = on ? Theme.Opp : row == column ? Theme.Surface3 : Theme.Surface2;
+                RRect(cell, Layout.RangeCellRadius, fill);
+                if (vm.HoverRangeCell == hand.Index)
+                {
+                    Ring(cell, Layout.RangeCellRadius, 1, Theme.Text2);
+                }
+
+                Text(on ? Theme.RangeCellOn : Theme.RangeCell, hand.Name, cell.CentreX, cell.Y, on ? Theme.Bg : Theme.Text3,
+                    Align.Centre, Layout.RangeCellHeight);
+            }
+        }
+
+        // Side column (.rside, gap 6).
+        float x = Layout.RangeSideX;
+        float w = Layout.RangeSideWidth;
+        float y = Layout.RangeGridY;
+        Text(Theme.RangeCount, $"{range.Combos.ToString(System.Globalization.CultureInfo.InvariantCulture)} combos · {PercentFormat.Value(range.Percent)}%",
+            x, y, Theme.Text);
+        y += Theme.RangeCount.LineHeight + 6;
+
+        const string note = "Tap hands to add or remove. Pairs on the diagonal, suited above, offsuit below. Used for every random opponent.";
+        foreach (string line in Wrap(Theme.RangeNote, note, w))
+        {
+            Text(Theme.RangeNote, line, x, y, Theme.Text3);
+            y += Theme.RangeNote.LineHeight;
+        }
+
+        y += 6;
+        const float buttonH = 26, gap = 4;
+        float buttonW = (w - gap) / 2f;
+        int preset = vm.RangePresetIndex;
+        for (int i = 0; i < ViewModel.RangePresetLabels.Length; i++)
+        {
+            var r = new RectF(x + (i % 2) * (buttonW + gap), y + (i / 2) * (buttonH + gap), buttonW, buttonH);
+            bool on = preset == i;
+            Bordered(r, 6, on ? Theme.Opp.WithAlpha(Theme.PillOnAlpha) : Theme.Surface2, on ? Theme.Opp : Theme.Border);
+            Text(Theme.Caption11, ViewModel.RangePresetLabels[i], r.X + 9, r.CentreY - 7, on ? Theme.Text : Theme.Text2);
+            Text(Theme.RangePresetPercent, ViewModel.RangePresetPercents[i].ToString(System.Globalization.CultureInfo.InvariantCulture) + "%",
+                r.Right - 9, r.CentreY - 7, Theme.Text3, Align.Right);
+            if (!vm.HeadsUp)
+            {
+                Hit(HitKind.RangePreset, r, i);
+            }
+        }
+
+        y += 2 * buttonH + gap + 6 + 2;
+
+        // Bluff note: "Bluffing 25%: each opponent gets …", the share in amber.
+        string bluff = vm.BluffPercent.ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";
+        const string lead = "Bluffing ";
+        bool first = true;
+        foreach (string line in Wrap(Theme.RangeNote, $"{lead}{bluff}: each opponent gets any two cards that often, this range otherwise.", w))
+        {
+            if (first && line.StartsWith(lead + bluff, StringComparison.Ordinal))
+            {
+                Text(Theme.RangeNote, lead, x, y, Theme.Text3);
+                float bx = x + Measure(Theme.RangeNote, lead);
+                Text(Theme.RangeNoteBold, bluff, bx, y, Theme.Tie);
+                Text(Theme.RangeNote, line[(lead.Length + bluff.Length)..], bx + Measure(Theme.RangeNoteBold, bluff), y, Theme.Text3);
+            }
+            else
+            {
+                Text(Theme.RangeNote, line, x, y, Theme.Text3);
+            }
+
+            first = false;
+            y += Theme.RangeNote.LineHeight;
+        }
+    }
+
     public static Rgba UsedGlyphColour(Suit suit) => suit switch
     {
         Suit.Spades => Theme.UsedSpade,
@@ -537,32 +694,55 @@ public sealed class SceneBuilder
         var odds = vm.Odds;
         bool exactComplete = vm.IsExactComplete;
         // A part-done exact enumeration walks the deals in order, so its tally is not an estimate: it is shown
-        // dimmed, with the progress in place of the ± margin.
-        string? progress = vm.IsEnumerating ? PercentFormat.Progress(odds!.Hands, odds.DealCount) : null;
+        // dimmed, with the progress in place of the ± margin. In a dual run this is the headline (vs-range) half,
+        // whose own DealCount the nested snapshot keeps (the top level holds the larger of the two).
+        string? progress = vm.IsEnumerating ? PercentFormat.Progress(odds!.Hands, vm.HeadlineOdds!.DealCount) : null;
         bool noOutcome = !vm.KnownOn && vm.Opponents == 0;
+
+        // Dual run: the "vs any two cards" figure beside each headline (design notes, "True odds and realistic odds").
+        var any = vm.AnyTwoOdds;
+        Alt? Dual(OutcomeStats? stats) => any is null ? null : new Alt(stats, AltMargin(any));
         float y = Layout.FirstBlockY;
         if (vm.IsPartnerMode)
         {
-            y = EquityBlock(y, "Team", Theme.You, null, odds?.Team, null, big: true, exactComplete, progress, noOutcome);
-            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: false,
-                exactComplete, progress, noOutcome);
-            y = EquityBlock(y, "Partner", Theme.Partner, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
-                big: false, exactComplete, progress, noOutcome);
+            // Partner mode: the team block shows both numbers (the ticket); the two small blocks keep one line.
+            y = EquityBlock(vm, y, "Team", Theme.You, null, odds?.Team, null, big: true, exactComplete, progress, noOutcome,
+                Dual(any?.Team));
+            y = EquityBlock(vm, y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: false,
+                exactComplete, progress, noOutcome, null);
+            y = EquityBlock(vm, y, "Partner", Theme.Partner, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
+                big: false, exactComplete, progress, noOutcome, null);
         }
         else
         {
-            y = EquityBlock(y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: true,
-                exactComplete, progress, noOutcome);
+            y = EquityBlock(vm, y, "You", Theme.You, vm.YouCards, odds?.Player.Outcome, vm.MadeHandLine(0), big: true,
+                exactComplete, progress, noOutcome, Dual(any?.Player.Outcome));
             if (vm.KnownOn)
             {
-                y = EquityBlock(y, "Known hand", Theme.Known, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
-                    big: true, exactComplete, progress, noOutcome);
+                y = EquityBlock(vm, y, "Known hand", Theme.Known, vm.KnownCards, odds?.SecondHand?.Outcome, vm.MadeHandLine(1),
+                    big: true, exactComplete, progress, noOutcome, null);
             }
         }
 
-        float tableBottom = CategoryTable(y + Layout.TableGap, columns, rowH);
+        float tableTop = y + Layout.TableGap;
+        if (vm.IsDual)
+        {
+            // The caption lines make the blocks taller: shrink the table rows (never drop a number, style guide
+            // rule 12) so the table still ends above the footer.
+            float fit = MathF.Floor((Layout.FooterTop - tableTop - Layout.TableHeaderHeight - 1 - Layout.MostLikelyRowHeight) / 9f) - 1;
+            rowH = MathF.Min(rowH, fit);
+        }
+
+        float tableBottom = CategoryTable(tableTop, columns, rowH);
         Footer(vm, MathF.Max(Layout.FooterTop, tableBottom));
     }
+
+    /// <summary>The "vs any two cards" figure of a dual block and its margin text.</summary>
+    private sealed record Alt(OutcomeStats? Stats, string? Progress);
+
+    /// <summary>Progress in place of the alt's margin while its own exact enumeration is part-done, else null.</summary>
+    private static string? AltMargin(OddsSnapshot any) =>
+        any is { IsExact: true, IsComplete: false } ? PercentFormat.Progress(any.Hands, any.DealCount) : null;
 
     private static List<Column> Columns(ViewModel vm)
     {
@@ -576,7 +756,8 @@ public sealed class SceneBuilder
 
         if ((!vm.KnownOn || vm.WithPartner) && vm.Opponents > 0)
         {
-            columns.Add(new Column("Avg opp.", Theme.Opp, odds?.Opponents));
+            // With a range the column is the range result ("OPP. RANGE"), otherwise the average random opponent.
+            columns.Add(new Column(vm.UsesRange ? "Opp. range" : "Avg opp.", Theme.Opp, odds?.Opponents));
         }
 
         return columns;
@@ -585,15 +766,17 @@ public sealed class SceneBuilder
     /// <summary>
     /// Draws one equity block from <paramref name="y"/> and returns the next block's top. A non-null
     /// <paramref name="progress"/> marks a part-done exact enumeration: the figures are dimmed and the progress
-    /// takes the margin's place.
+    /// takes the margin's place. A non-null <paramref name="alt"/> is a dual block (index.html eqBlock with .alt):
+    /// "vs their range + N% bluffs" over the headline, and "vs any two cards" with its own margin left of a divider.
     /// </summary>
-    private float EquityBlock(float y, string name, Rgba colour, Card[]? cards, OutcomeStats? stats,
-        (string Label, string Text)? made, bool big, bool exactComplete, string? progress, bool noOutcome)
+    private float EquityBlock(ViewModel vm, float y, string name, Rgba colour, Card[]? cards, OutcomeStats? stats,
+        (string Label, string Text)? made, bool big, bool exactComplete, string? progress, bool noOutcome, Alt? alt)
     {
         bool enumerating = progress is not null;
         float topH = big ? Layout.HeadlineLine : Layout.SecondaryLine;
+        float capH = alt is null ? 0 : Layout.DualCaptionLine;
         float tail = noOutcome ? 6 + 20 : Layout.BarGap + Layout.BarHeight + Layout.LegendGap + Layout.LegendLine;
-        float h = Layout.BlockPadTop + topH + (made is null ? 0 : Layout.MadeLineGap + Layout.MadeLine) + tail + Layout.BlockPadBottom;
+        float h = Layout.BlockPadTop + capH + topH + (made is null ? 0 : Layout.MadeLineGap + Layout.MadeLine) + tail + Layout.BlockPadBottom;
         var block = new RectF(Layout.OddsInnerX, y, Layout.OddsInnerWidth, h);
         RRect(block, Layout.BlockRadius, colour);
         RRect(new RectF(block.X + Layout.BlockRule, block.Y, block.W - Layout.BlockRule, block.H), Layout.BlockRadius - 2,
@@ -601,7 +784,9 @@ public sealed class SceneBuilder
 
         float cx = Layout.BlockContentX;
         float top = y + Layout.BlockPadTop;
-        float cy = top + topH / 2f;
+
+        // The name row is centred on the whole top group (caption + value when dual).
+        float cy = top + (capH + topH) / 2f;
         Text(Theme.EqName, name, cx, cy - 10, colour);
         float mx = cx + Measure(Theme.EqName, name) + 8;
         if (cards is not null)
@@ -623,22 +808,56 @@ public sealed class SceneBuilder
         var valueStyle = big ? Theme.Headline : Theme.Secondary;
         var valueFont = _fonts[valueStyle.Family].At(valueStyle.Size);
         var marginFont = _fonts[Theme.Margin.Family].At(Theme.Margin.Size);
-        float baseline = TextLayout.Baseline(top, topH, valueFont, valueStyle.Size);
+        float valueTop = top + capH;
+        float baseline = TextLayout.Baseline(valueTop, topH, valueFont, valueStyle.Size);
         float marginTop = TextLayout.LineTopForBaseline(baseline, Theme.Margin.LineHeight, marginFont, Theme.Margin.Size);
         float marginW = Measure(Theme.Margin, margin);
-        if (big)
+        if (big || alt is not null)
         {
             float valueRight = Layout.HeadlineRight - (margin.Length > 0 ? 4 + marginW : 0);
-            Text(valueStyle, value, valueRight, top, valueColour, Align.Right, topH);
+            Text(valueStyle, value, valueRight, valueTop, valueColour, Align.Right, topH);
             Text(Theme.Margin, margin, Layout.HeadlineRight, marginTop, Theme.Text3, Align.Right);
         }
         else
         {
-            Text(valueStyle, value, mx, top, valueColour, Align.Left, topH);
+            Text(valueStyle, value, mx, valueTop, valueColour, Align.Left, topH);
             Text(Theme.Margin, margin, mx + Measure(valueStyle, value) + 4, marginTop, Theme.Text3);
         }
 
-        float ly = top + topH;
+        if (alt is not null)
+        {
+            // Headline caption, right-aligned over the headline group.
+            string caption = vm.RangeHeadlineCaption;
+            Text(Theme.AltCaption, caption, Layout.HeadlineRight, top, Theme.Text3, Align.Right);
+            float groupW = MathF.Max(Measure(Theme.AltCaption, caption),
+                Measure(valueStyle, value) + (margin.Length > 0 ? 4 + marginW : 0));
+            float groupLeft = Layout.HeadlineRight - groupW;
+
+            // .alt: caption + Mono 20 value, its own margin; padding-right 14, 1 px border-right, margin-right 2,
+            // then the headline group's margin-left 14. Centred on the top group like the name row.
+            float dividerX = groupLeft - Layout.DualGroupGap - Layout.AltMarginRight - 1;
+            float altH = Layout.DualCaptionLine + Layout.AltValueLine;
+            float altTop = top + (capH + topH - altH) / 2f;
+            Rect(new RectF(dividerX, altTop, 1, altH), Theme.BorderStrong);
+            float altRight = dividerX - Layout.AltPadRight;
+            Text(Theme.AltCaption, "vs any two cards", altRight, altTop, Theme.Text3, Align.Right);
+
+            var altStats = alt.Stats;
+            string altValue = altStats is null ? "—" : PercentFormat.Value(altStats.EquityPercent) + "%";
+            bool altExactComplete = vm.AnyTwoOdds is { IsExact: true, IsComplete: true };
+            string altMargin = altStats is null ? "" : alt.Progress ?? PercentFormat.Margin(altStats.EquityMarginPercent, altExactComplete);
+            float altValueTop = altTop + Layout.DualCaptionLine;
+            var altFont = _fonts[Theme.AltValue.Family].At(Theme.AltValue.Size);
+            var legendFont = _fonts[Theme.Legend.Family].At(Theme.Legend.Size);
+            float altBaseline = TextLayout.Baseline(altValueTop, Layout.AltValueLine, altFont, Theme.AltValue.Size);
+            float altMarginTop = TextLayout.LineTopForBaseline(altBaseline, Theme.Legend.LineHeight, legendFont, Theme.Legend.Size);
+            float altMarginW = Measure(Theme.Legend, altMargin);
+            Text(Theme.AltValue, altValue, altRight - (altMargin.Length > 0 ? 4 + altMarginW : 0), altValueTop,
+                alt.Progress is null ? Theme.Text2 : Theme.Text3, Align.Right, Layout.AltValueLine);
+            Text(Theme.Legend, altMargin, altRight, altMarginTop, Theme.Text3, Align.Right);
+        }
+
+        float ly = valueTop + topH;
         if (made is { } line)
         {
             string label = line.Label + ": ";
@@ -692,7 +911,8 @@ public sealed class SceneBuilder
                 lx += 14 + Measure(Theme.Legend, text) + 14;
             }
 
-            Text(Theme.LegendLabel, "equity", Layout.HeadlineRight, legendY, Theme.Text3, Align.Right);
+            // With a range the bar, legend and table follow the range result.
+            Text(Theme.LegendLabel, vm.IsDual ? "bar: vs their range" : "equity", Layout.HeadlineRight, legendY, Theme.Text3, Align.Right);
         }
 
         return y + h + Layout.BlockGap;

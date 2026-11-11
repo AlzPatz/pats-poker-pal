@@ -1,5 +1,6 @@
 using PatsPokerPal.App.Ui;
 using PatsPokerPal.Engine;
+using Range = PatsPokerPal.Engine.Range;
 
 namespace PatsPokerPal.App.Tests;
 
@@ -443,5 +444,173 @@ public class InputControllerTests
         Assert.Equal(RunState.Running, Click(Vm(run: RunState.Paused), HitKind.RunStop).RunState);
         Assert.Equal(RunState.Blocked, Click(Vm(run: RunState.Blocked), HitKind.RunStop).RunState);
         Assert.Equal(RunState.ExactFinished, Click(Vm(run: RunState.ExactFinished), HitKind.RunStop).RunState);
+    }
+
+    // =====================================================================================================
+    // opponent range strip and editor
+    // =====================================================================================================
+
+    private static readonly Range Tight = Range.Preset("Tight 10%");
+
+    private static int Cell(string hand) => HandClass.Parse(hand).Index;
+
+    private static ViewModel HeadsUpVm() => Vm(you: "As Kd", known: "Qc Qs", knownOn: true, partner: false, opponents: 3);
+
+    [Fact]
+    public void Preset_pills_set_the_range()
+    {
+        var vm = Vm(you: "Ah Jd");
+        Assert.True(vm.OpponentRange.IsAnyTwo);
+        Assert.Equal("Any two", vm.RangeLabel);
+
+        var tight = Click(vm, HitKind.RangePreset, 3);
+        Assert.Equal(Tight, tight.OpponentRange);
+        Assert.Equal("Tight", tight.RangeLabel);
+        Assert.False(tight.IsCustomRange);
+
+        Assert.Equal(Range.Preset("Loose 40%"), Click(tight, HitKind.RangePreset, 1).OpponentRange);
+        Assert.Equal("Standard", Click(tight, HitKind.RangePreset, 2).RangeLabel);
+        Assert.True(Click(tight, HitKind.RangePreset, 0).OpponentRange.IsAnyTwo);
+
+        // Out-of-range indices change nothing.
+        Assert.Same(tight, Click(tight, HitKind.RangePreset, 4));
+        Assert.Same(tight, Click(tight, HitKind.RangePreset, -1));
+    }
+
+    [Fact]
+    public void Preset_pills_are_ignored_in_heads_up()
+    {
+        var headsUp = HeadsUpVm();
+        Assert.True(headsUp.HeadsUp);
+        Assert.True(Click(headsUp, HitKind.RangePreset, 3).OpponentRange.IsAnyTwo);
+    }
+
+    [Fact]
+    public void A_cell_toggle_makes_the_range_custom_with_the_right_combo_count()
+    {
+        var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight };
+        Assert.Equal(134, vm.OpponentRange.Combos);
+
+        // AA (6 combos) out of Tight: 128.
+        var noAces = Click(vm, HitKind.RangeCell, Cell("AA"));
+        Assert.Equal(128, noAces.OpponentRange.Combos);
+        Assert.False(noAces.OpponentRange.Contains(HandClass.Parse("AA")));
+        Assert.Equal("Custom", noAces.RangeLabel);
+        Assert.True(noAces.IsCustomRange);
+
+        // 72o (12 combos) into Tight: 146.
+        var plus72 = Click(vm, HitKind.RangeCell, Cell("72o"));
+        Assert.Equal(146, plus72.OpponentRange.Combos);
+        Assert.Equal("Custom", plus72.RangeLabel);
+
+        // Toggling AA back in gives Tight again.
+        Assert.Equal("Tight", Click(noAces, HitKind.RangeCell, Cell("AA")).RangeLabel);
+
+        // Out-of-range indices change nothing.
+        Assert.Same(vm, Click(vm, HitKind.RangeCell, 169));
+        Assert.Same(vm, Click(vm, HitKind.RangeCell, -1));
+    }
+
+    [Fact]
+    public void Dragging_paints_the_way_the_first_cell_decided()
+    {
+        var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight };
+
+        // Click AA (in Tight): removes it and starts a remove-drag.
+        var down = Click(vm, HitKind.RangeCell, Cell("AA"));
+        Assert.Equal(PointerDrag.PaintRemove, down.Drag);
+        Assert.False(down.OpponentRange.Contains(HandClass.Parse("AA")));
+
+        // Over KK (in Tight): removed, never toggled back in.
+        var kk = InputController.Drag(down, new HitTarget(HitKind.RangeCell, Cell("KK")));
+        Assert.False(kk.OpponentRange.Contains(HandClass.Parse("KK")));
+        Assert.Equal(122, kk.OpponentRange.Combos); // 134 − 6 (AA) − 6 (KK)
+
+        // Back over AA (already out) and over 72o (not a member): stays out, same instance.
+        Assert.Same(kk, InputController.Drag(kk, new HitTarget(HitKind.RangeCell, Cell("AA"))));
+        var over72 = InputController.Drag(kk, new HitTarget(HitKind.RangeCell, Cell("72o")));
+        Assert.Same(kk, over72);
+        Assert.False(over72.OpponentRange.Contains(HandClass.Parse("72o")));
+
+        // Something that isn't a cell changes nothing.
+        Assert.Same(kk, InputController.Drag(kk, new HitTarget(HitKind.DeckCard, C("2c").Index)));
+
+        // Release ends the drag; a drag after it changes nothing and keeps the instance.
+        var up = InputController.Release(kk);
+        Assert.Equal(PointerDrag.None, up.Drag);
+        Assert.Same(up, InputController.Release(up));
+        Assert.Same(up, InputController.Drag(up, new HitTarget(HitKind.RangeCell, Cell("QQ"))));
+
+        // An add-drag from a non-member paints members in.
+        var add = Click(vm, HitKind.RangeCell, Cell("72o"));
+        Assert.Equal(PointerDrag.PaintAdd, add.Drag);
+        var add2 = InputController.Drag(add, new HitTarget(HitKind.RangeCell, Cell("32o")));
+        Assert.True(add2.OpponentRange.Contains(HandClass.Parse("32o")));
+        Assert.Same(add2, InputController.Drag(add2, new HitTarget(HitKind.RangeCell, Cell("AA")))); // already in
+        Assert.True(add2.OpponentRange.Contains(HandClass.Parse("72o")));
+    }
+
+    [Theory]
+    [InlineData(37, 35)]
+    [InlineData(38, 40)]
+    [InlineData(0, 0)]
+    [InlineData(100, 100)]
+    [InlineData(2, 0)]
+    [InlineData(3, 5)]
+    [InlineData(-10, 0)]
+    [InlineData(120, 100)]
+    public void Bluff_slider_snaps_to_steps_of_5_within_0_to_100(int index, int expected)
+    {
+        Assert.Equal(expected, InputController.SnapBluff(index));
+        var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight, BluffPercent = 50 };
+        var after = Click(vm, HitKind.BluffSlider, index);
+        Assert.Equal(expected, after.BluffPercent);
+        Assert.Equal(PointerDrag.Slider, after.Drag);
+    }
+
+    [Fact]
+    public void Bluff_slider_drags_and_is_disabled_under_any_two_and_in_heads_up()
+    {
+        var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight };
+        var down = Click(vm, HitKind.BluffSlider, 50);
+        var moved = InputController.Drag(down, new HitTarget(HitKind.BluffSlider, 70));
+        Assert.Equal(70, moved.BluffPercent);
+        Assert.Same(moved, InputController.Drag(moved, new HitTarget(HitKind.BluffSlider, 70)));
+        Assert.Same(moved, InputController.Drag(moved, new HitTarget(HitKind.RangeCell, Cell("AA")))); // slider drag never paints
+
+        // Any two: the slider is off.
+        var anyTwo = Vm(you: "Ah Jd");
+        Assert.Equal(25, anyTwo.BluffPercent);
+        var anyClick = Click(anyTwo, HitKind.BluffSlider, 60);
+        Assert.Equal(25, anyClick.BluffPercent);
+        Assert.Equal(PointerDrag.None, anyClick.Drag);
+
+        // Heads-up (known hand against you, no partner): off as well, whatever the range.
+        var headsUp = HeadsUpVm() with { OpponentRange = Tight };
+        Assert.Equal(25, Click(headsUp, HitKind.BluffSlider, 60).BluffPercent);
+        Assert.Equal(25, InputController.Drag(headsUp with { Drag = PointerDrag.Slider }, new HitTarget(HitKind.BluffSlider, 60)).BluffPercent);
+    }
+
+    [Fact]
+    public void Range_and_deck_tabs_switch_the_deck_panel()
+    {
+        var vm = Vm();
+        Assert.False(vm.RangeTabOpen);
+        var open = Click(vm, HitKind.RangeTab);
+        Assert.True(open.RangeTabOpen);
+        Assert.Same(open, InputController.Click(open, new HitTarget(HitKind.RangeTab), Now));
+        Assert.False(Click(open, HitKind.DeckTab).RangeTabOpen);
+        Assert.Same(vm, InputController.Click(vm, new HitTarget(HitKind.DeckTab), Now));
+    }
+
+    [Fact]
+    public void Hover_tracks_range_cells_and_keeps_the_instance_when_unchanged()
+    {
+        var vm = Vm() with { RangeTabOpen = true };
+        var over = InputController.Hover(vm, new HitTarget(HitKind.RangeCell, Cell("AKs")));
+        Assert.Equal(Cell("AKs"), over.HoverRangeCell);
+        Assert.Same(over, InputController.Hover(over, new HitTarget(HitKind.RangeCell, Cell("AKs"))));
+        Assert.Equal(-1, InputController.Hover(over, HitTarget.None).HoverRangeCell);
+        Assert.Equal(-1, InputController.Hover(over, new HitTarget(HitKind.DeckCard, C("Qh").Index)).HoverRangeCell);
     }
 }

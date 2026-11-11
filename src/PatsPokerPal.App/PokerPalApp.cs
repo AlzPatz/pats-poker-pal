@@ -191,7 +191,7 @@ public sealed class PokerPalApp : IApplication
     }
 
     /// <summary>
-    /// One live fixed update: pointer hover and click, keys, this tick's scripted steps, the entry-error clock and
+    /// One live fixed update: pointer hover, click, drag and release, keys, this tick's scripted steps, the entry-error clock and
     /// the engine host, in that order. The *ThisFrame input calls are only valid here, not in Drawing.
     /// </summary>
     private void UpdateLive(IServices yak)
@@ -216,6 +216,16 @@ public sealed class PokerPalApp : IApplication
         if (inside && input.WasMousePressedThisFrame(MouseButton.Left))
         {
             vm = InputController.Click(InputController.Hover(vm, target), target, now);
+        }
+        else if (inside && input.IsMouseCurrentlyPressed(MouseButton.Left))
+        {
+            // Held after a click on a range cell or the bluff slider: paint cells / move the slider.
+            vm = InputController.Drag(vm, target);
+        }
+
+        if (input.WasMouseReleasedThisFrame(MouseButton.Left))
+        {
+            vm = InputController.Release(vm);
         }
 
         bool shift = input.IsKeyCurrentlyPressed(KeyCode.ShiftLeft) || input.IsKeyCurrentlyPressed(KeyCode.ShiftRight);

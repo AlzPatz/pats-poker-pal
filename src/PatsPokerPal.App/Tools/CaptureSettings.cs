@@ -8,7 +8,7 @@ namespace PatsPokerPal.App.Tools;
 /// </summary>
 public sealed record CaptureSettings
 {
-    /// <summary>Mock state to show: a, b, c, d, e or f.</summary>
+    /// <summary>Mock state to show: a, b, c, d, e, f, g or h.</summary>
     public const string StateKey = "PPP_STATE";
 
     /// <summary>Directory to save &lt;dir&gt;/state-&lt;x&gt;.png into, after the first full frame.</summary>
@@ -25,7 +25,7 @@ public sealed record CaptureSettings
 
     public static readonly string[] AllKeys = [StateKey, ShotDirKey, ShotExitKey, WindowKey, InputScriptKey];
 
-    /// <summary>The state letter (a–f), or null for the default view (state a's deal).</summary>
+    /// <summary>The state letter (a–h), or null for the default view (state a's deal).</summary>
     public char? State { get; init; }
 
     public string? ShotDir { get; init; }
@@ -72,11 +72,11 @@ public sealed record CaptureSettings
         };
     }
 
-    /// <summary>A single letter a–f (surrounding spaces ignored); anything else is null.</summary>
+    /// <summary>A single letter a–h (surrounding spaces ignored); anything else is null.</summary>
     public static char? ParseState(string? value)
     {
         string? v = value?.Trim();
-        return v is { Length: 1 } && v[0] >= 'a' && v[0] <= 'f' ? v[0] : null;
+        return v is { Length: 1 } && v[0] >= 'a' && v[0] <= 'h' ? v[0] : null;
     }
 
     /// <summary>"WxH" with positive whole numbers (x or X), e.g. "1920x1080"; anything else is null.</summary>

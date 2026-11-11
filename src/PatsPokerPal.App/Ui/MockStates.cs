@@ -1,15 +1,17 @@
 using PatsPokerPal.Engine;
+using Range = PatsPokerPal.Engine.Range;
 
 namespace PatsPokerPal.App.Ui;
 
 /// <summary>
-/// The mock's states a–f (docs/ui-mock/design-notes.md state table, index.html STATES), built with real engine
-/// results: exact states run to completion; Monte Carlo states run seeded with one worker for a fixed hand count;
-/// the snapshot is then frozen into the view model before the first frame.
+/// The mock's states a–h (docs/ui-mock/design-notes.md state table, index.html STATES), built with real engine
+/// results: exact states run to completion; Monte Carlo states run seeded with one worker for a fixed hand count
+/// (one worker per half in the dual range states g and h); the snapshot is then frozen into the view model before
+/// the first frame.
 /// </summary>
 public static class MockStates
 {
-    public const string Letters = "abcdef";
+    public const string Letters = "abcdefgh";
 
     /// <summary>Seed and hand count for Monte Carlo states (deterministic with one worker).</summary>
     public const int MonteCarloSeed = 1;
@@ -71,11 +73,28 @@ public static class MockStates
             RunState = RunState.Blocked,
         },
 
-        _ => throw new ArgumentOutOfRangeException(nameof(state), state, "Mock states are a to f."),
+        // g: A♥ J♦ vs 1 opponent playing the app's Tight 10% preset with 25% bluffs, preflop, running; Flop 1
+        // selected. Both equities: vs any two cards and vs their range.
+        'g' => RangeDeal(),
+
+        // h: the same deal with the Opponent range tab open.
+        'h' => RangeDeal() with { RangeTabOpen = true },
+
+        _ => throw new ArgumentOutOfRangeException(nameof(state), state, "Mock states are a to h."),
     };
 
-    /// <summary>Whether a state runs the engine as Monte Carlo (a, b, e), exact (c, d) or not at all (f).</summary>
-    public static bool IsMonteCarlo(char state) => char.ToLowerInvariant(state) is 'a' or 'b' or 'e';
+    private static ViewModel RangeDeal() => new()
+    {
+        Slots = Slots(you: "Ah Jd"),
+        Opponents = 1,
+        SelectedSlot = ViewModel.Flop1,
+        RunState = RunState.Running,
+        OpponentRange = Range.Preset("Tight 10%"),
+        BluffPercent = 25,
+    };
+
+    /// <summary>Whether a state runs the engine as Monte Carlo (a, b, e, g, h), exact (c, d) or not at all (f).</summary>
+    public static bool IsMonteCarlo(char state) => char.ToLowerInvariant(state) is 'a' or 'b' or 'e' or 'g' or 'h';
 
     /// <summary>Builds a state's view model and runs the engine synchronously to a frozen snapshot.</summary>
     public static ViewModel Build(char state)
@@ -89,7 +108,10 @@ public static class MockStates
         return vm with { Odds = Run(vm.ToSetup(), IsMonteCarlo(state)) };
     }
 
-    /// <summary>Runs the engine to completion: exact to the end, Monte Carlo seeded on one worker.</summary>
+    /// <summary>
+    /// Runs the engine to completion: exact to the end, Monte Carlo seeded on one worker (a dual range run gives
+    /// each half one seeded worker and <see cref="MonteCarloHands"/> hands).
+    /// </summary>
     public static OddsSnapshot Run(SimulationSetup setup, bool monteCarlo)
     {
         using var engine = monteCarlo

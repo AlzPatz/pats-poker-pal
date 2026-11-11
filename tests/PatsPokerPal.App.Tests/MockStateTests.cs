@@ -8,6 +8,8 @@ namespace PatsPokerPal.App.Tests;
 /// 2 dp (sim/states.json in the mock asset). Monte Carlo states are checked within our own 95% margin: a against the
 /// exact symmetric 50, e against a 20M-deal engine reference (+0.05 slack), and b against the mock plus the mock's
 /// 95% margin, 1.96·sd/√n with sd and n from sim/states.json (no engine reference value for b is available).
+/// The range states g/h: vs any two against the mock plus its margin (sim/ranges.json), vs range against a longer
+/// engine run of the same setup.
 /// </summary>
 public class MockStateTests
 {
@@ -136,6 +138,70 @@ public class MockStateTests
         Assert.Equal("Preflop · random deal", vm.StageText());
         Assert.Equal(("vs 1 random", "opponent"), vm.ModeChip());
         Assert.Equal("Random deal", vm.MadeHandLine(0)!.Value.Label);
+    }
+
+    // State g's vs-range equity is checked against a longer engine run of the same setup, not the mock's 47.51: the
+    // mock's Tight is the explicit 128-combo list (design notes), the app's preset is 134 combos from the preflop
+    // equity order (that 128-combo figure is guarded in the engine's RangeEngineTests). The reference is computed
+    // here, seeded, 1,000,000 hands per half on all workers; its own margin goes into the tolerance, and
+    // ReferenceSlack adds room for rounding as for state e.
+    private static readonly Lazy<OddsSnapshot> RangeReference = new(() =>
+    {
+        using var engine = new OddsEngine(MockStates.Deal('g').ToSetup(), seed: 2, workerCount: null);
+        engine.Start(1_000_000);
+        engine.Completion.Wait();
+        return engine.Snapshot();
+    });
+
+    [Theory]
+    [InlineData('g')]
+    [InlineData('h')]
+    public void States_g_and_h_show_both_equities_from_seeded_runs(char state)
+    {
+        var vm = State(state);
+        var odds = vm.Odds!;
+        Assert.Equal(1, vm.Opponents);
+        Assert.Equal(RunState.Running, vm.RunState);
+        Assert.Equal("Tight", vm.RangeLabel);
+        Assert.Equal(25, vm.BluffPercent);
+        Assert.Equal(state == 'h', vm.RangeTabOpen);
+        Assert.Equal(new[] { Card.Parse("Ah"), Card.Parse("Jd") }, vm.YouCards);
+        Assert.Equal(ViewModel.Flop1, vm.SelectedSlot);
+
+        Assert.NotNull(odds.AnyTwo);
+        Assert.NotNull(odds.VsRange);
+        Assert.False(odds.IsExact);
+        Assert.True(odds.AnyTwo!.Hands >= MockStates.MonteCarloHands);
+        Assert.True(odds.VsRange!.Hands >= MockStates.MonteCarloHands);
+        Assert.True(vm.IsDual);
+        Assert.Same(odds.AnyTwo, vm.AnyTwoOdds);
+        Assert.Equal("Monte Carlo ×2", vm.FooterMethodValue);
+        Assert.StartsWith("2 × ", vm.FooterHandsValue, StringComparison.Ordinal);
+
+        // vs any two cards: the range plays no part in this half, so it is checked against the mock like state b,
+        // with the mock's 95% margin from sim/ranges.json (any: sd 47.52 at 60,000 deals).
+        AssertWithin(63.82, odds.AnyTwo.Player.Outcome!, MockMargin(47.520, 60000));
+
+        // vs their range + 25% bluffs: within our margin plus the reference's of a longer run of the same setup.
+        var reference = RangeReference.Value.VsRange!.Player.Outcome!;
+        AssertWithin(reference.EquityPercent, odds.VsRange.Player.Outcome!, reference.EquityMarginPercent + ReferenceSlack);
+        Assert.Same(odds.VsRange.Player.Outcome, odds.Player.Outcome); // the headline mirrors the range half
+    }
+
+    [Fact]
+    public void State_h_is_state_g_with_the_range_tab_open()
+    {
+        var g = MockStates.Deal('g');
+        var h = MockStates.Deal('h');
+        Assert.False(g.RangeTabOpen);
+        Assert.True(h.RangeTabOpen);
+        Assert.Equal(g.DealKey, h.DealKey);
+        Assert.Equal(g.OpponentRange, h.OpponentRange);
+        Assert.Equal(g.BluffPercent, h.BluffPercent);
+        Assert.True(MockStates.IsMonteCarlo('g'));
+        Assert.True(MockStates.IsMonteCarlo('h'));
+        Assert.Equal("abcdefgh", MockStates.Letters);
+        Assert.Throws<ArgumentOutOfRangeException>(() => MockStates.Deal('i'));
     }
 
     [Fact]

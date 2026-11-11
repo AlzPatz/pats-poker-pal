@@ -163,6 +163,76 @@ public class HitTestTests
     }
 
     [Fact]
+    public void All_169_range_cells_resolve_from_their_centre_at_1280x800_and_1920x1080()
+    {
+        var scene = SceneOf(MockStates.Deal('h')); // range tab open
+        var fit = WindowLayout.Fit(1920, 1080);
+        for (int row = 0; row < 13; row++)
+        {
+            for (int column = 0; column < 13; column++)
+            {
+                var expected = new HitTarget(HitKind.RangeCell, HandClass.FromGrid(row, column).Index);
+                var cell = Layout.RangeCell(row, column);
+                Assert.Equal(expected, scene.HitAt(cell.CentreX, cell.CentreY));
+
+                Assert.True(fit.TryToVirtual(fit.X(cell.CentreX), fit.Y(cell.CentreY), out float vx, out float vy));
+                Assert.Equal(expected, scene.HitAt(vx, vy));
+            }
+        }
+
+        Assert.Equal(169, scene.Hits.Count(h => h.Target.Kind == HitKind.RangeCell));
+        Assert.Equal(169, scene.Hits.Where(h => h.Target.Kind == HitKind.RangeCell).Select(h => h.Target.Index).Distinct().Count());
+        Assert.DoesNotContain(scene.Hits, h => h.Target.Kind == HitKind.DeckCard);
+        Assert.Equal(HitKind.None, scene.HitAt(Layout.RangeGridX + Layout.RangeCellWidth + 1, Layout.RangeGridY + 8).Kind); // gap
+
+        // Done goes back to the deck; the side column's presets are clickable.
+        Assert.Equal(2, scene.Hits.Count(h => h.Target.Kind == HitKind.DeckTab)); // the Deck tab and Done
+        Assert.Equal(new[] { 0, 1, 2, 3 }, scene.Hits.Where(h => h.Target.Kind == HitKind.RangePreset && h.Rect.X >= Layout.RangeSideX)
+            .Select(h => h.Target.Index).ToArray());
+    }
+
+    [Fact]
+    public void Range_strip_has_presets_edit_and_21_slider_bands_with_a_range_set()
+    {
+        var scene = SceneOf(MockStates.Deal('g'));
+        Assert.Equal(new[] { 0, 1, 2, 3 }, scene.Hits.Where(h => h.Target.Kind == HitKind.RangePreset).Select(h => h.Target.Index).ToArray());
+        Assert.Contains(scene.Hits, h => h.Target.Kind == HitKind.RangeTab);
+        Assert.Contains(scene.Hits, h => h.Target.Kind == HitKind.DeckTab);
+
+        var bands = scene.Hits.Where(h => h.Target.Kind == HitKind.BluffSlider).ToList();
+        Assert.Equal(21, bands.Count);
+        Assert.Equal(Enumerable.Range(0, 21).Select(k => k * 5).ToArray(), bands.Select(b => b.Target.Index).ToArray());
+        foreach (var band in bands)
+        {
+            Assert.Equal(band.Target, scene.HitAt(band.Rect.CentreX, band.Rect.CentreY));
+        }
+
+        // The bands tile the 96 px track with no gaps: the ends are 2.4 px half-bands, the rest 4.8 px.
+        Assert.Equal(Layout.BluffSliderWidth, bands.Sum(b => b.Rect.W), 3);
+        Assert.Equal(2.4f, bands[0].Rect.W, 3);
+        Assert.Equal(4.8f, bands[10].Rect.W, 3);
+        Assert.Equal(new HitTarget(HitKind.BluffSlider, 25), scene.HitAt(bands[0].Rect.X + 0.25f * Layout.BluffSliderWidth, bands[0].Rect.CentreY));
+    }
+
+    [Fact]
+    public void Range_strip_takes_no_input_in_heads_up_and_the_slider_none_under_any_two()
+    {
+        var headsUp = SceneOf(MockStates.Deal('d'));
+        Assert.DoesNotContain(headsUp.Hits, h => h.Target.Kind is HitKind.RangePreset or HitKind.BluffSlider);
+
+        var anyTwo = SceneOf(MockStates.Deal('b'));
+        Assert.Equal(4, anyTwo.Hits.Count(h => h.Target.Kind == HitKind.RangePreset));
+        Assert.DoesNotContain(anyTwo.Hits, h => h.Target.Kind == HitKind.BluffSlider);
+
+        // The Deck | Opponent range tabs take clicks on the deck tab.
+        var deckTab = Assert.Single(anyTwo.Hits, h => h.Target.Kind == HitKind.DeckTab);
+        var rangeTabs = anyTwo.Hits.Where(h => h.Target.Kind == HitKind.RangeTab).ToList();
+        Assert.Equal(2, rangeTabs.Count); // the Edit pill and the Opponent range tab
+        Assert.Equal(HitKind.DeckTab, anyTwo.HitAt(deckTab.Rect.CentreX, deckTab.Rect.CentreY).Kind);
+        Assert.All(rangeTabs, t => Assert.Equal(HitKind.RangeTab, anyTwo.HitAt(t.Rect.CentreX, t.Rect.CentreY).Kind));
+    }
+
+    [Fact]
     public void Build_scene_is_deterministic_and_matches_build()
     {
         var vm = BuiltStates.Get('e');

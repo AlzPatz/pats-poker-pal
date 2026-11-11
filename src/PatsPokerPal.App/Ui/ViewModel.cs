@@ -1,7 +1,17 @@
 using System.Globalization;
 using PatsPokerPal.Engine;
+using Range = PatsPokerPal.Engine.Range;
 
 namespace PatsPokerPal.App.Ui;
+
+/// <summary>What a held left button is doing: painting range cells in or out, or moving the bluff slider.</summary>
+public enum PointerDrag
+{
+    None,
+    PaintAdd,
+    PaintRemove,
+    Slider,
+}
 
 public enum RunState
 {
@@ -86,11 +96,35 @@ public sealed record ViewModel
     /// </summary>
     public bool EntrySeparatorPending { get; init; }
 
+    // ---- opponent range (design notes, "True odds and realistic odds") ----
+
+    /// <summary>The range every random opponent plays; <see cref="Range.AnyTwo"/> is the single-number view.</summary>
+    public Range OpponentRange { get; init; } = Range.AnyTwo;
+
+    /// <summary>The Bluffing slider, 0..100 in steps of 5 (the mock's default is 25).</summary>
+    public int BluffPercent { get; init; } = 25;
+
+    /// <summary>The Deck panel shows the Opponent range tab instead of the deck.</summary>
+    public bool RangeTabOpen { get; init; }
+
+    /// <summary>The range grid cell under the pointer (<c>HandClass.Index</c>), or −1 (draw-time state only).</summary>
+    public int HoverRangeCell { get; init; } = -1;
+
+    /// <summary>What the held left button is doing (set by a click, cleared on release).</summary>
+    public PointerDrag Drag { get; init; }
+
+    /// <summary>Short pill labels for <see cref="Range.PresetNames"/>, in the same order.</summary>
+    public static readonly string[] RangePresetLabels = ["Any two", "Loose", "Standard", "Tight"];
+
+    /// <summary>The nominal share of each preset, for the pills and preset buttons ("40%").</summary>
+    public static readonly int[] RangePresetPercents = [100, 40, 25, 10];
+
     // ---- derived ----
 
     /// <summary>
-    /// Everything the engine run depends on (the nine slots, the known-hand switch, partner mode and opponents):
-    /// the engine host restarts the run whenever this changes.
+    /// Everything the engine run depends on (the nine slots, the known-hand switch, partner mode, opponents and, when
+    /// a range is in effect, the range and bluff share): the engine host restarts the run whenever this changes.
+    /// The tab, hover and drag state are not in it, so they never restart the run.
     /// </summary>
     public string DealKey
     {
@@ -105,9 +139,63 @@ public sealed record ViewModel
             parts[SlotCount] = KnownOn ? "K" : "k";
             parts[SlotCount + 1] = WithPartner ? "W" : "w";
             parts[SlotCount + 2] = Opponents.ToString(CultureInfo.InvariantCulture);
-            return string.Join(' ', parts);
+            string key = string.Join(' ', parts);
+            return UsesRange
+                ? key + " R:" + OpponentRange.Format() + " B:" + BluffPercent.ToString(CultureInfo.InvariantCulture)
+                : key;
         }
     }
+
+    /// <summary>Random opponents play a range narrower than any two (mirrors SimulationSetup.HasOpponentRange).</summary>
+    public bool UsesRange => EngineOpponents > 0 && !OpponentRange.IsAnyTwo;
+
+    /// <summary>The preset the range equals (position in <see cref="Range.PresetNames"/>), or −1 for a custom range.</summary>
+    public int RangePresetIndex
+    {
+        get
+        {
+            for (int i = 0; i < Range.PresetNames.Count; i++)
+            {
+                if (OpponentRange.Equals(Range.Preset(Range.PresetNames[i])))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+    }
+
+    /// <summary>"Any two", "Loose", "Standard", "Tight", or "Custom" when the range matches no preset.</summary>
+    public string RangeLabel => RangePresetIndex is int i and >= 0 ? RangePresetLabels[i] : "Custom";
+
+    public bool IsCustomRange => RangePresetIndex < 0;
+
+    /// <summary>The range tab's header, e.g. "Tight · 134 combos · 10.1% of hands".</summary>
+    public string RangeHeaderText =>
+        $"{RangeLabel} · {OpponentRange.Combos.ToString(CultureInfo.InvariantCulture)} combos · {PercentFormat.Value(OpponentRange.Percent)}% of hands";
+
+    /// <summary>The caption over the headline when a range is set (index.html eqBlock capMain).</summary>
+    public string RangeHeadlineCaption => BluffPercent > 0
+        ? $"vs their range + {BluffPercent.ToString(CultureInfo.InvariantCulture)}% bluffs"
+        : "vs their range";
+
+    /// <summary>The "vs any two cards" result, only while a range is in effect (null in the single-number view).</summary>
+    public OddsSnapshot? AnyTwoOdds => UsesRange ? Odds?.AnyTwo : null;
+
+    /// <summary>Both equities are shown: "vs any two cards" and "vs their range" (the headline).</summary>
+    public bool IsDual => AnyTwoOdds is not null;
+
+    /// <summary>The snapshot the headline shows: the vs-range half in a dual run, otherwise the run itself.</summary>
+    public OddsSnapshot? HeadlineOdds => Odds?.VsRange ?? Odds;
+
+    /// <summary>
+    /// The headline's run has counted everything. In a dual run the top-level IsComplete needs both halves, and an
+    /// exact vs-range half can sit beside a Monte Carlo any-two half that never completes, so this follows the
+    /// vs-range half.
+    /// </summary>
+    public bool HeadlineComplete => HeadlineOdds?.IsComplete ?? false;
+
     public bool HeadsUp => KnownOn && !WithPartner;
 
     public bool IsPartnerMode => KnownOn && WithPartner;
@@ -131,9 +219,11 @@ public sealed record ViewModel
     /// <summary>The one-sentence reason odds can't run, or null (index.html gate()).</summary>
     public string? Gate()
     {
+        // The engine rejects an empty range ("The opponent range is empty."), so it blocks like a missing card.
+        string? rangeGate = EngineOpponents > 0 && OpponentRange.IsEmpty ? "Pick at least one hand in the opponent range" : null;
         if (!AnyCard)
         {
-            return null; // empty deal: fully random, as in 2009
+            return rangeGate; // empty deal: fully random, as in 2009
         }
 
         int you = YouCards.Length;
@@ -168,7 +258,7 @@ public sealed record ViewModel
             return "Partner mode needs at least one random opponent";
         }
 
-        return null;
+        return rangeGate;
     }
 
     /// <summary>index.html stage().</summary>
@@ -218,11 +308,12 @@ public sealed record ViewModel
         return CardOwner.None;
     }
 
-    /// <summary>An exact enumeration that has not finished: its tally is part-done, not an estimate.</summary>
-    public bool IsEnumerating => Odds is { IsExact: true, IsComplete: false };
+    /// <summary>An exact enumeration that has not finished: its tally is part-done, not an estimate (the headline
+    /// half in a dual run; the top-level IsExact already mirrors it).</summary>
+    public bool IsEnumerating => Odds is { IsExact: true } && !HeadlineComplete;
 
-    /// <summary>An exact enumeration that has counted every deal.</summary>
-    public bool IsExactComplete => Odds is { IsExact: true, IsComplete: true };
+    /// <summary>An exact enumeration that has counted every deal (the headline half in a dual run).</summary>
+    public bool IsExactComplete => Odds is { IsExact: true } && HeadlineComplete;
 
     public string StatusText => RunState switch
     {
@@ -314,7 +405,11 @@ public sealed record ViewModel
 
     // ---- the engine run ----
 
-    /// <summary>The engine setup for this deal (heads-up plays no random opponents).</summary>
+    /// <summary>
+    /// The engine setup for this deal (heads-up plays no random opponents). The range goes in only while it is in
+    /// effect (<see cref="UsesRange"/>): with no random opponents an empty range would otherwise fail the engine's
+    /// validation although nobody plays it.
+    /// </summary>
     public SimulationSetup ToSetup() => new()
     {
         PlayerHole = YouCards,
@@ -322,6 +417,8 @@ public sealed record ViewModel
         IsPartner = KnownOn && WithPartner,
         RandomOpponents = HeadsUp ? 0 : Opponents,
         Board = BoardCards,
+        OpponentRange = UsesRange ? OpponentRange : null,
+        BluffPercent = BluffPercent,
     };
 
     /// <summary>Random opponents the engine plays (0 in heads-up).</summary>
@@ -353,8 +450,12 @@ public sealed record ViewModel
         }
     }
 
-    /// <summary>The distinct deals an exact run enumerates, divided by the same k! as <see cref="ShownHands"/>.</summary>
-    public long ShownDeals => Odds is null ? 0 : Odds.DealCount / OpponentOrderings;
+    /// <summary>The distinct deals an exact run enumerates, divided by the same k! as <see cref="ShownHands"/> (the
+    /// headline half's own count in a dual run; the top level holds the larger of the two).</summary>
+    public long ShownDeals => HeadlineOdds is null ? 0 : HeadlineOdds.DealCount / OpponentOrderings;
+
+    /// <summary>"2 × " before the hands and speed of a dual Monte Carlo run (two simulations at once).</summary>
+    private string DualPrefix => IsDual && Odds is { IsExact: false } ? "2 × " : "";
 
     /// <summary>k! for k random opponents: the orderings the engine counts as separate deals.</summary>
     private long OpponentOrderings
@@ -374,7 +475,7 @@ public sealed record ViewModel
     /// <summary>The count; "hands / deals" while an exact run is still enumerating.</summary>
     public string FooterHandsValue => IsEnumerating
         ? $"{ShownHands.ToString("N0", CultureInfo.InvariantCulture)} / {ShownDeals.ToString("N0", CultureInfo.InvariantCulture)}"
-        : ShownHands.ToString("N0", CultureInfo.InvariantCulture);
+        : DualPrefix + ShownHands.ToString("N0", CultureInfo.InvariantCulture);
 
     public string FooterSpeedLabel => IsEnumerating ? "Elapsed" : Odds is { IsExact: true } ? "Finished in" : "Speed";
 
@@ -393,9 +494,9 @@ public sealed record ViewModel
                 return seconds < 0.01 ? "< 0.01 s" : seconds.ToString("0.00", CultureInfo.InvariantCulture) + " s";
             }
 
-            return (Odds.HandsPerSecond / 1e6).ToString("0.0", CultureInfo.InvariantCulture) + "M/s";
+            return DualPrefix + (Odds.HandsPerSecond / 1e6).ToString("0.0", CultureInfo.InvariantCulture) + "M/s";
         }
     }
 
-    public string FooterMethodValue => Odds is null ? "—" : Odds.IsExact ? "Exact" : "Monte Carlo";
+    public string FooterMethodValue => Odds is null ? "—" : Odds.IsExact ? "Exact" : IsDual ? "Monte Carlo ×2" : "Monte Carlo";
 }

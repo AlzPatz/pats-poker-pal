@@ -97,9 +97,13 @@ public static class Layout
     public const float PipPitch = 20;
     public const float OpponentNoteY = 186;
 
-    /// <summary>"They play" range strip (static chrome in this ticket).</summary>
+    /// <summary>"They play" range strip: preset pills, Edit/Custom, and the Bluffing slider.</summary>
     public const float RangeBarY = 230;
     public const float RangeBarHeight = 32;
+
+    /// <summary>Bluffing slider track width (index.html .slider) and its step in percent.</summary>
+    public const float BluffSliderWidth = 96;
+    public const int BluffStep = 5;
 
     /// <summary>Board row: caps labels at 274, slots at 298.</summary>
     public const float BoardLabelY = 274;
@@ -127,6 +131,27 @@ public static class Layout
     /// <summary>Deck cell for row (0..3 = ♠ ♥ ♦ ♣) and column (0..12 = A → 2).</summary>
     public static RectF DeckCell(int row, int column) =>
         new(DeckGridX + column * DeckPitchX, DeckGridY + row * DeckPitchY, DeckCellWidth, DeckCellHeight);
+
+    // ---- range editor (Opponent range tab, in place of the deck; index.html .rgrid/.rside) ----
+    public const float RangeGridX = 36;
+    public const float RangeGridY = 494;
+    public const float RangeCellWidth = 36;
+    public const float RangeCellHeight = 16;
+    public const float RangeCellGap = 2;
+    public const float RangeCellRadius = 3;
+
+    /// <summary>13×13 grid: 13·36 + 12·2 = 492 wide, 13·16 + 12·2 = 232 tall.</summary>
+    public const float RangeGridWidth = 13 * RangeCellWidth + 12 * RangeCellGap;
+    public const float RangeGridHeight = 13 * RangeCellHeight + 12 * RangeCellGap;
+
+    /// <summary>Side column (count, note, presets, bluff note): 16 px right of the grid, to the panel's content edge.</summary>
+    public const float RangeSideX = RangeGridX + RangeGridWidth + 16;
+    public const float RangeSideWidth = LeftInnerRight - RangeSideX;
+
+    /// <summary>Range grid cell for row and column 0..12 = A → 2 (HandClass.FromGrid: pairs on the diagonal).</summary>
+    public static RectF RangeCell(int row, int column) =>
+        new(RangeGridX + column * (RangeCellWidth + RangeCellGap), RangeGridY + row * (RangeCellHeight + RangeCellGap),
+            RangeCellWidth, RangeCellHeight);
 
     // ---- odds panel ----
     public const float OddsInnerX = 792;
@@ -165,6 +190,16 @@ public static class Layout
     public const float BarHeight = 8;
     public const float LegendGap = 6;
     public const float LegendLine = 16;
+
+    /// <summary>Dual equity (a range is set): the caption line over each number, and the "vs any two" value line
+    /// (index.html .alt .k 11/14, .alt .av 20/26).</summary>
+    public const float DualCaptionLine = 14;
+    public const float AltValueLine = 26;
+
+    /// <summary>.alt: padding-right 14, 1 px border-right, margin-right 2; the headline group's margin-left 14.</summary>
+    public const float AltPadRight = 14;
+    public const float AltMarginRight = 2;
+    public const float DualGroupGap = 14;
 
     /// <summary>After the last block's 8 px margin: the table wrapper's margin-top 4 plus table.cats margin-top 4.</summary>
     public const float TableGap = 8;

@@ -20,6 +20,8 @@ public class SceneBuilderTests
     [InlineData('d')]
     [InlineData('e')]
     [InlineData('f')]
+    [InlineData('g')]
+    [InlineData('h')]
     public void Every_state_builds_the_same_ops_twice_and_stays_in_the_virtual_frame(char state)
     {
         var vm = BuiltStates.Get(state);
@@ -240,7 +242,7 @@ public class SceneBuilderTests
 
     private static bool IsPercentStyle(TextStyle s) =>
         s == Theme.Headline || s == Theme.Secondary || s == Theme.Margin || s == Theme.Legend
-        || s == Theme.CellValue || s == Theme.CellValueTop;
+        || s == Theme.CellValue || s == Theme.CellValueTop || s == Theme.AltValue || s == Theme.RangeCount;
 
     [Theory]
     [InlineData('a')]
@@ -249,6 +251,8 @@ public class SceneBuilderTests
     [InlineData('d')]
     [InlineData('e')]
     [InlineData('f')]
+    [InlineData('g')]
+    [InlineData('h')]
     public void No_percentage_text_has_two_decimals(char state)
     {
         var percentTexts = Build(BuiltStates.Get(state)).OfType<TextOp>().Where(t => IsPercentStyle(t.Style)).ToList();
@@ -282,6 +286,104 @@ public class SceneBuilderTests
         var legend = texts.Where(t => t.Style == Theme.Legend).ToList();
         Assert.NotEmpty(legend);
         Assert.All(legend, t => Assert.Equal(Theme.Text3, t.Colour));
+    }
+
+    [Fact]
+    public void State_g_draws_both_equities_the_range_column_and_the_dual_footer()
+    {
+        var texts = Build(BuiltStates.Get('g')).OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == "vs any two cards" && t.Style == Theme.AltCaption);
+        Assert.Contains(texts, t => t.Text == "vs their range + 25% bluffs" && t.Style == Theme.AltCaption);
+        Assert.Contains(texts, t => t.Text == "bar: vs their range");
+        Assert.DoesNotContain(texts, t => t.Text == "equity" && t.Style == Theme.LegendLabel);
+        Assert.Contains(texts, t => t.Text == "Opp. range" && t.Style == Theme.TableHead);
+        Assert.DoesNotContain(texts, t => t.Text == "Avg opp.");
+        Assert.Contains(texts, t => t.Text == "Monte Carlo ×2");
+        Assert.Contains(texts, t => t.Style == Theme.FooterValue && t.Text.StartsWith("2 × ", StringComparison.Ordinal));
+
+        var headline = Assert.Single(texts, t => t.Style == Theme.Headline);
+        var alt = Assert.Single(texts, t => t.Style == Theme.AltValue);
+        Assert.Matches(@"^\d+\.\d%$", alt.Text);
+        Assert.Equal(Theme.Text2, alt.Colour);
+        Assert.True(alt.X < headline.X, "the any-two figure sits left of the headline");
+
+        // The strip: Tight lit, the slider live at 25%.
+        Assert.Contains(texts, t => t.Text == "Tight" && t.Style == Theme.Medium12);
+        Assert.Contains(texts, t => t.Text == "Edit");
+        var bluff = Assert.Single(texts, t => t.Style == Theme.Bluff);
+        Assert.Equal("25%", bluff.Text);
+        Assert.Equal(1f, bluff.Colour.A, 3);
+    }
+
+    [Fact]
+    public void State_h_draws_the_range_editor_instead_of_the_deck()
+    {
+        var ops = Build(BuiltStates.Get('h'));
+        var texts = ops.OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == "Done");
+        var label = Assert.Single(texts, t => t.Text == "Tight" && t.Style == Theme.Button13);
+        var rest = Assert.Single(texts, t => t.Text == " · 134 combos · 10.1% of hands");
+        Assert.Equal(Theme.Text, label.Colour);
+        Assert.Equal(Theme.Text2, rest.Colour);
+        Assert.True(rest.X > label.X);
+        Assert.Contains(texts, t => t.Text == "134 combos · 10.1%" && t.Style == Theme.RangeCount);
+        Assert.DoesNotContain(texts, t => t.Text.StartsWith("Type cards into", StringComparison.Ordinal));
+        Assert.DoesNotContain(ops.OfType<SpriteOp>(), s => s.Key.StartsWith("deck/", StringComparison.Ordinal));
+
+        // Lit cells: one 36×16 slate rect per class in the range, with the class name in the bold bg-coloured style.
+        var tight = PatsPokerPal.Engine.Range.Preset("Tight 10%");
+        var lit = ops.OfType<RoundedRectOp>().Where(o => o.Colour == Theme.Opp && Near(o.Rect.W, 36) && Near(o.Rect.H, 16)).ToList();
+        Assert.Equal(tight.ClassCount, lit.Count);
+        Assert.Contains(lit, o => Same(o.Rect, Layout.RangeCell(0, 0))); // AA
+        Assert.Contains(texts, t => t.Text == "AA" && t.Style == Theme.RangeCellOn && t.Colour == Theme.Bg);
+        Assert.Contains(texts, t => t.Text == "72o" && t.Style == Theme.RangeCell && t.Colour == Theme.Text3);
+        Assert.Equal(169, texts.Count(t => t.Style == Theme.RangeCell || t.Style == Theme.RangeCellOn));
+
+        // Side column: preset buttons and the bluff note with the share in amber.
+        Assert.Contains(texts, t => t.Text == "Standard" && t.Style == Theme.Caption11);
+        Assert.Contains(texts, t => t.Text == "25%" && t.Style == Theme.RangeNoteBold && t.Colour == Theme.Tie);
+        Assert.Contains(texts, t => t.Text == "Bluffing " && t.Style == Theme.RangeNote);
+    }
+
+    [Fact]
+    public void Hovered_range_cell_gets_a_1px_inset_ring()
+    {
+        var hand = PatsPokerPal.Engine.HandClass.FromGrid(2, 5);
+        var ops = Build(MockStates.Deal('h') with { HoverRangeCell = hand.Index });
+        var ring = Assert.Single(ops.OfType<OutlineOp>(), o => Same(o.Rect, Layout.RangeCell(2, 5)));
+        Assert.Equal(1f, ring.Thickness);
+        Assert.Equal(Theme.Text2, ring.Colour);
+    }
+
+    [Fact]
+    public void Any_two_keeps_the_single_number_view()
+    {
+        var ops = Build(BuiltStates.Get('b'));
+        var texts = ops.OfType<TextOp>().ToList();
+        Assert.DoesNotContain(texts, t => t.Text == "vs any two cards");
+        Assert.DoesNotContain(texts, t => t.Style == Theme.AltValue || t.Style == Theme.AltCaption);
+        Assert.Contains(texts, t => t.Text == "Avg opp." && t.Style == Theme.TableHead);
+        Assert.Contains(texts, t => t.Text == "equity" && t.Style == Theme.LegendLabel);
+        Assert.Contains(texts, t => t.Text == "Monte Carlo");
+        Assert.DoesNotContain(texts, t => t.Text.Contains('×'));
+
+        // The strip: Any two lit, Edit, and the slider dimmed at 40%.
+        Assert.Contains(texts, t => t.Text == "Edit");
+        var bluff = Assert.Single(texts, t => t.Style == Theme.Bluff);
+        Assert.Equal(0.40f, bluff.Colour.A, 3);
+        Assert.Contains(ops.OfType<OutlineOp>(), o => o.Colour == Theme.Opp && Near(o.Rect.H, 30)); // the lit pill
+    }
+
+    [Fact]
+    public void Custom_range_names_the_pill_custom()
+    {
+        var custom = MockStates.Deal('g') with
+        {
+            OpponentRange = PatsPokerPal.Engine.Range.Preset("Tight 10%").Toggle(PatsPokerPal.Engine.HandClass.Parse("AA")),
+        };
+        var texts = Build(custom).OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == "Custom" && t.Style == Theme.Medium12);
+        Assert.DoesNotContain(texts, t => t.Text == "Edit");
     }
 
     [Fact]

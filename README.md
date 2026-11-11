@@ -33,6 +33,15 @@ Keys:
 The odds start whenever the deal is valid and restart on any change; exact cases finish by themselves and show
 "Exact". When the deal can't run, the odds panel says why.
 
+Opponent ranges: the "They play" strip picks the hands the random opponents hold (Any two, Loose 40%, Standard 25%,
+Tight 10%), and the Bluffing slider sets how often each of them holds any two cards instead (0 to 100% in steps
+of 5; off under Any two). The whole strip is off in heads-up, where the known hand has fixed cards. Edit ▶ (or the
+Opponent range tab above the deck) opens the 13×13 hand grid: click a hand to add or remove it, or hold the button
+and drag to paint several (the first hand decides add or remove); the range becomes Custom. Done goes back to the
+deck. With a range set, each equity block shows two numbers: "vs any two cards" (the true odds) and "vs their range
++ N% bluffs" (the headline, which the bar, legend and table follow), and the footer counts both runs ("2 × …",
+"Monte Carlo ×2"). The odds restart on every preset, hand or bluff change.
+
 ## Build, run and check
 
 Needs the .NET 10 SDK. Packages restore from the local NuGet cache (no network needed once cached).
@@ -49,7 +58,7 @@ The app reads these keys at start (all of them live in `src/PatsPokerPal.App/Too
 
 | key | meaning |
 |---|---|
-| `PPP_STATE` | Freezes a mock state, `a` to `f` (`docs/ui-mock/design-notes.md`), with no input and no live engine. The engine runs before the first frame: exact states run to completion, Monte Carlo states run seeded on one worker for a fixed hand count, then freeze. Unset (or anything else) runs the live app, starting from state `a`'s empty deal. |
+| `PPP_STATE` | Freezes a mock state, `a` to `h` (`docs/ui-mock/design-notes.md`; `g` and `h` play the Tight 10% preset with 25% bluffs, `h` with the range tab open), with no input and no live engine. The engine runs before the first frame: exact states run to completion, Monte Carlo states run seeded on one worker for a fixed hand count, then freeze. Unset (or anything else) runs the live app, starting from state `a`'s empty deal. |
 | `PPP_SHOT_DIR` | Directory to save `<dir>/state-<x>.png` of the window after the first full frame (`state-a.png` for the live app). With `PPP_INPUT_SCRIPT` the shot waits until the last scripted tick has run. |
 | `PPP_SHOT_EXIT` | `1` exits after the shot is written (only the exact value `1`). |
 | `PPP_WINDOW` | Forces the window size, `WxH` (e.g. `1920x1080`), for the scale checks. |

@@ -127,4 +127,15 @@ public static class Theme
     public static readonly TextStyle SlotLabel = new(FontNames.Sans400, 11, 16);
     public static readonly TextStyle UsedRank = new(FontNames.Sans700, 18, 24, TightTracking);
     public static readonly TextStyle Bluff = new(FontNames.Mono600, 13, 20);
+
+    // Dual equity (index.html .alt / .k / .av) and the range editor (.rc, .rcount, .rnote, .pbtn). The mock's
+    // weight 500 Sans has no bake; Sans 600 stands in, as elsewhere (Assets/README.md).
+    public static readonly TextStyle AltCaption = new(FontNames.Sans600, 11, 14);
+    public static readonly TextStyle AltValue = new(FontNames.Mono600, 20, 26);
+    public static readonly TextStyle RangeCell = new(FontNames.Mono500, 10, 16);
+    public static readonly TextStyle RangeCellOn = new(FontNames.Mono600, 10, 16);
+    public static readonly TextStyle RangeCount = new(FontNames.Mono600, 13, 18);
+    public static readonly TextStyle RangeNote = new(FontNames.Sans400, 11, 15);
+    public static readonly TextStyle RangeNoteBold = new(FontNames.Sans600, 11, 15);
+    public static readonly TextStyle RangePresetPercent = new(FontNames.Mono500, 11, 14);
 }

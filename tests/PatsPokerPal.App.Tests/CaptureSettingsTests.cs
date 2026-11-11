@@ -37,14 +37,15 @@ public class CaptureSettingsTests
     [InlineData("c", 'c')]
     [InlineData("f", 'f')]
     [InlineData(" e ", 'e')]
-    public void State_accepts_letters_a_to_f(string value, char expected)
+    [InlineData("g", 'g')]
+    [InlineData("h", 'h')]
+    public void State_accepts_letters_a_to_h(string value, char expected)
     {
         Assert.Equal(expected, From(("PPP_STATE", value)).State);
     }
 
     [Theory]
-    [InlineData("g")]
-    [InlineData("h")]
+    [InlineData("i")]
     [InlineData("")]
     [InlineData("ab")]
     [InlineData("1")]

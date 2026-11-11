@@ -103,6 +103,21 @@ public class TextLayoutTests
     }
 
     [Fact]
+    public void The_unbaked_multiplication_sign_is_drawn_as_x()
+    {
+        // '×' is not in the baked fonts (Assets/README.md), so it would otherwise draw as '?'.
+        Assert.Equal("2 x 3,120,000", TextLayout.Prepare(Theme.FooterValue, "2 × 3,120,000"));
+        Assert.Equal("Monte Carlo x2", TextLayout.Prepare(Theme.FooterMethod, "Monte Carlo ×2"));
+        foreach (string family in FontNames.All)
+        {
+            foreach (var font in RepoPaths.LoadedFonts[family].Subfonts)
+            {
+                Assert.True(font.Has('x'));
+            }
+        }
+    }
+
+    [Fact]
     public void Line_box_centres_the_font_content_area()
     {
         // lineHeight 14 at 10 px in a 20 px line box: half-leading 3, baseline 3 + 11 = 14.

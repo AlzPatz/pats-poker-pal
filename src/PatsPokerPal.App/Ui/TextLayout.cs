@@ -28,9 +28,13 @@ public static class TextLayout
         return best == int.MaxValue ? largest : best;
     }
 
-    /// <summary>The string actually drawn for a style (caps roles are uppercased in code).</summary>
+    /// <summary>
+    /// The string actually drawn for a style (caps roles are uppercased in code). '×' (the footer's "2 × …" and
+    /// "Monte Carlo ×2") is not in the baked character set (Assets/README.md), so 'x' stands in for it rather than
+    /// the '?' a missing glyph draws as.
+    /// </summary>
     public static string Prepare(TextStyle style, string text) =>
-        style.Upper ? text.ToUpperInvariant() : text;
+        (style.Upper ? text.ToUpperInvariant() : text).Replace('×', 'x');
 
     /// <summary>
     /// Width at <paramref name="size"/> px: Σ xadvance·(size/baked) + Σ kerning·(size/baked) + tracking·size after

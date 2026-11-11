@@ -17,12 +17,19 @@ public enum HitKind
     RunStop,
     ClearCard,
     ClearAll,
+    RangePreset,
+    RangeTab,
+    DeckTab,
+    RangeCell,
+    BluffSlider,
 }
 
 /// <summary>
 /// A hit: the kind and, where it matters, an index (slot index for <see cref="HitKind.Slot"/> and
 /// <see cref="HitKind.SlotClear"/>, <c>Card.Index</c> for <see cref="HitKind.DeckCard"/>, pip number 1..9 for
-/// <see cref="HitKind.Pip"/>).
+/// <see cref="HitKind.Pip"/>, the position in <c>Range.PresetNames</c> 0..3 for <see cref="HitKind.RangePreset"/>,
+/// <c>HandClass.Index</c> 0..168 for <see cref="HitKind.RangeCell"/>, and the bluff percent a slider band stands
+/// for, 0, 5, …, 100, for <see cref="HitKind.BluffSlider"/>).
 /// </summary>
 public readonly record struct HitTarget(HitKind Kind, int Index = 0)
 {
