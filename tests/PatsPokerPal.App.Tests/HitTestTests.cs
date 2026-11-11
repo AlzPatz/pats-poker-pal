@@ -192,6 +192,27 @@ public class HitTestTests
     }
 
     [Fact]
+    public void The_odds_feel_switch_resolves_from_its_centre_above_the_side_column_presets()
+    {
+        var scene = SceneOf(MockStates.Deal('h')); // range tab open
+        var segments = scene.Hits.Where(h => h.Target.Kind == HitKind.PresetStyle).ToList();
+        Assert.Equal(new[] { 0, 1 }, segments.Select(h => h.Target.Index).ToArray());
+
+        float presetsTop = scene.Hits.Where(h => h.Target.Kind == HitKind.RangePreset && h.Rect.X >= Layout.RangeSideX)
+            .Min(h => h.Rect.Y);
+        foreach (var h in segments)
+        {
+            Assert.True(h.Rect.X >= Layout.RangeSideX, $"segment {h.Target.Index} starts left of the side column");
+            Assert.True(h.Rect.Right <= Layout.RangeSideX + Layout.RangeSideWidth);
+            Assert.True(h.Rect.Bottom <= presetsTop, $"segment {h.Target.Index} overlaps the preset buttons");
+            Assert.Equal(h.Target, scene.HitAt(h.Rect.CentreX, h.Rect.CentreY));
+        }
+
+        // Odds on the left, Feel on the right.
+        Assert.True(segments[0].Rect.Right <= segments[1].Rect.X);
+    }
+
+    [Fact]
     public void Range_strip_has_presets_edit_and_21_slider_bands_with_a_range_set()
     {
         var scene = SceneOf(MockStates.Deal('g'));

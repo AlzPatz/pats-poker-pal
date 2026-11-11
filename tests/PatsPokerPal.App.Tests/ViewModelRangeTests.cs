@@ -122,6 +122,61 @@ public class ViewModelRangeTests
     }
 
     [Fact]
+    public void Preset_style_defaults_to_odds_with_no_tag()
+    {
+        var vm = new ViewModel();
+        Assert.Equal(PresetStyle.Odds, vm.PresetStyle);
+        Assert.Equal("", vm.RangePresetTag);
+        Assert.Equal("Odds|Feel", string.Join("|", ViewModel.PresetStyleNames));
+        Assert.Equal(" · feel", ViewModel.FeelTag);
+    }
+
+    [Fact]
+    public void Feel_presets_match_under_feel_and_carry_the_tag_only_on_loose_standard_and_tight()
+    {
+        var feel = Deal() with { PresetStyle = PresetStyle.Feel, OpponentRange = Range.Preset("Tight 10%", PresetStyle.Feel) };
+        Assert.Equal("Tight", feel.RangeLabel);
+        Assert.Equal(3, feel.RangePresetIndex);
+        Assert.Equal("Tight · 128 combos · 9.7% of hands", feel.RangeHeaderText);
+        Assert.Equal(" · feel", feel.RangePresetTag);
+        Assert.Equal(" · feel", (feel with { OpponentRange = Range.Preset("Loose 40%", PresetStyle.Feel) }).RangePresetTag);
+        Assert.Equal(" · feel", (feel with { OpponentRange = Range.Preset("Standard 25%", PresetStyle.Feel) }).RangePresetTag);
+        Assert.Equal("Standard · 326 combos · 24.6% of hands",
+            (feel with { OpponentRange = Range.Preset("Standard 25%", PresetStyle.Feel) }).RangeHeaderText);
+
+        // The Odds Tight under Feel matches no Feel preset: Custom, no tag.
+        var oddsTightUnderFeel = feel with { OpponentRange = Tight };
+        Assert.Equal("Custom", oddsTightUnderFeel.RangeLabel);
+        Assert.Equal(-1, oddsTightUnderFeel.RangePresetIndex);
+        Assert.Equal("", oddsTightUnderFeel.RangePresetTag);
+
+        // Any two never shows a tag; nor does Odds.
+        var anyTwo = feel with { OpponentRange = Range.AnyTwo };
+        Assert.Equal("Any two", anyTwo.RangeLabel);
+        Assert.Equal("", anyTwo.RangePresetTag);
+        Assert.Equal("", (Deal() with { OpponentRange = Tight }).RangePresetTag);
+    }
+
+    [Fact]
+    public void Preset_style_caption_follows_the_style()
+    {
+        Assert.Equal("strongest hands vs a random hand", new ViewModel().PresetStyleCaption);
+        Assert.Equal("the hands real players play", new ViewModel { PresetStyle = PresetStyle.Feel }.PresetStyleCaption);
+    }
+
+    [Fact]
+    public void Preflop_non_pairs_are_named_by_high_card_and_kicker()
+    {
+        Assert.Equal(("Now", "Ace high (J kicker)"), Deal().MadeHandLine(0));
+        var reversed = new ViewModel { Slots = Slots("Jd Ah", ""), Opponents = 1 };
+        Assert.Equal(("Now", "Ace high (J kicker)"), reversed.MadeHandLine(0));
+        Assert.Equal(("Now", "King high (T kicker)"), new ViewModel { Slots = Slots("Kc Th", ""), Opponents = 1 }.MadeHandLine(0));
+        Assert.Equal(("Now", "Seven high (2 kicker)"), new ViewModel { Slots = Slots("7c 2h", ""), Opponents = 1 }.MadeHandLine(0));
+        Assert.Equal(("Now", "Pair of Aces"), new ViewModel { Slots = Slots("Ac Ah", ""), Opponents = 1 }.MadeHandLine(0));
+        Assert.Null(new ViewModel { Slots = Slots("Ac", ""), Opponents = 1 }.MadeHandLine(0));
+    }
+
+    [Fact]
     public void Dual_monte_carlo_footer_counts_both_runs()
     {
         var vm = Deal() with { OpponentRange = Tight, Odds = DualMonteCarlo };

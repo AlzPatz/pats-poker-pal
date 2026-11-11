@@ -286,37 +286,45 @@ public sealed class SceneBuilder
 
             // Preset pills, then Edit (or Custom when the range matches no preset).
             int preset = vm.RangePresetIndex;
-            var pills = new (string Bold, string Tail, bool On, HitKind Kind, int Index)[5];
+            var pills = new (string Bold, string Tail, string Tag, bool On, HitKind Kind, int Index)[5];
             for (int i = 0; i < 4; i++)
             {
                 string tail = i == 0 ? "" : " " + ViewModel.RangePresetPercents[i].ToString(System.Globalization.CultureInfo.InvariantCulture) + "%";
-                pills[i] = (ViewModel.RangePresetLabels[i], tail, preset == i, HitKind.RangePreset, i);
+
+                // " · feel" on the lit Loose/Standard/Tight pill while Feel is on (RangePresetTag is "" otherwise).
+                string tag = i is >= 1 and <= 3 && preset == i ? vm.RangePresetTag : "";
+                pills[i] = (ViewModel.RangePresetLabels[i], tail, tag, preset == i, HitKind.RangePreset, i);
             }
 
-            // '▸' is not baked (Assets/README.md); '▶' stands in.
-            pills[4] = (vm.IsCustomRange ? "Custom" : "Edit", " ▶", vm.IsCustomRange || vm.RangeTabOpen, HitKind.RangeTab, 0);
+            pills[4] = (vm.IsCustomRange ? "Custom" : "Edit", " ▸", "", vm.IsCustomRange || vm.RangeTabOpen, HitKind.RangeTab, 0);
 
             // Shrink the pill padding (never the labels) if "Custom" would run into the slider group.
             float x = Layout.LeftInnerX + capW + 10;
             float textW = 0;
             foreach (var p in pills)
             {
-                textW += Measure(Theme.Medium12, p.Bold) + Measure(TailStyle(p.Tail), p.Tail);
+                textW += Measure(Theme.Medium12, p.Bold) + Measure(TailStyle(p.Tail), p.Tail) + Measure(Theme.RangePresetPercent, p.Tag);
             }
 
             float available = bx - 10 - x - 4 * 4 - 5 * 2;
             float pad = MathF.Max(4, MathF.Min(10, (available - textW) / 10f));
-            foreach (var (bold, rest, on, kind, index) in pills)
+            foreach (var (bold, rest, tag, on, kind, index) in pills)
             {
                 float bw = Measure(Theme.Medium12, bold);
                 var restStyle = TailStyle(rest);
-                float w = 1 + pad + bw + Measure(restStyle, rest) + pad + 1;
+                float tailW = Measure(restStyle, rest);
+                float w = 1 + pad + bw + tailW + Measure(Theme.RangePresetPercent, tag) + pad + 1;
                 var r = new RectF(x, cy - 15, w, 30);
                 Bordered(r, 8, on ? Theme.Opp.WithAlpha(Theme.PillOnAlpha) : Theme.Surface2, on ? Theme.Opp : Theme.Border);
                 Text(Theme.Medium12, bold, x + 1 + pad, cy - 8, Theme.Text);
                 if (rest.Length > 0)
                 {
                     Text(restStyle, rest, x + 1 + pad + bw, cy - 8, on ? Theme.Text : Theme.Text2);
+                }
+
+                if (tag.Length > 0)
+                {
+                    Text(Theme.RangePresetPercent, tag, x + 1 + pad + bw + tailW, cy - 7, Theme.Text3);
                 }
 
                 if (!headsUp)
@@ -364,7 +372,7 @@ public sealed class SceneBuilder
         });
     }
 
-    private static TextStyle TailStyle(string tail) => tail == " ▶" ? Theme.Caption11 : Theme.Medium12;
+    private static TextStyle TailStyle(string tail) => tail == " ▸" ? Theme.Caption11 : Theme.Medium12;
 
     private void GroupLabel(float x, string text, Rgba swatch)
     {
@@ -556,7 +564,8 @@ public sealed class SceneBuilder
     /// <summary>
     /// The Opponent range tab (index.html deckhead and rangeEditor): the header "Tight · 134 combos · 10.1% of
     /// hands" with a ghost Done button, the 13×13 grid (pairs on the diagonal, suited above, offsuit below; lit
-    /// classes in the opponent slate), and the side column with the count, notes and the 2×2 preset buttons.
+    /// classes in the opponent slate), and the side column with the count, notes, the Odds | Feel switch with its
+    /// caption, and the 2×2 preset buttons.
     /// </summary>
     private void RangeEditor(ViewModel vm, float headerX, float cy)
     {
@@ -608,6 +617,29 @@ public sealed class SceneBuilder
         }
 
         y += 6;
+
+        // Odds | Feel switch (the Deck | Opponent range tabs' look): two segments inset 2 px, the active one in
+        // surface-3. Always clickable: it only changes how the presets are built.
+        const float switchH = 26;
+        Bordered(new RectF(x, y, w, switchH), 6, Theme.Surface2, Theme.Border);
+        float segW = (w - 4) / 2f;
+        for (int k = 0; k < ViewModel.PresetStyleNames.Length; k++)
+        {
+            var seg = new RectF(x + 2 + k * segW, y + 2, segW, switchH - 4);
+            bool active = (int)vm.PresetStyle == k;
+            if (active)
+            {
+                RRect(seg, 4, Theme.Surface3);
+            }
+
+            Text(Theme.Caption11, ViewModel.PresetStyleNames[k], seg.CentreX, y + 6, active ? Theme.Text : Theme.Text3, Align.Centre);
+            Hit(HitKind.PresetStyle, seg, k);
+        }
+
+        y += switchH + 4;
+        Text(Theme.RangeNote, vm.PresetStyleCaption, x, y, Theme.Text3);
+        y += Theme.RangeNote.LineHeight + 6;
+
         const float buttonH = 26, gap = 4;
         float buttonW = (w - gap) / 2f;
         int preset = vm.RangePresetIndex;
@@ -1034,9 +1066,19 @@ public sealed class SceneBuilder
         Rect(new RectF(Layout.OddsInnerX, top, Layout.OddsInnerWidth, 1), Theme.Border);
         float ky = top + 1 + 10;
         float vy = ky + 14;
+
+        // While enumerating, "hands / deals" can overrun its cell into Elapsed (73,728 / 1,712,304): then show just
+        // the count, since the headline already shows the progress %. Measured through every bake (the widest the
+        // window can draw it): at the 14 px bake alone that string is 144 px and passes, but 151–156 px elsewhere.
+        string hands = vm.FooterHandsValue;
+        if (vm.IsEnumerating && TextLayout.MeasureWidest(_fonts, Theme.FooterValue, hands) > Layout.FooterColumnWidth)
+        {
+            hands = vm.FooterHandsCount;
+        }
+
         (string Key, string Value, TextStyle Style)[] cells =
         [
-            (vm.FooterHandsLabel, vm.FooterHandsValue, Theme.FooterValue),
+            (vm.FooterHandsLabel, hands, Theme.FooterValue),
             (vm.FooterSpeedLabel, vm.FooterSpeedValue, Theme.FooterValue),
             ("Method · margin is 95%", vm.FooterMethodValue, Theme.FooterMethod),
         ];

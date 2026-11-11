@@ -277,6 +277,39 @@ public class RangeTests
         Assert.Throws<ArgumentException>(() => Range.Preset("Medium 30%"));
     }
 
+    [Theory]
+    [InlineData("Any two", Range.FeelAnyTwo, 1326, 100.0)]
+    [InlineData("Loose 40%", Range.FeelLoose, 518, 39.06)]
+    [InlineData("Standard 25%", Range.FeelStandard, 326, 24.59)]
+    [InlineData("Tight 10%", Range.FeelTight, 128, 9.65)]
+    public void Feel_presets_are_the_fixed_strings_with_their_combo_counts(string name, string feel, int combos, double percent)
+    {
+        var range = Range.Preset(name, PresetStyle.Feel);
+        Assert.Equal(combos, range.Combos);
+        Assert.Equal(percent, Math.Round(range.Percent, 2));
+        Assert.Equal(Range.Parse(feel), range);
+        Assert.Same(range, Range.Preset(name, PresetStyle.Feel));
+        Assert.Same(range, Range.Preset(name.ToUpperInvariant(), PresetStyle.Feel));
+
+        // The default style is Odds, unchanged.
+        Assert.Same(Range.Preset(name), Range.Preset(name, PresetStyle.Odds));
+        if (name != "Any two")
+        {
+            Assert.NotEqual(Range.Preset(name, PresetStyle.Odds), range);
+        }
+    }
+
+    [Fact]
+    public void Feel_strings_are_exactly_the_tickets()
+    {
+        Assert.Equal("any", Range.FeelAnyTwo);
+        Assert.Equal("22+ A2s+ K5s+ Q7s+ J7s+ T7s+ 97s+ 86s+ 75s+ 64s+ 54s A2o+ K9o+ Q9o+ J9o+ T9o 98o", Range.FeelLoose);
+        Assert.Equal("22+ A2s+ K9s+ Q9s+ J9s+ T9s 98s 87s 76s 65s A8o+ KTo+ QTo+ JTo", Range.FeelStandard);
+        Assert.Equal("77+ ATs+ KTs+ QJs AJo+ KQo", Range.FeelTight);
+        Assert.Equal(PresetStyle.Odds, default(PresetStyle));
+        Assert.Throws<ArgumentException>(() => Range.Preset("Medium 30%", PresetStyle.Feel));
+    }
+
     private static void AssertCell(string hand, int row, int column)
     {
         var cell = HandClass.Parse(hand).GridCell;

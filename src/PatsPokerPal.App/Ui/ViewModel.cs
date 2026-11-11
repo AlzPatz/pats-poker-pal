@@ -113,11 +113,20 @@ public sealed record ViewModel
     /// <summary>What the held left button is doing (set by a click, cleared on release).</summary>
     public PointerDrag Drag { get; init; }
 
+    /// <summary>How the presets are built (the editor's Odds | Feel switch); Odds is the default.</summary>
+    public PresetStyle PresetStyle { get; init; } = PresetStyle.Odds;
+
     /// <summary>Short pill labels for <see cref="Range.PresetNames"/>, in the same order.</summary>
     public static readonly string[] RangePresetLabels = ["Any two", "Loose", "Standard", "Tight"];
 
     /// <summary>The nominal share of each preset, for the pills and preset buttons ("40%").</summary>
     public static readonly int[] RangePresetPercents = [100, 40, 25, 10];
+
+    /// <summary>The switch's segment texts, in <see cref="Engine.PresetStyle"/> order (Odds, Feel).</summary>
+    public static readonly string[] PresetStyleNames = ["Odds", "Feel"];
+
+    /// <summary>The dim tag after the lit Loose/Standard/Tight pill while Feel is on.</summary>
+    public const string FeelTag = " · feel";
 
     // ---- derived ----
 
@@ -149,14 +158,17 @@ public sealed record ViewModel
     /// <summary>Random opponents play a range narrower than any two (mirrors SimulationSetup.HasOpponentRange).</summary>
     public bool UsesRange => EngineOpponents > 0 && !OpponentRange.IsAnyTwo;
 
-    /// <summary>The preset the range equals (position in <see cref="Range.PresetNames"/>), or −1 for a custom range.</summary>
+    /// <summary>
+    /// The preset the range equals in the active <see cref="PresetStyle"/> (position in
+    /// <see cref="Range.PresetNames"/>), or −1 for a custom range.
+    /// </summary>
     public int RangePresetIndex
     {
         get
         {
             for (int i = 0; i < Range.PresetNames.Count; i++)
             {
-                if (OpponentRange.Equals(Range.Preset(Range.PresetNames[i])))
+                if (OpponentRange.Equals(Range.Preset(Range.PresetNames[i], PresetStyle)))
                 {
                     return i;
                 }
@@ -170,6 +182,18 @@ public sealed record ViewModel
     public string RangeLabel => RangePresetIndex is int i and >= 0 ? RangePresetLabels[i] : "Custom";
 
     public bool IsCustomRange => RangePresetIndex < 0;
+
+    /// <summary>The one-line caption under the Odds | Feel switch.</summary>
+    public string PresetStyleCaption => PresetStyle == PresetStyle.Feel
+        ? "the hands real players play"
+        : "strongest hands vs a random hand";
+
+    /// <summary>
+    /// <see cref="FeelTag"/> while Feel is on and the range is the Loose, Standard or Tight preset; otherwise "" (Odds,
+    /// Any two and Custom never show a tag).
+    /// </summary>
+    public string RangePresetTag =>
+        PresetStyle == PresetStyle.Feel && RangePresetIndex is >= 1 and <= 3 ? FeelTag : "";
 
     /// <summary>The range tab's header, e.g. "Tight · 134 combos · 10.1% of hands".</summary>
     public string RangeHeaderText =>
@@ -343,8 +367,15 @@ public sealed record ViewModel
 
         if (board.Length == 0)
         {
-            // Preflop: only a pocket pair is a made hand worth naming (mock state b, "Now: Pair of Aces").
-            return hole[0].Rank == hole[1].Rank ? ("Now", $"Pair of {Plural(hole[0].Rank)}") : null;
+            // Preflop: a pocket pair (mock state b, "Now: Pair of Aces"), else the high card and its kicker
+            // (mock state g, "Now: Ace high (J kicker)").
+            if (hole[0].Rank == hole[1].Rank)
+            {
+                return ("Now", $"Pair of {Plural(hole[0].Rank)}");
+            }
+
+            var (high, low) = hole[0].Rank > hole[1].Rank ? (hole[0], hole[1]) : (hole[1], hole[0]);
+            return ("Now", $"{Word(high.Rank)} high ({low.ToString()[..1]} kicker)");
         }
 
         int rank = BestRank(hole, board);
@@ -401,6 +432,23 @@ public sealed record ViewModel
         4 => "Fours",
         3 => "Threes",
         _ => "Twos",
+    };
+
+    private static string Word(int rank) => rank switch
+    {
+        14 => "Ace",
+        13 => "King",
+        12 => "Queen",
+        11 => "Jack",
+        10 => "Ten",
+        9 => "Nine",
+        8 => "Eight",
+        7 => "Seven",
+        6 => "Six",
+        5 => "Five",
+        4 => "Four",
+        3 => "Three",
+        _ => "Two",
     };
 
     // ---- the engine run ----
@@ -476,6 +524,9 @@ public sealed record ViewModel
     public string FooterHandsValue => IsEnumerating
         ? $"{ShownHands.ToString("N0", CultureInfo.InvariantCulture)} / {ShownDeals.ToString("N0", CultureInfo.InvariantCulture)}"
         : DualPrefix + ShownHands.ToString("N0", CultureInfo.InvariantCulture);
+
+    /// <summary>Just the enumerated count ("73,728"): the footer's fallback when "hands / deals" overruns its cell.</summary>
+    public string FooterHandsCount => ShownHands.ToString("N0", CultureInfo.InvariantCulture);
 
     public string FooterSpeedLabel => IsEnumerating ? "Elapsed" : Odds is { IsExact: true } ? "Finished in" : "Speed";
 

@@ -103,16 +103,25 @@ public class TextLayoutTests
     }
 
     [Fact]
-    public void The_unbaked_multiplication_sign_is_drawn_as_x()
+    public void The_multiplication_sign_and_small_triangle_are_drawn_as_real_glyphs()
     {
-        // '×' is not in the baked fonts (Assets/README.md), so it would otherwise draw as '?'.
-        Assert.Equal("2 x 3,120,000", TextLayout.Prepare(Theme.FooterValue, "2 × 3,120,000"));
-        Assert.Equal("Monte Carlo x2", TextLayout.Prepare(Theme.FooterMethod, "Monte Carlo ×2"));
-        foreach (string family in FontNames.All)
+        // Every subfont carries × (U+00D7) and ▸ (U+25B8) since bc5b694, so Prepare no longer swaps × for x.
+        Assert.Equal("2 × 3,120,000", TextLayout.Prepare(Theme.FooterValue, "2 × 3,120,000"));
+        Assert.Equal("Monte Carlo ×2", TextLayout.Prepare(Theme.FooterMethod, "Monte Carlo ×2"));
+        Assert.Equal("Edit ▸", TextLayout.Prepare(Theme.Medium12, "Edit ▸"));
+
+        var families = FontNames.All.ToList();
+        Assert.Contains(FontNames.Sans400, families);
+        Assert.Contains(FontNames.Sans600, families);
+        Assert.Contains(FontNames.Sans700, families);
+        foreach (string family in families)
         {
-            foreach (var font in RepoPaths.LoadedFonts[family].Subfonts)
+            var subfonts = RepoPaths.LoadedFonts[family].Subfonts.ToList();
+            Assert.NotEmpty(subfonts);
+            foreach (var font in subfonts)
             {
-                Assert.True(font.Has('x'));
+                Assert.True(font.Has(0x00D7), $"{family} {font.Size} lacks U+00D7");
+                Assert.True(font.Has(0x25B8), $"{family} {font.Size} lacks U+25B8");
             }
         }
     }

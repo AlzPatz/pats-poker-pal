@@ -29,12 +29,12 @@ public static class TextLayout
     }
 
     /// <summary>
-    /// The string actually drawn for a style (caps roles are uppercased in code). '×' (the footer's "2 × …" and
-    /// "Monte Carlo ×2") is not in the baked character set (Assets/README.md), so 'x' stands in for it rather than
-    /// the '?' a missing glyph draws as.
+    /// The string actually drawn for a style: caps roles are uppercased in code, everything else is drawn as given.
+    /// Every baked subfont carries '×' (U+00D7) and '▸' (U+25B8) (Assets/README.md), so the footer's "2 × …" and
+    /// "Monte Carlo ×2" draw the real glyph.
     /// </summary>
     public static string Prepare(TextStyle style, string text) =>
-        (style.Upper ? text.ToUpperInvariant() : text).Replace('×', 'x');
+        style.Upper ? text.ToUpperInvariant() : text;
 
     /// <summary>
     /// Width at <paramref name="size"/> px: Σ xadvance·(size/baked) + Σ kerning·(size/baked) + tracking·size after
@@ -64,6 +64,25 @@ public static class TextLayout
     /// <summary>Width of a styled string at the style's own size (virtual px).</summary>
     public static float Measure(FontSet fonts, TextStyle style, string text) =>
         Measure(fonts[style.Family], Prepare(style, text), style.Size, style.TrackingEm);
+
+    /// <summary>
+    /// The widest a styled string can draw (virtual px) at any window scale: the styled measure taken through each
+    /// baked subfont of the family, scaled to the style's size. The text helper draws with
+    /// the bake picked for size × scale, and the rounded advances differ per bake: Mono 600 digits are 8 px at the
+    /// 14 px bake but 8.27–8.67 virtual px through the 13, 18, 20, 21, 22 … bakes, so the 14 px measure alone
+    /// understates what most windows draw.
+    /// </summary>
+    public static float MeasureWidest(FontSet fonts, TextStyle style, string text)
+    {
+        string prepared = Prepare(style, text);
+        float widest = 0;
+        foreach (var font in fonts[style.Family].Subfonts)
+        {
+            widest = MathF.Max(widest, Measure(font, prepared, style.Size, style.TrackingEm));
+        }
+
+        return widest;
+    }
 
     /// <summary>Left edge of a run of <paramref name="width"/> anchored at <paramref name="x"/>.</summary>
     public static float AlignedX(float x, float width, Align align) => align switch

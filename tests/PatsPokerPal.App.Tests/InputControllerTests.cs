@@ -486,6 +486,57 @@ public class InputControllerTests
     }
 
     [Fact]
+    public void The_style_switch_re_applies_the_selected_preset_in_the_new_style()
+    {
+        var tightOdds = Vm(you: "Ah Jd") with { OpponentRange = Tight };
+
+        var feel = Click(tightOdds, HitKind.PresetStyle, 1);
+        Assert.Equal(PresetStyle.Feel, feel.PresetStyle);
+        Assert.Equal(Range.Preset("Tight 10%", PresetStyle.Feel), feel.OpponentRange);
+        Assert.Equal(128, feel.OpponentRange.Combos);
+        Assert.Equal("Tight", feel.RangeLabel);
+
+        var back = Click(feel, HitKind.PresetStyle, 0);
+        Assert.Equal(PresetStyle.Odds, back.PresetStyle);
+        Assert.Same(Tight, back.OpponentRange);
+        Assert.Equal("Tight", back.RangeLabel);
+    }
+
+    [Fact]
+    public void The_style_switch_leaves_a_custom_range_alone()
+    {
+        var custom = Vm(you: "Ah Jd") with { OpponentRange = Tight.Toggle(HandClass.Parse("AA")) };
+        Assert.True(custom.IsCustomRange);
+
+        var feel = Click(custom, HitKind.PresetStyle, 1);
+        Assert.Equal(PresetStyle.Feel, feel.PresetStyle);
+        Assert.Same(custom.OpponentRange, feel.OpponentRange);
+        Assert.Equal("Custom", feel.RangeLabel);
+    }
+
+    [Fact]
+    public void The_style_switch_returns_the_same_instance_for_the_same_style_or_a_bad_index()
+    {
+        var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight };
+        Assert.Same(vm, Click(vm, HitKind.PresetStyle, 0));
+        Assert.Same(vm, Click(vm, HitKind.PresetStyle, 2));
+        Assert.Same(vm, Click(vm, HitKind.PresetStyle, -1));
+
+        var feel = vm with { PresetStyle = PresetStyle.Feel };
+        Assert.Same(feel, Click(feel, HitKind.PresetStyle, 1));
+    }
+
+    [Fact]
+    public void Preset_pills_apply_the_preset_in_the_active_style()
+    {
+        var feel = Vm(you: "Ah Jd") with { PresetStyle = PresetStyle.Feel };
+        Assert.Equal(Range.Preset("Loose 40%", PresetStyle.Feel), Click(feel, HitKind.RangePreset, 1).OpponentRange);
+        Assert.Equal(518, Click(feel, HitKind.RangePreset, 1).OpponentRange.Combos);
+        Assert.Equal("Tight", Click(feel, HitKind.RangePreset, 3).RangeLabel);
+        Assert.Equal(Range.Preset("Loose 40%"), Click(Vm(you: "Ah Jd"), HitKind.RangePreset, 1).OpponentRange);
+    }
+
+    [Fact]
     public void A_cell_toggle_makes_the_range_custom_with_the_right_combo_count()
     {
         var vm = Vm(you: "Ah Jd") with { OpponentRange = Tight };

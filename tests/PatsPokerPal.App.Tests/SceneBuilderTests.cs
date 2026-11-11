@@ -387,6 +387,98 @@ public class SceneBuilderTests
     }
 
     [Fact]
+    public void State_g_draws_the_preflop_now_line_under_you()
+    {
+        var texts = Build(BuiltStates.Get('g')).OfType<TextOp>().ToList();
+        var label = Assert.Single(texts, t => t.Text == "Now: " && t.Style == Theme.Made);
+        var hand = Assert.Single(texts, t => t.Text == "Ace high (J kicker)" && t.Style == Theme.MadeBold);
+        Assert.True(hand.X > label.X);
+        Assert.Equal(label.Y, hand.Y);
+    }
+
+    [Fact]
+    public void The_edit_pill_uses_the_small_triangle()
+    {
+        var texts = Build(BuiltStates.Get('b')).OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == " ▸" && t.Style == Theme.Caption11);
+        Assert.DoesNotContain(texts, t => t.Text == " ▶");
+        // State b is running (its top-bar button reads "■ Stop"); the finished state c keeps the big "▶ Run" button.
+        var finished = Build(BuiltStates.Get('c')).OfType<TextOp>().ToList();
+        Assert.Contains(finished, t => t.Text == " ▸" && t.Style == Theme.Caption11);
+        Assert.Contains(finished, t => t.Text == "▶ Run");
+    }
+
+    [Fact]
+    public void Range_editor_draws_the_odds_feel_switch_and_its_caption()
+    {
+        var odds = Build(BuiltStates.Get('h')).OfType<TextOp>().ToList();
+        var oddsSeg = Assert.Single(odds, t => t.Text == "Odds" && t.Style == Theme.Caption11);
+        var feelSeg = Assert.Single(odds, t => t.Text == "Feel" && t.Style == Theme.Caption11);
+        Assert.Equal(Theme.Text, oddsSeg.Colour); // active
+        Assert.Equal(Theme.Text3, feelSeg.Colour);
+        Assert.True(oddsSeg.X >= Layout.RangeSideX && feelSeg.X > oddsSeg.X);
+        Assert.Contains(odds, t => t.Text == "strongest hands vs a random hand" && t.Style == Theme.RangeNote);
+        Assert.DoesNotContain(odds, t => t.Text == "the hands real players play");
+
+        var feel = Build(MockStates.Deal('h') with { PresetStyle = PresetStyle.Feel }).OfType<TextOp>().ToList();
+        Assert.Contains(feel, t => t.Text == "the hands real players play" && t.Style == Theme.RangeNote);
+        Assert.DoesNotContain(feel, t => t.Text == "strongest hands vs a random hand");
+        Assert.Equal(Theme.Text, Assert.Single(feel, t => t.Text == "Feel" && t.Style == Theme.Caption11).Colour);
+    }
+
+    [Fact]
+    public void The_lit_strip_pill_carries_the_feel_tag_only_for_feel_presets()
+    {
+        var feelTight = MockStates.Deal('g') with
+        {
+            PresetStyle = PresetStyle.Feel,
+            OpponentRange = PatsPokerPal.Engine.Range.Preset("Tight 10%", PresetStyle.Feel),
+        };
+        var tags = Build(feelTight).OfType<TextOp>().Where(t => t.Text == " · feel").ToList();
+        var tag = Assert.Single(tags);
+        Assert.Equal(Theme.RangePresetPercent, tag.Style);
+        Assert.Equal(Theme.Text3, tag.Colour);
+
+        // The tag follows the lit pill's " 10%" tail.
+        var tail = Assert.Single(Build(feelTight).OfType<TextOp>(), t => t.Text == " 10%" && t.Style == Theme.Medium12);
+        Assert.True(tag.X > tail.X);
+
+        static int FeelTags(ViewModel vm) => new SceneBuilder(RepoPaths.LoadedFonts).Build(vm).OfType<TextOp>().Count(t => t.Text == " · feel");
+        Assert.Equal(0, FeelTags(MockStates.Deal('g'))); // Odds Tight
+        Assert.Equal(0, FeelTags(feelTight with { OpponentRange = PatsPokerPal.Engine.Range.AnyTwo }));
+        Assert.Equal(0, FeelTags(feelTight with { OpponentRange = feelTight.OpponentRange.Toggle(HandClass.Parse("AA")) }));
+    }
+
+    [Fact]
+    public void Enumerating_footer_drops_the_total_when_it_would_overrun_its_cell()
+    {
+        // Heads-up (no orderings to divide by): 73,728 of 1,712,304 deals counted.
+        var done = BuiltStates.Get('d');
+        var vm = done with
+        {
+            RunState = RunState.Running,
+            Odds = done.Odds! with { IsComplete = false, Hands = 73_728, DealCount = 1_712_304 },
+        };
+        Assert.True(vm.IsEnumerating);
+        Assert.Equal("73,728 / 1,712,304", vm.FooterHandsValue);
+        Assert.True(TextLayout.MeasureWidest(RepoPaths.LoadedFonts, Theme.FooterValue, vm.FooterHandsValue) > Layout.FooterColumnWidth);
+
+        var texts = Build(vm).OfType<TextOp>().ToList();
+        var hands = Assert.Single(texts, t => t.Style == Theme.FooterValue && Near(t.X, Layout.FooterColumnX(0)));
+        Assert.Equal("73,728", hands.Text);
+        Assert.True(TextLayout.Measure(RepoPaths.LoadedFonts, Theme.FooterValue, hands.Text) <= Layout.FooterColumnWidth);
+        Assert.True(TextLayout.MeasureWidest(RepoPaths.LoadedFonts, Theme.FooterValue, hands.Text) <= Layout.FooterColumnWidth);
+        Assert.Contains(texts, t => t.Text == "Elapsed");
+    }
+
+    [Fact]
+    public void Footer_cell_width_matches_the_column_spacing()
+    {
+        Assert.Equal(436f / 3f, Layout.FooterColumnWidth, 3);
+        Assert.Equal(Layout.FooterColumnWidth + Layout.FooterGap, Layout.FooterColumnX(1) - Layout.FooterColumnX(0), 3);
+    }
+
+    [Fact]
     public void Exact_complete_run_shows_the_finished_look()
     {
         var texts = Build(BuiltStates.Get('d')).OfType<TextOp>().ToList();

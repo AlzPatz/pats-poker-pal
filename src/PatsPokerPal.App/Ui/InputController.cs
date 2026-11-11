@@ -23,8 +23,10 @@ public enum InputKey
 /// Deviations from the mock: with no selection the first pick goes to the first empty slot of the order (the mock
 /// starts after You 1); turning the known hand on resets partner mode to Against you; + / − and the stepper are
 /// ignored in heads-up, where the stepper is drawn disabled. The opponent-range strip and editor (index.html rangeBar
-/// and rangeEditor) are here too: presets, the Deck | Opponent range tabs, grid cells painted by
-/// <see cref="Drag(ViewModel, HitTarget)"/> and the bluff slider in steps of 5.
+/// and rangeEditor) are here too: presets (built in the view model's <see cref="ViewModel.PresetStyle"/>), the
+/// Odds | Feel switch (re-applies a selected preset in the new style, leaves a custom range alone), the
+/// Deck | Opponent range tabs, grid cells painted by <see cref="Drag(ViewModel, HitTarget)"/> and the bluff slider in
+/// steps of 5.
 /// </summary>
 public static class InputController
 {
@@ -122,7 +124,9 @@ public static class InputController
                 // The strip is off in heads-up: the known hand has fixed cards.
                 return v.HeadsUp || target.Index < 0 || target.Index >= Range.PresetNames.Count
                     ? v
-                    : v with { OpponentRange = Range.Preset(Range.PresetNames[target.Index]) };
+                    : v with { OpponentRange = Range.Preset(Range.PresetNames[target.Index], v.PresetStyle) };
+            case HitKind.PresetStyle:
+                return SetPresetStyle(v, target.Index);
             case HitKind.RangeTab:
                 return v.RangeTabOpen ? v : v with { RangeTabOpen = true };
             case HitKind.DeckTab:
@@ -330,6 +334,28 @@ public static class InputController
         EntryErrorUntil = now + ErrorFlashSeconds,
         EntrySeparatorPending = false,
     };
+
+    /// <summary>
+    /// The Odds | Feel switch (index 0 = Odds, 1 = Feel). A selected preset is re-applied in the new style; a custom
+    /// range keeps its instance. The same style, or an index outside 0/1, returns the same instance.
+    /// </summary>
+    private static ViewModel SetPresetStyle(ViewModel vm, int index)
+    {
+        if (index is not (0 or 1))
+        {
+            return vm;
+        }
+
+        var style = index == 1 ? PresetStyle.Feel : PresetStyle.Odds;
+        if (style == vm.PresetStyle)
+        {
+            return vm;
+        }
+
+        int preset = vm.RangePresetIndex;
+        var next = vm with { PresetStyle = style };
+        return preset >= 0 ? next with { OpponentRange = Range.Preset(Range.PresetNames[preset], style) } : next;
+    }
 
     private static ViewModel NoSeparator(ViewModel vm) => vm.EntrySeparatorPending ? vm with { EntrySeparatorPending = false } : vm;
 

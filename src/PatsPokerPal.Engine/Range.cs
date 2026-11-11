@@ -4,13 +4,41 @@ using System.Text;
 
 namespace PatsPokerPal.Engine;
 
+/// <summary>
+/// How <see cref="Range.Preset(string, PresetStyle)"/> builds a preset: <see cref="PresetStyle.Odds"/> takes the strongest
+/// hands vs a random hand (preflop-order.tsv); <see cref="PresetStyle.Feel"/> takes the fixed lists of hands real players play.
+/// </summary>
+public enum PresetStyle
+{
+    Odds,
+    Feel,
+}
+
 /// <summary>An immutable set of starting-hand classes, e.g. "77+ ATs+ KTs+ QJs AJo+ KQo".</summary>
 public sealed class Range : IEquatable<Range>
 {
+    /// <summary>Feel "Any two": every class (1326 combos, 100%).</summary>
+    public const string FeelAnyTwo = "any";
+
+    /// <summary>Feel "Loose 40%" (518 combos, 39.06%).</summary>
+    public const string FeelLoose =
+        "22+ A2s+ K5s+ Q7s+ J7s+ T7s+ 97s+ 86s+ 75s+ 64s+ 54s A2o+ K9o+ Q9o+ J9o+ T9o 98o";
+
+    /// <summary>Feel "Standard 25%" (326 combos, 24.59%).</summary>
+    public const string FeelStandard = "22+ A2s+ K9s+ Q9s+ J9s+ T9s 98s 87s 76s 65s A8o+ KTo+ QTo+ JTo";
+
+    /// <summary>Feel "Tight 10%" (128 combos, 9.65%).</summary>
+    public const string FeelTight = "77+ ATs+ KTs+ QJs AJo+ KQo";
+
     private static readonly string[] Presets = ["Any two", "Loose 40%", "Standard 25%", "Tight 10%"];
     private static readonly double[] PresetTargets = [100, 40, 25, 10];
     private static readonly Lazy<Range>[] PresetCache = Enumerable.Range(0, Presets.Length)
         .Select(i => new Lazy<Range>(() => BuildPreset(PresetTargets[i])))
+        .ToArray();
+
+    private static readonly string[] FeelStrings = [FeelAnyTwo, FeelLoose, FeelStandard, FeelTight];
+    private static readonly Lazy<Range>[] FeelCache = Enumerable.Range(0, Presets.Length)
+        .Select(i => new Lazy<Range>(() => Parse(FeelStrings[i])))
         .ToArray();
 
     private readonly bool[] _members;
@@ -156,9 +184,12 @@ public sealed class Range : IEquatable<Range>
     /// T = target% × 1326 / 100 (132.6, 331.5, 530.4 combos). The next hand is included while it brings the
     /// total strictly closer to the target (|c + combos − T| &lt; |c − T|); the walk stops at the first hand that
     /// does not. So the last hand is included exactly when that brings the total closer to the target.
+    /// That is the <see cref="PresetStyle.Odds"/> style (the default). <see cref="PresetStyle.Feel"/> parses the
+    /// fixed strings <see cref="FeelAnyTwo"/>, <see cref="FeelLoose"/>, <see cref="FeelStandard"/> and
+    /// <see cref="FeelTight"/>. Each style returns the same instance per name on every call.
     /// </summary>
     /// <exception cref="ArgumentException">Unknown preset name.</exception>
-    public static Range Preset(string name)
+    public static Range Preset(string name, PresetStyle style = PresetStyle.Odds)
     {
         ArgumentNullException.ThrowIfNull(name);
         string trimmed = name.Trim();
@@ -166,7 +197,7 @@ public sealed class Range : IEquatable<Range>
         {
             if (string.Equals(Presets[i], trimmed, StringComparison.OrdinalIgnoreCase))
             {
-                return PresetCache[i].Value;
+                return style == PresetStyle.Feel ? FeelCache[i].Value : PresetCache[i].Value;
             }
         }
 

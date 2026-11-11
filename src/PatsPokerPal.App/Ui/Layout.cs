@@ -214,7 +214,10 @@ public static class Layout
     public const float FooterTop = OddsInnerBottom - FooterHeight;
     public const float FooterGap = 8;
 
-    public static float FooterColumnX(int i) => OddsInnerX + i * ((OddsInnerWidth - 2 * FooterGap) / 3f + FooterGap);
+    /// <summary>One of the footer's three equal columns: (inner width − two gaps) / 3.</summary>
+    public const float FooterColumnWidth = (OddsInnerWidth - 2 * FooterGap) / 3f;
+
+    public static float FooterColumnX(int i) => OddsInnerX + i * (FooterColumnWidth + FooterGap);
 
     /// <summary>Category table row height per mode (index.html catTable: 30, heads-up 28, partner 22).</summary>
     public static float CategoryRowHeight(bool knownOn, bool withPartner) =>

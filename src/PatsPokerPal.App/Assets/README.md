@@ -25,7 +25,7 @@ All fonts use AngelCode BMFont text format, the only format Yak2D 1.2.3 reads (`
 
 The size lists are the style guide's Type table plus what the mock's CSS actually uses. The extras are Sans 600 12 (the made-hand line's bold), Mono 500 11 (`kbd` chips) and Sans 600 18 (the stepper's − / +, 500 in the mock). The mock also uses Sans 500 at 12/13 (segmented buttons, the state switcher), which has no family of its own here: draw it with `pp_sans600`, or ask for a `pp_sans500` bake.
 
-**Characters (108 per subfont):** ASCII 32–126 plus `± · … — ▲ ✕ ■ ▶ → ♠ ♥ ♦ ♣`.
+**Characters (110 per subfont):** ASCII 32–126 plus `± · … — ▲ ✕ ■ ▶ ▸ × → ♠ ♥ ♦ ♣` (`▸ ×` added in bc5b694; `make_fonts.py` takes any of these from Symbols 2 only when the main font lacks it).
 - Sans takes `▲ ✕ ■ ▶ → ♠ ♥ ♦ ♣` from Noto Sans Symbols 2.
 - Mono takes `✕ ♠ ♥ ♦ ♣` from Symbols 2, because Noto Sans Mono has its own `▲ ■ ▶ →`.
 - Symbols 2 is sized so the spade's ink height equals the main font's cap height (`H`).
