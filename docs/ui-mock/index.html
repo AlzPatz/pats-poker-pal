@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pat's Poker Pal — UI mock v1</title>
+<style>
+@font-face { font-family: "Noto Sans"; src: url("fonts/NotoSans-VF.ttf"); font-weight: 100 900; }
+@font-face { font-family: "Noto Sans Mono"; src: url("fonts/NotoSansMono-VF.ttf"); font-weight: 100 900; }
+:root {
+  --bg: #0E1116; --surface: #161A21; --surface-2: #1D222B; --surface-3: #262C37;
+  --border: #2A303B; --border-strong: #3A4250;
+  --text: #E8EBF0; --text-2: #A3ACB9; --text-3: #6B7482;
+  --you: #8B7CFF; --you-hi: #A398FF; --known: #F472B6; --partner: #2DD4BF; --opp: #94A3B8;
+  --win: #3DDC97; --tie: #F5C451; --lose: #4A5260; --warn: #F5C451;
+  --face: #F5F3EE; --face-edge: #D9D4C7;
+  --s-s: #141821; --s-h: #E5133A; --s-d: #0A63F5; --s-c: #00964A;
+  --sans: "Noto Sans", sans-serif; --mono: "Noto Sans Mono", monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { background: #07090C; color: var(--text); font: 14px/20px var(--sans); }
+#app { position: absolute; transform-origin: 0 0; }
+#app { width: 1280px; height: 800px; position: relative; background: var(--bg); overflow: hidden; user-select: none; }
+.mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.cap { font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); }
+svg.suit { display: block; fill: currentColor; }
+
+/* top bar */
+header { height: 56px; display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--border); background: #0B0E12; position: relative; }
+.logo { width: 28px; height: 28px; border-radius: 8px; background: var(--you); color: #fff; display: grid; place-items: center; }
+.app-name { font: 600 16px/20px var(--sans); }
+.app-sub { color: var(--text-3); font-size: 12px; margin-left: -8px; }
+.chip { height: 28px; padding: 0 12px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); }
+.chip b { color: var(--text); font-weight: 600; }
+.spacer { flex: 1; }
+.status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2); }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-3); }
+.running .dot { background: var(--win); box-shadow: 0 0 0 4px rgba(61,220,151,.18); }
+.exact .dot { background: var(--you); }
+.blocked .dot { background: var(--warn); }
+.btn { height: 36px; padding: 0 14px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: 600 13px/20px var(--sans); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.btn:hover { background: var(--surface-3); }
+.btn.primary { background: var(--you); border-color: var(--you); color: #fff; }
+.btn.primary:hover { background: var(--you-hi); }
+.btn[disabled] { opacity: .4; cursor: default; }
+.btn.ghost { background: transparent; border-color: transparent; color: var(--text-2); height: 32px; padding: 0 10px; }
+.btn.ghost:hover { background: var(--surface-2); color: var(--text); }
+kbd { font: 500 11px/16px var(--mono); color: var(--text-3); border: 1px solid var(--border-strong); border-radius: 4px; padding: 0 4px; }
+.btn.primary kbd { color: #fff; border-color: rgba(255,255,255,.4); }
+.runline { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+.running .runline::after { content: ""; position: absolute; top: 0; width: 240px; height: 2px; background: linear-gradient(90deg, transparent, var(--win), transparent); animation: sweep 1.4s linear infinite; }
+@keyframes sweep { from { left: -240px; } to { left: 1280px; } }
+.shot .running .runline::after { animation: none; left: 520px; }
+
+main { position: absolute; top: 56px; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 736px 484px; gap: 20px; padding: 16px 20px 20px; }
+.col { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+
+/* table panel */
+.row1 { display: flex; align-items: flex-start; }
+.group { display: flex; flex-direction: column; gap: 8px; }
+.vsep { width: 1px; align-self: stretch; background: var(--border); margin: 0 20px; }
+.glabel { display: flex; align-items: center; gap: 8px; height: 20px; }
+.glabel .sw { width: 8px; height: 8px; border-radius: 2px; }
+.slots { display: flex; gap: 8px; }
+.slot { width: 72px; height: 100px; border-radius: 8px; position: relative; cursor: pointer; }
+.slot.empty { background: var(--surface-2); border: 1.5px dashed var(--border-strong); display: grid; place-items: center; color: var(--text-3); font-size: 11px; }
+.slot.empty:hover { border-color: var(--text-3); background: var(--surface-3); }
+.slot.sel::after { content: ""; position: absolute; inset: -5px; border-radius: 12px; border: 2px solid var(--you); box-shadow: 0 0 0 4px rgba(139,124,255,.18); pointer-events: none; }
+.slot.sel.empty { border-style: solid; border-color: transparent; }
+.slot.sel.empty .lbl { color: var(--you-hi); }
+.slot .x { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface-3); border: 1px solid var(--border-strong); color: var(--text-2); font-size: 12px; line-height: 18px; text-align: center; display: none; }
+.slot:hover .x { display: block; }
+.slot.off { opacity: .35; pointer-events: none; }
+.known-off { position: relative; }
+.known-off .add { position: absolute; inset: 0; display: grid; place-items: center; }
+.seg { display: flex; flex-direction: column; gap: 4px; width: 112px; }
+.seg button { height: 46px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); font: 500 12px/16px var(--sans); text-align: left; padding: 0 10px; cursor: pointer; }
+.seg button b { display: block; font-weight: 600; color: var(--text); font-size: 13px; }
+.seg button.on { border-color: var(--known); background: rgba(244,114,182,.12); }
+.seg button.on.with { border-color: var(--partner); background: rgba(45,212,191,.12); }
+.switch { width: 30px; height: 18px; border-radius: 999px; background: var(--border-strong); position: relative; cursor: pointer; flex: none; }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--text-2); transition: left .12s; }
+.switch.on { background: var(--known); }
+.switch.on.with { background: var(--partner); }
+.switch.on::after { left: 14px; background: #fff; }
+.stepper { display: flex; align-items: center; gap: 4px; }
+.stepper button { width: 36px; height: 36px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface-2); color: var(--text); font: 500 18px/1 var(--sans); cursor: pointer; }
+.stepper button:hover { background: var(--surface-3); }
+.stepper .n { width: 52px; text-align: center; font: 600 28px/36px var(--mono); }
+.pips { display: flex; gap: 6px; margin-top: 4px; }
+.pip { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--border-strong); cursor: pointer; }
+.pip.on { background: var(--opp); border-color: var(--opp); }
+.oppnote { font-size: 12px; line-height: 16px; color: var(--text-3); max-width: 196px; }
+.disabled-grp { opacity: .4; }
+.row2 { display: flex; align-items: flex-end; margin-top: 12px; }
+.bgroup { display: flex; flex-direction: column; gap: 8px; margin-right: 24px; }
+.actions { margin-left: auto; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; align-self: stretch; }
+.actions .gatemsg { margin-top: auto; }
+.gatemsg { width: 260px; min-height: 32px; line-height: 16px; padding-top: 7px !important; padding-bottom: 7px !important; border-radius: 8px; background: rgba(245,196,81,.10); border: 1px solid rgba(245,196,81,.35); color: var(--warn); font-size: 13px; display: flex; align-items: center; gap: 8px; padding: 0 12px; }
+.gatemsg.hide { visibility: hidden; }
+
+/* cards */
+.card { position: absolute; inset: 0; border-radius: 8px; background: var(--face); box-shadow: inset 0 0 0 1px var(--face-edge), 0 2px 0 rgba(0,0,0,.35); overflow: hidden; }
+.card .r { position: absolute; left: 8px; top: 4px; font: 700 26px/32px var(--sans); letter-spacing: -.02em; }
+.card .ps { position: absolute; left: 10px; top: 36px; width: 16px; height: 16px; }
+.card .bs { position: absolute; right: 7px; bottom: 7px; width: 34px; height: 34px; }
+.c-s { color: var(--s-s); } .c-h { color: var(--s-h); } .c-d { color: var(--s-d); } .c-c { color: var(--s-c); }
+
+/* deck */
+.deckhead { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.entry { flex: 1; height: 36px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border-strong); display: flex; align-items: center; padding: 0 12px; gap: 8px; }
+.entry:focus-within { border-color: var(--you); box-shadow: 0 0 0 3px rgba(139,124,255,.18); }
+.entry input { flex: 1; background: none; border: 0; outline: 0; color: var(--text); font: 500 14px/20px var(--mono); }
+.entry input::placeholder { color: var(--text-3); }
+.entry.bad { border-color: #E5484D; }
+.entry .msg { font-size: 12px; color: #FF8A8E; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(13, 50px); grid-auto-rows: 60px; gap: 4px; }
+.dc { position: relative; border-radius: 6px; background: var(--face); box-shadow: inset 0 0 0 1px var(--face-edge); cursor: pointer; transition: transform .08s; }
+.dc .r { position: absolute; left: 6px; top: 2px; font: 700 18px/24px var(--sans); letter-spacing: -.02em; }
+.dc .bs { position: absolute; right: 5px; bottom: 5px; width: 20px; height: 20px; }
+.dc:hover { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--face-edge), 0 0 0 2px var(--you), 0 4px 10px rgba(0,0,0,.4); }
+.dc.used { background: #2B313B; box-shadow: none; }
+.dc.used .r, .dc.used .bs { opacity: .55; }
+.dc.used.c-s .r, .dc.used.c-s .bs { color: #C9CED6; opacity: .3; }
+.dc.used.c-h { color: #FF5C7A; } .dc.used.c-d { color: #5B9BFF; } .dc.used.c-c { color: #2FD07F; }
+.dc.used:hover { transform: none; box-shadow: 0 0 0 1px var(--border-strong); }
+.dc .own { position: absolute; left: 6px; bottom: 6px; width: 8px; height: 8px; border-radius: 50%; }
+.dc.hov { transform: translateY(-2px); box-shadow: inset 0 0 0 1px var(--face-edge), 0 0 0 2px var(--you), 0 4px 10px rgba(0,0,0,.4); }
+
+/* results */
+.res { display: flex; flex-direction: column; padding: 16px 16px 12px; }
+.res-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.eq { border-radius: 10px; background: var(--surface-2); padding: 12px 14px 10px; margin-bottom: 8px; border-left: 3px solid var(--c); }
+.eq-top { display: flex; align-items: center; gap: 8px; }
+.eq-name { font: 600 14px/20px var(--sans); }
+.mini { display: flex; gap: 3px; }
+.mini span.q { background: var(--surface-3); color: var(--text-3); border: 1px dashed var(--border-strong); }
+.mini span { width: 26px; height: 20px; border-radius: 4px; background: var(--face); font: 700 12px/20px var(--sans); display: flex; align-items: center; justify-content: center; gap: 1px; }
+.mini svg { width: 10px; height: 10px; }
+.eq-big { margin-left: auto; text-align: right; white-space: nowrap; }
+.eq-small { white-space: nowrap; }
+.alt { white-space: nowrap; }
+.eq-big .v { font: 600 40px/44px var(--mono); letter-spacing: -.02em; }
+.eq-small .v { font: 600 22px/28px var(--mono); }
+.eq-big .pm, .eq-small .pm { font: 500 13px/16px var(--mono); color: var(--text-3); margin-left: 4px; }
+.eq-made { font-size: 12px; line-height: 16px; color: var(--text-2); margin-top: 2px; }
+.eq-made b { color: var(--text); font-weight: 600; }
+.bar { height: 8px; border-radius: 4px; display: flex; overflow: hidden; margin-top: 8px; background: var(--lose); }
+.bar i { display: block; height: 100%; }
+.legend { display: flex; gap: 14px; margin-top: 6px; font: 500 12px/16px var(--mono); color: var(--text-2); }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 6px; background: var(--k); }
+.legend .eqlbl { margin-left: auto; color: var(--text-3); font-family: var(--sans); }
+.noeq { font-size: 13px; color: var(--text-3); margin-top: 6px; }
+
+table.cats { width: 100%; border-collapse: collapse; margin-top: 4px; }
+.cats th { font: 600 11px/16px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); text-align: right; padding: 4px 6px 6px; }
+.cats th:first-child { text-align: left; padding-left: 0; }
+.cats th i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin-right: 6px; }
+.cats td { height: var(--rowh); padding: 0 6px; text-align: right; font: 500 13px/var(--rowh) var(--mono); position: relative; border-top: 1px solid #1F242D; }
+.cats td:first-child { text-align: left; padding-left: 0; font: 400 13px/var(--rowh) var(--sans); color: var(--text-2); }
+.cats td .fill { position: absolute; left: 6px; bottom: 3px; height: 3px; border-radius: 2px; background: var(--c); opacity: .75; }
+.cats td.zero { color: var(--text-3); }
+.cats td.top { color: var(--c); font-weight: 700; }
+.cats td.top::before { content: ""; position: absolute; inset: 2px 0; border-radius: 6px; background: var(--c); opacity: .12; }
+.cats tr.likely td { border-top: 1px solid var(--border-strong); font: 600 12px/26px var(--sans); color: var(--text); height: 28px; }
+.cats tr.likely td:first-child { color: var(--text-3); font-weight: 500; }
+
+.foot { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; border-top: 1px solid var(--border); padding-top: 10px; }
+.foot .k { font-size: 11px; line-height: 14px; color: var(--text-3); }
+.foot .val { font: 600 14px/20px var(--mono); }
+.empty-res { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; color: var(--text-2); }
+.empty-res .big { font: 600 20px/28px var(--sans); color: var(--text); }
+.empty-res .hint { font-size: 13px; color: var(--text-3); }
+.ghostcats { opacity: .35; }
+
+/* opponent range strip */
+.rangebar { display: flex; align-items: center; gap: 10px; margin-top: 14px; height: 32px; }
+.pills { display: flex; gap: 4px; }
+.pills button { height: 30px; padding: 0 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); font: 500 12px/16px var(--sans); cursor: pointer; white-space: nowrap; }
+.pills button b { font-weight: 600; color: var(--text); }
+.pills button:hover { background: var(--surface-3); }
+.pills button.on { border-color: var(--opp); background: rgba(148,163,184,.16); color: var(--text); }
+.bluff { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.slider { width: 96px; height: 18px; position: relative; cursor: pointer; }
+.slider::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--border-strong); }
+.slider .fill { position: absolute; left: 0; top: 7px; height: 4px; border-radius: 2px; background: var(--tie); }
+.slider .knob { position: absolute; top: 2px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px rgba(245,196,81,.25); }
+.bv { width: 34px; font: 600 13px/20px var(--mono); color: var(--tie); }
+
+/* two equities */
+.alt { text-align: right; margin-left: auto; padding-right: 14px; margin-right: 2px; border-right: 1px solid var(--border-strong); }
+.alt + .eq-big, .alt + .eq-small { margin-left: 0; }
+.alt .k, .eq-big .k, .eq-small .k { font: 500 11px/14px var(--sans); color: var(--text-3); text-align: right; }
+.alt .av { font: 600 20px/26px var(--mono); color: var(--text-2); }
+.eq-small + .x, .alt .av small { font-size: 12px; color: var(--text-3); }
+
+/* deck panel tabs + range editor */
+.tabs { display: flex; gap: 2px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 2px; }
+.tabs button { height: 30px; padding: 0 12px; border-radius: 6px; border: 0; background: none; color: var(--text-3); font: 600 11px/16px var(--sans); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+.tabs button.on { background: var(--surface-3); color: var(--text); }
+.redit { display: flex; gap: 16px; }
+.rgrid { display: grid; grid-template-columns: repeat(13, 36px); grid-auto-rows: 16px; gap: 2px; }
+.rc { border-radius: 3px; background: var(--surface-2); color: var(--text-3); font: 500 10px/16px var(--mono); text-align: center; cursor: pointer; }
+.rc.pair { background: var(--surface-3); }
+.rc.on { background: var(--opp); color: #0E1116; font-weight: 700; }
+.rc:hover { box-shadow: inset 0 0 0 1px var(--text-2); }
+.rside { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.rpresets { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.rside .pbtn { height: 26px; align-items: center; white-space: nowrap; font-size: 11px !important; padding: 0 8px !important; border-radius: 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-2); font: 500 12px/16px var(--sans); text-align: left; padding: 0 10px; cursor: pointer; display: flex; justify-content: space-between; }
+.rside .pbtn.on { border-color: var(--opp); background: rgba(148,163,184,.16); color: var(--text); }
+.rside .pbtn span { font-family: var(--mono); color: var(--text-3); }
+.rnote { font-size: 11px; line-height: 15px; color: var(--text-3); }
+.rcount { font: 600 13px/18px var(--mono); }
+
+/* state switcher, outside the 1280x800 frame */
+#switcher { position: fixed; left: 0; right: 0; bottom: 0; height: 52px; background: #07090Cee; border-top: 1px solid var(--border); padding: 10px 20px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--text-3); }
+#switcher button { height: 30px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2); cursor: pointer; font: 500 13px var(--sans); }
+#switcher button.on { background: var(--you); color: #fff; border-color: var(--you); }
+.shot #switcher { display: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="s-h" viewBox="0 0 24 24"><path d="M12 21.3s-8.4-5-10-10.3C.9 7.3 3.3 3.5 7.1 3.5c2.2 0 3.8 1.2 4.9 2.9 1.1-1.7 2.7-2.9 4.9-2.9 3.8 0 6.2 3.8 5.1 7.5-1.6 5.3-10 10.3-10 10.3z"/></symbol>
+  <symbol id="s-d" viewBox="0 0 24 24"><path d="M12 1.5 20.5 12 12 22.5 3.5 12z"/></symbol>
+  <symbol id="s-s" viewBox="0 0 24 24"><path d="M12 1.8C9.2 5.6 2.6 9.4 2.6 14.2c0 2.9 2.2 4.8 4.6 4.8 1.7 0 3-.8 3.8-2-.3 2-1.2 3.6-2.9 5.2h7.8c-1.7-1.6-2.6-3.2-2.9-5.2.8 1.2 2.1 2 3.8 2 2.4 0 4.6-1.9 4.6-4.8 0-4.8-6.6-8.6-9.4-12.4z"/></symbol>
+  <symbol id="s-c" viewBox="0 0 24 24"><circle cx="12" cy="6.6" r="4.6"/><circle cx="6.4" cy="13.4" r="4.6"/><circle cx="17.6" cy="13.4" r="4.6"/><path d="M10.6 11h2.8c0 4.4.9 7.4 3.6 10.6H7c2.7-3.2 3.6-6.2 3.6-10.6z"/></symbol>
+</svg>
+<div id="app"></div>
+<div id="switcher"></div>
+<script>
+const P = new URLSearchParams(location.search);
+if (P.has("shot")) document.body.classList.add("shot");
+
+const RANKS = "AKQJT98765432", SUITS = "shdc";
+const SLOTNAMES = ["You 1", "You 2", "Known 1", "Known 2", "Flop 1", "Flop 2", "Flop 3", "Turn", "River"];
+const CATS = ["Straight flush", "Four of a kind", "Full house", "Flush", "Straight", "Three of a kind", "Two pair", "Pair", "High card"];
+const rankTxt = r => r === "T" ? "10" : r;
+const suitSvg = (s, cls) => `<svg class="suit ${cls || ""}"><use href="#s-${s}"/></svg>`;
+
+// Odds below come from sim/odds.py (Monte Carlo 50-60k deals, or exact enumeration),
+// so the numbers are realistic. The hand counts shown are what a fast engine would reach.
+const STATES = {
+  a: { label: "a · empty start (random deal, 2009 style)", you: [null, null], known: { on: false, mode: "against", cards: [null, null] }, board: [null, null, null, null, null], opps: 1, sel: 0, run: "running",
+       stats: { hands: "9,640,500", rate: "4.1M/s", method: "Monte Carlo" },
+       res: { you: { win: 47.97, tie: 4.06, lose: 47.97, eq: 50.00, pm: "0.03", made: ["Random deal", "no cards picked, so every hand is dealt at random"] },
+              cats: { you: [0.03, 0.17, 2.57, 3.12, 4.64, 4.93, 23.39, 43.77, 17.37], opp: [0.03, 0.17, 2.57, 3.12, 4.64, 4.93, 23.39, 43.77, 17.37] } } },
+  b: { label: "b · preflop AA vs 3, running", you: ["As", "Ah"], known: { on: false, mode: "against", cards: [null, null] }, board: [null, null, null, null, null], opps: 3, sel: 4, run: "running",
+       stats: { hands: "4,812,300", rate: "3.2M/s", method: "Monte Carlo" },
+       res: { you: { win: 63.48, tie: 0.56, lose: 35.96, eq: 63.70, pm: "0.04", made: ["Now", "Pair of Aces"] },
+              cats: { you: [0.01, 0.85, 8.43, 1.93, 1.24, 11.79, 40.06, 35.70, 0], opp: [0.03, 0.18, 2.67, 3.03, 5.01, 4.96, 23.92, 43.42, 16.77] } } },
+  c: { label: "c · river, exact, made hand", you: ["Kh", "9c"], known: { on: false, mode: "against", cards: [null, null] }, board: ["Kd", "As", "7h", "4c", "Qs"], opps: 2, sel: -1, run: "exact",
+       stats: { hands: "446,985", rate: "0.21 s", rateK: "Finished in", method: "Exact", handsK: "Deals enumerated" },
+       res: { you: { win: 59.64, tie: 0.95, lose: 39.41, eq: 60.12, pm: "0", made: ["Final", "Pair of Kings (A Q 9 kickers)"] },
+              cats: { you: [0, 0, 0, 0, 0, 0, 0, 100, 0], opp: [0, 0, 0, 0, 1.62, 1.31, 7.88, 48.38, 40.81] } } },
+  d: { label: "d · heads-up vs known hand, flop", you: ["Ah", "Kh"], known: { on: true, mode: "against", cards: ["Qc", "Qs"] }, board: ["Jh", "7h", "2c", null, null], opps: 3, sel: 7, run: "exact",
+       stats: { hands: "990", rate: "< 0.01 s", rateK: "Finished in", method: "Exact", handsK: "Runouts enumerated" },
+       res: { you: { win: 54.44, tie: 0, lose: 45.56, eq: 54.44, pm: "0", made: ["Now", "Ace high (K J 7 2)"] },
+              second: { win: 45.56, tie: 0, lose: 54.44, eq: 45.56, pm: "0", made: ["Now", "Pair of Queens (J 7 2 kickers)"] },
+              cats: { you: [0.10, 0, 0, 36.26, 0.30, 1.31, 7.88, 33.23, 20.91], second: [0, 0.10, 2.73, 0, 0, 6.87, 38.48, 51.82, 0] } } },
+  e: { label: "e · partner mode, flop, running", you: ["Js", "Jc"], known: { on: true, mode: "with", cards: ["Ad", "Qd"] }, board: ["Kd", "7d", "3c", null, null], opps: 3, sel: 7, run: "running",
+       stats: { hands: "2,416,800", rate: "2.9M/s", method: "Monte Carlo" },
+       res: { team: { win: 68.07, tie: 0.60, lose: 31.33, eq: 68.37, pm: "0.06" },
+              you: { win: 22.99, tie: 0.07, lose: 76.94, eq: 23.03, pm: "0.05", made: ["Now", "Pair of Jacks (K 7 3 kickers)"] },
+              second: { win: 45.08, tie: 0.53, lose: 54.39, eq: 45.34, pm: "0.06", made: ["Now", "Ace high (K Q 7 3)"] },
+              cats: { you: [0, 0.12, 2.91, 0, 0, 6.90, 38.51, 51.56, 0], second: [0.10, 0, 0, 36.44, 0.30, 1.21, 7.90, 33.05, 21.00], opp: [0, 0.07, 1.86, 2.36, 2.16, 4.09, 22.14, 46.75, 20.58] } } },
+  g: { label: "g · vs a tight raiser + 25% bluffs", you: ["Ah", "Jd"], known: { on: false, mode: "against", cards: [null, null] }, board: [null, null, null, null, null], opps: 1, sel: 4, run: "running",
+       range: { preset: "tight", bluff: 25 },
+       stats: { hands: "2 × 3,120,000", rate: "2 × 1.6M/s", method: "Monte Carlo ×2" },
+       res: { you: { win: 43.44, tie: 8.15, lose: 48.41, eq: 47.51, pm: "0.05", alt: { eq: 63.82, pm: "0.05" }, made: ["Now", "Ace high (J kicker)"] },
+              cats: { you: [0.01, 0.10, 2.17, 1.96, 3.86, 4.32, 22.16, 45.35, 20.07], opp: [0.03, 0.28, 3.95, 3.12, 3.50, 6.41, 27.33, 42.17, 13.21] } } },
+  h: { label: "h · editing the opponent range", you: ["Ah", "Jd"], known: { on: false, mode: "against", cards: [null, null] }, board: [null, null, null, null, null], opps: 1, sel: 4, run: "running", tab: "range",
+       range: { preset: "tight", bluff: 25 },
+       stats: { hands: "2 × 3,120,000", rate: "2 × 1.6M/s", method: "Monte Carlo ×2" },
+       res: { you: { win: 43.44, tie: 8.15, lose: 48.41, eq: 47.51, pm: "0.05", alt: { eq: 63.82, pm: "0.05" }, made: ["Now", "Ace high (J kicker)"] },
+              cats: { you: [0.01, 0.10, 2.17, 1.96, 3.86, 4.32, 22.16, 45.35, 20.07], opp: [0.03, 0.28, 3.95, 3.12, 3.50, 6.41, 27.33, 42.17, 13.21] } } },
+  f: { label: "f · extra: blocked, flop incomplete", you: ["Ts", "Td"], known: { on: false, mode: "against", cards: [null, null] }, board: ["9h", "8h", null, null, null], opps: 2, sel: 6, run: "blocked" },
+};
+
+let S, presetKey, dirty = false, entryMsg = "", hoverCard = P.get("hover") || null;
+function load(k) {
+  presetKey = k; S = JSON.parse(JSON.stringify(STATES[k])); dirty = false; entryMsg = "";
+  S.range = S.range || { preset: "any", bluff: 25 }; S.tab = S.tab || "deck";
+  S.cells = presetCells(S.range.preset); render();
+}
+// 169 starting hands: row i, col j over AKQJT98765432. i==j pair, i<j suited, i>j offsuit.
+const handName = (i, j) => i === j ? RANKS[i] + RANKS[j] : i < j ? RANKS[i] + RANKS[j] + "s" : RANKS[j] + RANKS[i] + "o";
+const combosOf = n => n.length === 2 ? 6 : n[2] === "s" ? 4 : 12;
+function strength(n) { // rough order for the mock's presets; the app would use the precomputed 169-hand equity table
+  const v = c => 14 - RANKS.indexOf(c), hi = v(n[0]), lo = v(n[1]);
+  if (n.length === 2) return 20 + hi * 2.4;
+  return hi * 2 + lo + (n[2] === "s" ? 4 : 0) - 1.5 * (hi - lo - 1);
+}
+const ALL = []; for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) ALL.push(handName(i, j));
+const TIGHT = ["AA","KK","QQ","JJ","TT","99","88","77","AKs","AQs","AJs","ATs","KQs","KJs","KTs","QJs","AKo","AQo","AJo","KQo"];
+const PRESETS = { any: ["Any two", 100], loose: ["Loose", 40], std: ["Standard", 25], tight: ["Tight", 10] };
+function presetCells(p) {
+  if (p === "any") return new Set(ALL);
+  if (p === "tight") return new Set(TIGHT);
+  const target = 1326 * PRESETS[p][1] / 100, out = new Set(); let n = 0;
+  for (const h of [...ALL].sort((a, b) => strength(b) - strength(a))) { if (n >= target) break; out.add(h); n += combosOf(h); }
+  return out;
+}
+const rangeCombos = () => [...S.cells].reduce((t, h) => t + combosOf(h), 0);
+const rangeLabel = () => S.range.preset === "custom" ? "Custom" : PRESETS[S.range.preset][0];
+
+const slotsArr = () => [S.you[0], S.you[1], S.known.cards[0], S.known.cards[1], ...S.board];
+function setSlot(i, v) { if (i < 2) S.you[i] = v; else if (i < 4) S.known.cards[i - 2] = v; else S.board[i - 4] = v; }
+const order = () => S.known.on ? [0, 1, 2, 3, 4, 5, 6, 7, 8] : [0, 1, 4, 5, 6, 7, 8];
+function nextEmpty(from) {
+  const o = order(), a = slotsArr(); const start = Math.max(0, o.indexOf(from));
+  for (let k = 1; k <= o.length; k++) { const i = o[(start + k) % o.length]; if (!a[i]) return i; }
+  return from;
+}
+function owner(code) {
+  const a = slotsArr(); const i = a.indexOf(code);
+  if (i < 0) return null; if (i < 2) return "you"; if (i < 4) return S.known.mode === "with" ? "partner" : "known"; return "board";
+}
+function gate() {
+  const a = slotsArr(), y = a.slice(0, 2).filter(Boolean).length;
+  const b = S.board, flop = b.slice(0, 3).filter(Boolean).length;
+  if (!a.some(Boolean)) return null; // empty deal: fully random, as in 2009
+  if (y === 0) return "Pick your two hole cards";
+  if (y < 2) return "Pick your second hole card";
+  if (S.known.on && a.slice(2, 4).filter(Boolean).length < 2) return `Pick the ${S.known.mode === "with" ? "partner's" : "known hand's"} two cards, or switch it off`;
+  if ((flop > 0 && flop < 3) || (flop < 3 && (b[3] || b[4]))) return `Finish the flop first (${flop} of 3 cards)`;
+  if (b[4] && !b[3]) return "Add the turn before the river";
+  if (S.known.on && S.known.mode === "with" && S.opps === 0) return "Partner mode needs at least one random opponent";
+  return null;
+}
+function stage() { const n = S.board.filter(Boolean).length; if (!slotsArr().some(Boolean)) return "Preflop · random deal";
+  return n >= 5 ? "River" : n === 4 ? "Turn" : n >= 3 ? "Flop" : n > 0 ? "Flop, incomplete" : "Preflop"; }
+function modeText() {
+  if (S.known.on && S.known.mode === "against") return ["Heads-up", "vs known hand"];
+  if (S.known.on) return ["Team", `you + partner vs ${S.opps} random`];
+  if (S.opps === 0) return ["Solo", "hand odds only"];
+  return [`vs ${S.opps} random`, S.opps === 1 ? "opponent" : "opponents"];
+}
+
+function cardFace(code, big) {
+  const r = rankTxt(code[0]), s = code[1];
+  return big
+    ? `<div class="card c-${s}"><div class="r">${r}</div>${suitSvg(s, "ps")}${suitSvg(s, "bs")}</div>`
+    : `<div class="r">${r}</div>${suitSvg(s, "bs")}`;
+}
+function slot(i, extra) {
+  const v = slotsArr()[i], sel = S.sel === i ? " sel" : "";
+  if (!v) return `<div class="slot empty${sel} ${extra || ""}" data-slot="${i}"><span class="lbl">${S.sel === i ? "next card" : "+"}</span></div>`;
+  return `<div class="slot${sel} ${extra || ""}" data-slot="${i}">${cardFace(v, true)}<div class="x" data-clear="${i}">✕</div></div>`;
+}
+const mini = cs => !cs.some(Boolean) ? `<div class="mini"><span class="q">?</span><span class="q">?</span></div>` : `<div class="mini">${cs.filter(Boolean).map(c => `<span class="c-${c[1]}">${rankTxt(c[0])}${suitSvg(c[1])}</span>`).join("")}</div>`;
+const fmt = v => v === undefined ? "—" : v.toFixed(2);
+
+function eqBlock(name, col, cards, d, big) {
+  const made = d && d.made ? `<div class="eq-made">${d.made[0]}: <b>${d.made[1]}</b></div>` : "";
+  const v = d ? `${fmt(d.eq)}%<span class="pm">±${d.pm}</span>` : "—";
+  const ranged = S.range.preset !== "any" && !(S.known.on && S.known.mode === "against");
+  const alt = ranged && d && d.alt ? `<div class="alt"><div class="k">vs any two cards</div><div class="av">${fmt(d.alt.eq)}%<small> ±${d.alt.pm}</small></div></div>` : "";
+  const capMain = ranged ? `<div class="k">vs their range${S.range.bluff ? ` + ${S.range.bluff}% bluffs` : ""}</div>` : "";
+  return `<div class="eq" style="--c:${col}">
+    <div class="eq-top"><span class="eq-name" style="color:${col}">${name}</span>${cards ? mini(cards) : ""}
+      ${alt}<div class="${big ? "eq-big" : "eq-small"}" ${alt ? 'style="margin-left:14px"' : ""}>${capMain}<span class="v">${v}</span></div></div>
+    ${made}
+    <div class="bar">${d ? `<i style="width:${d.win}%;background:var(--win)"></i><i style="width:${d.tie}%;background:var(--tie)"></i>` : ""}</div>
+    <div class="legend"><span style="--k:var(--win)">Win ${fmt(d && d.win)}%</span><span style="--k:var(--tie)">Tie ${fmt(d && d.tie)}%</span><span style="--k:var(--lose)">Lose ${fmt(d && d.lose)}%</span><span class="eqlbl">${S.range.preset !== "any" && !(S.known.on && S.known.mode === "against") ? "bar: vs their range" : "equity"}</span></div>
+  </div>`;
+}
+
+function catTable(cols) {
+  const head = `<tr><th>By the river</th>${cols.map(c => `<th style="--c:${c.col}"><i></i>${c.name}</th>`).join("")}</tr>`;
+  const rows = CATS.map((n, ri) => `<tr><td>${n}</td>${cols.map(c => {
+    const v = c.data ? c.data[ri] : undefined, top = c.data && v === Math.max(...c.data);
+    if (v === undefined) return `<td class="zero" style="--c:${c.col}">—</td>`;
+    const t = v === 0 ? "0" : v < 0.01 ? "&lt;0.01" : v.toFixed(2);
+    return `<td class="${v === 0 ? "zero" : ""} ${top ? "top" : ""}" style="--c:${c.col}">${t}${v > 0 ? `<span class="fill" style="width:max(2px, calc((100% - 12px) * ${v / 100}))"></span>` : ""}</td>`;
+  }).join("")}</tr>`).join("");
+  const likely = `<tr class="likely"><td>Most likely</td>${cols.map(c => {
+    if (!c.data) return "<td>—</td>"; const m = Math.max(...c.data); return `<td style="color:${c.col}">${CATS[c.data.indexOf(m)]}</td>`; }).join("")}</tr>`;
+  const rowh = (S.known.on ? (S.known.mode === "with" ? 22 : 28) : 30) + "px";
+  return `<table class="cats" style="--rowh:${rowh}">${head}${rows}${likely}</table>`;
+}
+
+function results(g) {
+  const R = !dirty && S.res ? S.res : null;
+  const known = S.known.on, withP = known && S.known.mode === "with";
+  const secName = withP ? "Partner" : "Known hand", secCol = withP ? "var(--partner)" : "var(--known)";
+  const cols = [{ name: "You", col: "var(--you)", data: R && R.cats.you }];
+  if (known) cols.push({ name: withP ? "Partner" : "Known", col: secCol, data: R && R.cats.second });
+  if ((!known || withP) && S.opps > 0) cols.push({ name: S.range.preset === "any" ? "Avg opp." : "Opp. range", col: "var(--opp)", data: R && R.cats.opp });
+  const [m1, m2] = modeText();
+  let top = `<div class="res-head"><span class="cap">Odds</span><span style="font-size:12px;color:var(--text-3)">${m1} ${m2} · ${stage()}</span></div>`;
+  if (g) {
+    return `${top}<div class="empty-res">
+      <svg class="suit" width="40" height="40" style="color:var(--border-strong)"><use href="#s-s"/></svg>
+      <div class="big">${g}</div>
+      <div class="hint">Click a card in the deck, or just start typing: <span class="mono" style="color:var(--text-2)">As Kd</span></div>
+      <div class="hint">Odds start by themselves once the hands are set.</div></div>
+      <div class="ghostcats">${catTable(cols)}</div>`;
+  }
+  let eq = "";
+  if (withP) {
+    eq += eqBlock("Team", "var(--you)", null, R && R.team, true);
+    eq += eqBlock("You", "var(--you)", S.you, R && R.you, false);
+    eq += eqBlock("Partner", "var(--partner)", S.known.cards, R && R.second, false);
+  } else {
+    eq += eqBlock("You", "var(--you)", S.you, R && R.you, true);
+    if (known) eq += eqBlock("Known hand", "var(--known)", S.known.cards, R && R.second, true);
+  }
+  if (!known && S.opps === 0) eq = eq.replace(/<div class="bar">[\s\S]*?<\/div>\s*<div class="legend">[\s\S]*?<\/div>/, `<div class="noeq">No opponents: hand odds only, no win/lose.</div>`);
+  const st = R ? S.stats : null;
+  const foot = `<div class="foot">
+    <div><div class="k">${st && st.handsK || "Hands simulated"}</div><div class="val">${st ? st.hands : "0"}</div></div>
+    <div><div class="k">${st && st.rateK || "Speed"}</div><div class="val">${st ? st.rate : "—"}</div></div>
+    <div><div class="k">Method · margin is 95%</div><div class="val" style="font-family:var(--sans)">${st ? st.method : "—"}</div></div></div>`;
+  return top + eq + `<div style="margin-top:4px">${catTable(cols)}</div>` + foot;
+}
+
+function render() {
+  const g = gate();
+  let run = S.run;
+  if (g) run = "blocked"; else if (run === "blocked" || run === "idle") run = "running";
+  const [m1, m2] = modeText();
+  const statusTxt = { running: "Running", exact: "Exact · finished", blocked: "Waiting for cards", paused: "Paused", idle: "Ready" }[run];
+  const btn = run === "running"
+    ? `<button class="btn" data-act="run">■ Stop <kbd>Space</kbd></button>`
+    : run === "paused" ? `<button class="btn primary" data-act="run">▶ Run <kbd>Space</kbd></button>`
+    : `<button class="btn" disabled>▶ Run</button>`;
+  const known = S.known, withP = known.mode === "with";
+  const knownCol = withP ? "var(--partner)" : "var(--known)";
+  const headsUp = known.on && !withP;
+
+  const knownGroup = known.on
+    ? `<div class="group"><div class="glabel"><span class="sw" style="background:${knownCol}"></span><span class="cap">${withP ? "Partner" : "Known hand"}</span><span class="spacer"></span><div class="switch on ${withP ? "with" : ""}" data-act="known"></div></div>
+        <div style="display:flex;gap:12px"><div class="slots">${slot(2)}${slot(3)}</div>
+        <div class="seg"><button class="${!withP ? "on" : ""}" data-act="against"><b>Against you</b>heads-up</button><button class="${withP ? "on with" : ""}" data-act="with"><b>With you</b>partner · team</button></div></div></div>`
+    : `<div class="group"><div class="glabel"><span class="sw" style="background:var(--border-strong)"></span><span class="cap">Known hand</span><span class="spacer"></span><div class="switch" data-act="known"></div></div>
+        <div class="known-off" style="width:268px"><div class="slots">${slot(2, "off")}${slot(3, "off")}</div>
+        <div class="add" style="justify-content:start;padding-left:0"><button class="btn" data-act="known" style="margin-left:24px">+ Known hand</button></div></div></div>`;
+  const pips = Array.from({ length: 9 }, (_, i) => `<div class="pip ${i < S.opps && !headsUp ? "on" : ""}" data-pip="${i + 1}"></div>`).join("");
+  const oppGroup = `<div class="group ${headsUp ? "disabled-grp" : ""}" style="width:196px"><div class="glabel"><span class="sw" style="background:var(--opp)"></span><span class="cap">Random opponents</span></div>
+      <div class="stepper"><button data-act="minus">−</button><div class="n">${headsUp ? 0 : S.opps}</div><button data-act="plus">+</button></div>
+      <div class="pips">${pips}</div>
+      <div class="oppnote">${headsUp ? "Off in heads-up: you play the known hand only." : "Two unseen cards each"}</div></div>`;
+
+  const a = slotsArr();
+  const deck = SUITS.split("").map(s => RANKS.split("").map(r => {
+    const c = r + s, o = owner(c);
+    const ownCol = { you: "var(--you)", known: "var(--known)", partner: "var(--partner)", board: "#E8EBF0" }[o];
+    return `<div class="dc c-${s} ${o ? "used" : ""} ${hoverCard === c ? "hov" : ""}" data-card="${c}" title="${o ? "In use: click to select its slot" : ""}">${cardFace(c, false)}${o ? `<span class="own" style="background:${ownCol}"></span>` : ""}</div>`;
+  }).join("")).join("");
+
+  document.getElementById("app").innerHTML = `
+  <header class="${run}">
+    <div class="logo"><svg class="suit" width="16" height="16"><use href="#s-s"/></svg></div>
+    <span class="app-name">Pat's Poker Pal</span><span class="app-sub">Hold'em odds</span>
+    <div class="chip"><b>${m1}</b>${m2} · ${stage()}</div>
+    <div class="spacer"></div>
+    <div class="status"><span class="dot"></span>${statusTxt}</div>
+    ${btn}
+    <div class="runline"></div>
+  </header>
+  <main>
+    <div class="col">
+      <div class="panel">
+        <div class="row1">
+          <div class="group"><div class="glabel"><span class="sw" style="background:var(--you)"></span><span class="cap">You</span></div><div class="slots">${slot(0)}${slot(1)}</div></div>
+          <div class="vsep"></div>${knownGroup}<div class="vsep"></div>${oppGroup}
+        </div>
+        ${rangeBar(headsUp)}
+        <div class="row2">
+          <div class="bgroup"><span class="cap">Flop</span><div class="slots">${slot(4)}${slot(5)}${slot(6)}</div></div>
+          <div class="bgroup"><span class="cap">Turn</span><div class="slots">${slot(7)}</div></div>
+          <div class="bgroup"><span class="cap">River</span><div class="slots">${slot(8)}</div></div>
+          <div class="actions">
+            <button class="btn ghost" data-act="clear">Clear card <kbd>Bksp</kbd></button>
+            <button class="btn ghost" data-act="clearall">Clear all <kbd>Shift Bksp</kbd></button>
+            <div class="gatemsg ${g && a.some(Boolean) ? "" : "hide"}">▲ ${g || ""}</div>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="deckhead"><div class="tabs"><button class="${S.tab === "deck" ? "on" : ""}" data-act="tab-deck">Deck</button><button class="${S.tab === "range" ? "on" : ""}" data-act="tab-range">Opponent range</button></div>
+          ${S.tab === "range" ? `<span style="font-size:13px;color:var(--text-2)"><b style="color:var(--text)">${rangeLabel()}</b> · ${rangeCombos()} combos · ${(100 * rangeCombos() / 1326).toFixed(1)}% of hands</span><span class="spacer"></span><button class="btn ghost" data-act="tab-deck">Done</button>` : `
+          <div class="entry ${entryMsg ? "bad" : ""}"><span class="mono" style="color:var(--text-3)">›</span>
+            <input id="entry" placeholder="Type cards into ${S.sel >= 0 ? SLOTNAMES[S.sel] : "the next slot"}…  e.g.  As Kd  10h  qc" autocomplete="off" spellcheck="false">
+            <span class="msg">${entryMsg}</span></div>
+          `}
+        </div>
+        ${S.tab === "range" ? rangeEditor() : `<div class="grid">${deck}</div>`}
+      </div>
+    </div>
+    <div class="panel res">${results(g)}</div>
+  </main>`;
+  bind();
+}
+
+function rangeBar(headsUp) {
+  const pills = Object.entries(PRESETS).map(([k, [n, pct]]) => `<button class="${S.range.preset === k ? "on" : ""}" data-preset="${k}"><b>${n}</b>${k === "any" ? "" : ` ${pct}%`}</button>`).join("")
+    + `<button class="${S.range.preset === "custom" || S.tab === "range" ? "on" : ""}" data-act="tab-range"><b>${S.range.preset === "custom" ? "Custom" : "Edit"}</b> ▸</button>`;
+  const off = S.range.preset === "any";
+  return `<div class="rangebar ${headsUp ? "disabled-grp" : ""}"><span class="cap" style="width:${headsUp ? 150 : 70}px;white-space:nowrap">${headsUp ? "Range: off in heads-up" : "They play"}</span><div class="pills">${pills}</div>
+    <div class="bluff ${off ? "disabled-grp" : ""}" title="Each opponent holds any two cards this often, instead of the range"><span class="cap">Bluffing</span>
+      <div class="slider" data-slider><div class="fill" style="width:${S.range.bluff}%"></div><div class="knob" style="left:${S.range.bluff}%"></div></div><span class="bv">${S.range.bluff}%</span></div></div>`;
+}
+function rangeEditor() {
+  let cells = "";
+  for (let i = 0; i < 13; i++) for (let j = 0; j < 13; j++) { const n = handName(i, j); cells += `<div class="rc ${i === j ? "pair" : ""} ${S.cells.has(n) ? "on" : ""}" data-hand="${n}">${n.replace("T", "10").length > 3 && n.length === 3 ? n : n}</div>`; }
+  const c = rangeCombos(), pb = Object.entries(PRESETS).map(([k, [n, pct]]) => `<button class="pbtn ${S.range.preset === k ? "on" : ""}" data-preset="${k}">${n}<span>${pct}%</span></button>`).join("");
+  return `<div class="redit"><div class="rgrid">${cells}</div><div class="rside">
+    <div class="rcount">${c} combos · ${(100 * c / 1326).toFixed(1)}%</div>
+    <div class="rnote">Tap hands to add or remove. Pairs on the diagonal, suited above, offsuit below. Used for every random opponent.</div>
+    <div class="rpresets">${pb}</div>
+    <div class="rnote" style="margin-top:2px">Bluffing <b style="color:var(--tie)">${S.range.bluff}%</b>: each opponent gets any two cards that often, this range otherwise.</div>
+  </div></div>`;
+}
+function pick(c) {
+  const a = slotsArr();
+  if (a.includes(c)) { S.sel = a.indexOf(c); return render(); }
+  if (S.sel < 0) S.sel = nextEmpty(-1);
+  if (!S.known.on && (S.sel === 2 || S.sel === 3)) return;
+  setSlot(S.sel, c); dirty = true; S.sel = nextEmpty(S.sel); render();
+}
+function bind() {
+  document.querySelectorAll("[data-slot]").forEach(el => el.onclick = e => { S.sel = +el.dataset.slot; render(); });
+  document.querySelectorAll("[data-clear]").forEach(el => el.onclick = e => { e.stopPropagation(); setSlot(+el.dataset.clear, null); S.sel = +el.dataset.clear; dirty = true; render(); });
+  document.querySelectorAll("[data-card]").forEach(el => el.onclick = () => pick(el.dataset.card));
+  document.querySelectorAll("[data-pip]").forEach(el => el.onclick = () => { S.opps = +el.dataset.pip === S.opps ? 0 : +el.dataset.pip; dirty = true; render(); });
+  document.querySelectorAll("[data-act]").forEach(el => el.onclick = () => act(el.dataset.act));
+  document.querySelectorAll("[data-preset]").forEach(el => el.onclick = () => { S.range.preset = el.dataset.preset; S.cells = presetCells(S.range.preset); dirty = true; render(); });
+  document.querySelectorAll("[data-hand]").forEach(el => el.onclick = () => { const h = el.dataset.hand; S.cells.has(h) ? S.cells.delete(h) : S.cells.add(h); S.range.preset = "custom"; dirty = true; render(); });
+  document.querySelectorAll("[data-slider]").forEach(el => el.onmousedown = e => {
+    const set = ev => { const r = el.getBoundingClientRect(); S.range.bluff = Math.round(Math.max(0, Math.min(1, (ev.clientX - r.left) / r.width)) * 20) * 5; dirty = true; render(); };
+    set(e); const mv = ev => set(ev), up = () => { removeEventListener("mousemove", mv); removeEventListener("mouseup", up); };
+    addEventListener("mousemove", mv); addEventListener("mouseup", up); });
+  const inp = document.getElementById("entry");
+  if (!inp) return;
+  inp.oninput = () => {
+    const m = inp.value.match(/^\s*(10|[2-9tjqka])\s*([shdc♠♥♦♣])/i);
+    if (!m) { entryMsg = ""; return; }
+    const r = (m[1] === "10" ? "T" : m[1].toUpperCase()), s = "shdc"["shdc♠♥♦♣".indexOf(m[2].toLowerCase()) % 4];
+    const c = r + s, rest = inp.value.slice(m[0].length);
+    if (slotsArr().includes(c)) { entryMsg = `${rankTxt(r)}${"♠♥♦♣"["shdc".indexOf(s)]} is already in use`; render(); const i2 = document.getElementById("entry"); i2.value = rest ? m[0] + rest : m[0]; i2.focus(); return; }
+    entryMsg = ""; pick(c); const i2 = document.getElementById("entry"); i2.value = rest; i2.focus(); if (rest) i2.oninput();
+  };
+}
+function act(a) {
+  if (a === "tab-range") S.tab = "range";
+  if (a === "tab-deck") S.tab = "deck";
+  if (a === "run") { S.run = S.run === "running" ? "paused" : "running"; }
+  if (a === "known") { S.known.on = !S.known.on; S.known.cards = [null, null]; S.sel = S.known.on ? 2 : nextEmpty(-1); dirty = true; }
+  if (a === "against") { S.known.mode = "against"; dirty = true; }
+  if (a === "with") { S.known.mode = "with"; if (!S.opps) S.opps = 1; dirty = true; }
+  if (a === "minus") { S.opps = Math.max(0, S.opps - 1); dirty = true; }
+  if (a === "plus") { S.opps = Math.min(9, S.opps + 1); dirty = true; }
+  if (a === "clear" && S.sel >= 0) { setSlot(S.sel, null); dirty = true; }
+  if (a === "clearall") { S.you = [null, null]; S.known.cards = [null, null]; S.board = [null, null, null, null, null]; S.sel = 0; dirty = true; }
+  render();
+}
+document.addEventListener("keydown", e => {
+  const inp = document.getElementById("entry"), typing = inp && document.activeElement === inp && inp.value;
+  if (!inp) return;
+  if (e.key === "Backspace" && !typing) { e.preventDefault(); act(e.shiftKey ? "clearall" : "clear"); return; }
+  if (e.key === " " && !typing) { e.preventDefault(); act("run"); return; }
+  if ((e.key === "+" || e.key === "=") && !typing) { e.preventDefault(); act("plus"); return; }
+  if (e.key === "-" && !typing) { e.preventDefault(); act("minus"); return; }
+  if ((e.key === "ArrowLeft" || e.key === "ArrowRight") && !typing) { const o = order(); let k = o.indexOf(S.sel); k = (k + (e.key === "ArrowRight" ? 1 : o.length - 1)) % o.length; S.sel = o[k]; render(); return; }
+  if (e.key.length === 1 && document.activeElement !== inp) inp.focus();
+});
+
+const sw = document.getElementById("switcher");
+sw.innerHTML = `<span>State:</span>` + Object.entries(STATES).map(([k, v]) => `<button data-k="${k}">${v.label}</button>`).join("") +
+  `<span style="margin-left:8px">Mock: cards, toggles and typing work; odds are fixed per state and show — once you change the deal.</span>`;
+sw.querySelectorAll("button").forEach(b => b.onclick = () => { load(b.dataset.k); sw.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); history.replaceState(null, "", "?state=" + b.dataset.k); });
+function fit() {
+  const app = document.getElementById("app"), shot = document.body.classList.contains("shot");
+  const W = innerWidth, H = innerHeight - (shot ? 0 : 52);
+  const k = Math.min(W / 1280, H / 800);
+  app.style.transform = `scale(${k})`;
+  app.style.left = ((W - 1280 * k) / 2) + "px"; app.style.top = ((H - 800 * k) / 2) + "px";
+}
+addEventListener("resize", fit); fit();
+const k0 = P.get("state") || "b";
+load(k0); sw.querySelector(`[data-k="${k0}"]`).classList.add("on");
+</script>
+</body>
+</html>
