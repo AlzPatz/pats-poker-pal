@@ -1,0 +1,202 @@
+using PatsPokerPal.App.Ui;
+using PatsPokerPal.Engine;
+
+namespace PatsPokerPal.App.Tests;
+
+/// <summary>Rendering is a pure function of the view model: draw ops only, no Yak2D, and the draw-time states.</summary>
+public class SceneBuilderTests
+{
+    private static IReadOnlyList<DrawOp> Build(ViewModel vm) => new SceneBuilder(RepoPaths.LoadedFonts).Build(vm);
+
+    private static bool Near(float a, float b) => MathF.Abs(a - b) < 0.001f;
+
+    private static bool Same(RectF a, RectF b) => Near(a.X, b.X) && Near(a.Y, b.Y) && Near(a.W, b.W) && Near(a.H, b.H);
+
+    [Theory]
+    [InlineData('a')]
+    [InlineData('b')]
+    [InlineData('c')]
+    [InlineData('d')]
+    [InlineData('e')]
+    [InlineData('f')]
+    public void Every_state_builds_the_same_ops_twice_and_stays_in_the_virtual_frame(char state)
+    {
+        var vm = BuiltStates.Get(state);
+        var first = Build(vm);
+        var second = Build(vm);
+        Assert.True(first.Count > 100);
+        Assert.True(first.SequenceEqual(second), "SceneBuilder.Build must be deterministic for one view model");
+
+        var atlas = RepoPaths.LoadedAtlas;
+        foreach (var op in first)
+        {
+            RectF? r = op switch
+            {
+                RectOp x => x.Rect,
+                RoundedRectOp x => x.Rect,
+                OutlineOp x => x.Rect,
+                SpriteOp x => x.Rect,
+                _ => null,
+            };
+            if (r is { } rect)
+            {
+                Assert.True(rect.X >= 0 && rect.Y >= 0 && rect.Right <= 1280 && rect.Bottom <= 800, $"{op} is off the frame");
+            }
+
+            if (op is SpriteOp sprite)
+            {
+                Assert.True(atlas.TryGet(sprite.Key, out _), "unknown atlas key " + sprite.Key);
+            }
+
+            if (op is TextOp text)
+            {
+                Assert.True(text.X >= 0 && text.X <= 1280 && text.Y >= 0 && text.Y + text.LineHeight <= 800, $"{op} is off the frame");
+            }
+        }
+    }
+
+    [Fact]
+    public void Selected_empty_slot_draws_the_ring_glow_and_next_card_label()
+    {
+        var vm = MockStates.Deal('f'); // Flop 3 selected and empty
+        var ops = Build(vm);
+        var slot = Layout.Slots[ViewModel.Flop3];
+
+        var ring = Assert.Single(ops.OfType<OutlineOp>(), o => Same(o.Rect, slot.Inflate(5)));
+        Assert.Equal(2f, ring.Thickness);
+        Assert.Equal(12f, ring.Radius);
+        Assert.Equal(Theme.You, ring.Colour);
+
+        var glow = Assert.Single(ops.OfType<OutlineOp>(), o => Same(o.Rect, slot.Inflate(9)));
+        Assert.Equal(4f, glow.Thickness);
+        Assert.Equal(0.18f, glow.Colour.A, 4);
+        Assert.Equal(Theme.You.WithAlpha(0), glow.Colour.WithAlpha(0));
+
+        var label = Assert.Single(ops.OfType<TextOp>(), t => t.Text == "next card");
+        Assert.Equal(Theme.YouHi, label.Colour);
+        Assert.Equal(Align.Centre, label.Align);
+        Assert.Equal(slot.CentreX, label.X);
+    }
+
+    [Fact]
+    public void Used_deck_cells_are_flat_with_lifted_suit_colours_and_owner_dots()
+    {
+        var ops = Build(MockStates.Deal('d')); // you Ah Kh, known Qc Qs, board Jh 7h 2c
+
+        // A♥: row ♥ (1), column A (0); owned by you.
+        var cell = Layout.DeckCell(1, 0);
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, cell) && o.Colour == Theme.Used);
+        var rank = Assert.Single(ops.OfType<TextOp>(), t => t.Text == "A" && Near(t.X, cell.X + 6) && Near(t.Y, cell.Y + 2));
+        Assert.Equal(Theme.UsedHeart, rank.Colour);
+        Assert.Equal(Theme.UsedRank, rank.Style);
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "suitmask/h/20" && Same(s.Rect, new RectF(cell.Right - 25, cell.Bottom - 25, 20, 20))
+            && s.Tint == Theme.UsedHeart);
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, new RectF(cell.X + 6, cell.Bottom - 14, 8, 8)) && o.Colour == Theme.You);
+
+        // Q♠ (known hand): the spade glyph at 30%, a pink dot.
+        var qs = Layout.DeckCell(0, 2);
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "suitmask/s/20" && Same(s.Rect, new RectF(qs.Right - 25, qs.Bottom - 25, 20, 20))
+            && Near(s.Tint.A, 0.30f));
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, new RectF(qs.X + 6, qs.Bottom - 14, 8, 8)) && o.Colour == Theme.Known);
+
+        // 2♣ (board): white dot. 10♦ is free: its deck face sprite.
+        var twoClubs = Layout.DeckCell(3, 12);
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, new RectF(twoClubs.X + 6, twoClubs.Bottom - 14, 8, 8)) && o.Colour == Theme.BoardOwner);
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "deck/Td" && Same(s.Rect, Layout.DeckCell(2, 4)));
+        Assert.DoesNotContain(ops.OfType<SpriteOp>(), s => s.Key == "deck/Ah");
+    }
+
+    [Fact]
+    public void Partner_cards_get_teal_owner_dots()
+    {
+        var ops = Build(MockStates.Deal('e')); // partner Ad Qd
+        var ad = Layout.DeckCell(2, 0);
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, new RectF(ad.X + 6, ad.Bottom - 14, 8, 8)) && o.Colour == Theme.Partner);
+    }
+
+    [Fact]
+    public void Hovered_deck_card_lifts_2px_with_an_accent_outline()
+    {
+        var vm = MockStates.Deal('c') with { HoverDeckCard = Card.Parse("2c") };
+        var ops = Build(vm);
+        var lifted = Layout.DeckCell(3, 12).Offset(0, -2);
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "deck/2c" && Same(s.Rect, lifted));
+        var outline = Assert.Single(ops.OfType<OutlineOp>(), o => Same(o.Rect, lifted.Inflate(2)));
+        Assert.Equal(2f, outline.Thickness);
+        Assert.Equal(Theme.You, outline.Colour);
+    }
+
+    [Fact]
+    public void Hovered_empty_slot_uses_the_hover_sprite_and_filled_hover_shows_the_clear_button()
+    {
+        var vm = MockStates.Deal('f') with { HoverSlot = ViewModel.River };
+        var ops = Build(vm);
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "slot_empty_hover" && Same(s.Rect, Layout.Slots[ViewModel.River]));
+
+        var filled = Build(MockStates.Deal('f') with { HoverSlot = ViewModel.You1 });
+        Assert.Contains(filled.OfType<TextOp>(), t => t.Text == "✕");
+        Assert.Contains(filled.OfType<SpriteOp>(), s => s.Key == "slot/Ts" && Same(s.Rect, Layout.Slots[ViewModel.You1]));
+    }
+
+    [Fact]
+    public void Off_known_hand_slots_draw_at_35_percent()
+    {
+        var ops = Build(MockStates.Deal('c'));
+        var known = Assert.Single(ops.OfType<SpriteOp>(), s => s.Key == "slot_empty" && Same(s.Rect, Layout.Slots[ViewModel.Known1]));
+        Assert.Equal(0.35f, known.Tint.A, 4);
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "+ Known hand");
+    }
+
+    [Fact]
+    public void Blocked_state_shows_the_gate_sentence_twice_and_a_ghost_table()
+    {
+        var ops = Build(BuiltStates.Get('f'));
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "Finish the flop first (2 of 3 cards)" && t.Style == Theme.EmptyBig);
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "▲ Finish the flop first (2 of 3 cards)");
+        Assert.Contains(ops.OfType<SpriteOp>(), s => s.Key == "suitmask/s/40" && s.Tint == Theme.BorderStrong);
+        var dashes = ops.OfType<TextOp>().Where(t => t.Text == "—").ToList();
+        Assert.Equal(2 * 9 + 2, dashes.Count); // You and Avg opp. columns, 9 rows + "Most likely"
+        Assert.All(dashes, d => Assert.True(d.Colour.A <= 0.35f + 1e-4f));
+        Assert.DoesNotContain(ops.OfType<TextOp>(), t => t.Text == "Hands simulated");
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "Waiting for cards");
+    }
+
+    [Fact]
+    public void Partner_mode_draws_team_you_and_partner_blocks_and_three_columns()
+    {
+        var ops = Build(BuiltStates.Get('e'));
+        var texts = ops.OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == "Team" && t.Style == Theme.EqName);
+        Assert.Contains(texts, t => t.Text == "You" && t.Style == Theme.EqName);
+        Assert.Contains(texts, t => t.Text == "Partner" && t.Style == Theme.EqName);
+        Assert.Single(texts, t => t.Style == Theme.Headline);
+        Assert.Equal(2, texts.Count(t => t.Style == Theme.Secondary));
+        Assert.Contains(texts, t => t.Text == "Avg opp." && t.Style == Theme.TableHead);
+        Assert.Contains(texts, t => t.Text == "Running");
+        Assert.Contains(texts, t => t.Text == "■ Stop");
+    }
+
+    [Fact]
+    public void Exact_state_shows_the_exact_footer_and_a_disabled_run_button()
+    {
+        var ops = Build(BuiltStates.Get('c'));
+        var texts = ops.OfType<TextOp>().ToList();
+        Assert.Contains(texts, t => t.Text == "Deals enumerated");
+        Assert.Contains(texts, t => t.Text == "446,985");
+        Assert.Contains(texts, t => t.Text == "Exact");
+        Assert.Contains(texts, t => t.Text == "Exact · finished");
+        var run = Assert.Single(texts, t => t.Text == "▶ Run");
+        Assert.Equal(0.40f, run.Colour.A, 3);
+        Assert.Contains(texts, t => t.Text == "Pair of Kings (A Q 9 kickers)");
+    }
+
+    [Fact]
+    public void Most_likely_cell_is_bold_in_the_column_colour_on_a_12_percent_pill()
+    {
+        var ops = Build(BuiltStates.Get('c'));
+        // You: 100% Pair.
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "100.00" && t.Style == Theme.CellValueTop && t.Colour == Theme.You);
+        Assert.Contains(ops.OfType<RoundedRectOp>(), o => o.Colour == Theme.You.WithAlpha(0.12f));
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text == "Pair" && t.Style == Theme.LikelyValue && t.Colour == Theme.You);
+    }
+}

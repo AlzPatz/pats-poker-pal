@@ -1,4 +1,6 @@
 <Solution>
+  <Project Path="src/PatsPokerPal.App/PatsPokerPal.App.csproj" />
   <Project Path="src/PatsPokerPal.Engine/PatsPokerPal.Engine.csproj" />
+  <Project Path="tests/PatsPokerPal.App.Tests/PatsPokerPal.App.Tests.csproj" />
   <Project Path="tests/PatsPokerPal.Engine.Tests/PatsPokerPal.Engine.Tests.csproj" />
 </Solution>
