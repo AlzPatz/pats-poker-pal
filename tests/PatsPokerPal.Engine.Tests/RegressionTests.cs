@@ -30,7 +30,7 @@ public class RegressionTests
         Assert.NotNull(exact);
         Assert.Equal(7414, exact.Rank);
         Assert.Equal(HandCategory.HighCard, exact.Category);
-        Assert.Equal("High Card, Nine (8 7 5 4)", exact.Name);
+        Assert.Equal("Nine high (8 7 5 4)", exact.Name);
 
         // B5: the opponent column still reports a most-likely category at the river.
         Assert.NotNull(snap.Opponents);

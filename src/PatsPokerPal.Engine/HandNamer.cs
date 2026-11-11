@@ -26,7 +26,7 @@ public static class HandNamer
             HandCategory.ThreeOfAKind => $"Three of a Kind, {P(d.R1)} ({L(d.R4)} {L(d.R5)} kickers)",
             HandCategory.TwoPair => $"Two Pair, {P(d.R1)} and {P(d.R3)} ({L(d.R5)} kicker)",
             HandCategory.Pair => $"Pair of {P(d.R1)} ({L(d.R3)} {L(d.R4)} {L(d.R5)} kickers)",
-            HandCategory.HighCard => $"High Card, {W(d.R1)} ({L(d.R2)} {L(d.R3)} {L(d.R4)} {L(d.R5)})",
+            HandCategory.HighCard => $"{W(d.R1)} high ({L(d.R2)} {L(d.R3)} {L(d.R4)} {L(d.R5)})",
             _ => throw new ArgumentOutOfRangeException(nameof(d), d, "Unknown hand category."),
         };
     }

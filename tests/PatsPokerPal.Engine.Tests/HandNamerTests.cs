@@ -28,7 +28,7 @@ public class HandNamerTests
     [InlineData("Qs Qh Qd As 9c", 0, "Three of a Kind, Queens (A 9 kickers)")]
     [InlineData("As Ah Ks Kh Qd", 2468, "Two Pair, Aces and Kings (Q kicker)")]
     [InlineData("Ks Kh As Qd 9c", 0, "Pair of Kings (A Q 9 kickers)")]
-    [InlineData("As Kh 9d 7c 3s", 0, "High Card, Ace (K 9 7 3)")]
+    [InlineData("As Kh 9d 7c 3s", 0, "Ace high (K 9 7 3)")]
     [InlineData("5d 4d 3d 2d Ad", 10, "Straight Flush, Five-High")]
     [InlineData("5d 4c 3h 2s Ad", 1609, "Straight, Five-High")]
     public void Names_follow_the_ticket_formats(string cards, int expectedRank, string expectedName)
@@ -48,6 +48,14 @@ public class HandNamerTests
         for (int r = 1; r <= HandRanker.RankCount; r++)
         {
             string name = HandNamer.Name(r);
+            if (HandRanker.Category(r) == HandCategory.HighCard)
+            {
+                // "Ace high (K 9 7 3)": word, lowercase "high", no comma.
+                Assert.Contains(" high (", name);
+                Assert.DoesNotContain(",", name);
+                continue;
+            }
+
             string expectedPrefix = HandRanker.Category(r) switch
             {
                 HandCategory.StraightFlush => r == 1 ? "Royal Flush" : "Straight Flush, ",
@@ -58,7 +66,7 @@ public class HandNamerTests
                 HandCategory.ThreeOfAKind => "Three of a Kind, ",
                 HandCategory.TwoPair => "Two Pair, ",
                 HandCategory.Pair => "Pair of ",
-                _ => "High Card, ",
+                _ => throw new InvalidOperationException($"Unexpected category for rank {r}."),
             };
             Assert.StartsWith(expectedPrefix, name);
         }
