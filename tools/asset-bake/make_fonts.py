@@ -25,7 +25,7 @@ FAMILIES = {
 }
 SCALES = [1, 1.5, 2]
 
-EXTRA = "±·…—▲✕■▶→♠♥♦♣"
+EXTRA = "±·…—▲✕■▶▸×→♠♥♦♣"
 CHARS = [chr(c) for c in range(32, 127)] + list(EXTRA)
 SUITS = "♠♥♦♣"
 

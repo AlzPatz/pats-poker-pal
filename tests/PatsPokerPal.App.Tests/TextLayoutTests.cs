@@ -138,7 +138,9 @@ public class TextLayoutTests
         Assert.Equal(sizes, f.BakedSizes.Count);
         foreach (var subfont in f.Subfonts)
         {
-            Assert.Equal(108, subfont.CharCount);
+            Assert.Equal(110, subfont.CharCount); // 95 ASCII + 15 extras (× and ▸ added for the Odds/Feel polish)
+            Assert.True(subfont.Has('×'));
+            Assert.True(subfont.Has('▸'));
             Assert.True(subfont.LineHeight > 0);
             Assert.True(subfont.Base > 0 && subfont.Base <= subfont.LineHeight);
             Assert.True(subfont.Has('?'));
