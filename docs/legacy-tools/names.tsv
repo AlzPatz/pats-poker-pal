@@ -1,0 +1,7462 @@
+1	 Royal Flush
+2	 King-High Straight Flush
+3	 Queen-High Straight Flush
+4	 Jack-High Straight Flush
+5	 Ten-High Straight Flush
+6	 Nine-High Straight Flush
+7	 Eight-High Straight Flush
+8	 Seven-High Straight Flush
+9	 Six-High Straight Flush
+10	 Five-High Straight Flush
+11	 Four of a Kind Aces
+12	 Four of a Kind Aces
+13	 Four of a Kind Aces
+14	 Four of a Kind Aces
+15	 Four of a Kind Aces
+16	 Four of a Kind Aces
+17	 Four of a Kind Aces
+18	 Four of a Kind Aces
+19	 Four of a Kind Aces
+20	 Four of a Kind Aces
+21	 Four of a Kind Aces
+22	 Four of a Kind Aces
+23	 Four of a Kind Kings
+24	 Four of a Kind Kings
+25	 Four of a Kind Kings
+26	 Four of a Kind Kings
+27	 Four of a Kind Kings
+28	 Four of a Kind Kings
+29	 Four of a Kind Kings
+30	 Four of a Kind Kings
+31	 Four of a Kind Kings
+32	 Four of a Kind Kings
+33	 Four of a Kind Kings
+34	 Four of a Kind Kings
+35	 Four of a Kind Queens
+36	 Four of a Kind Queens
+37	 Four of a Kind Queens
+38	 Four of a Kind Queens
+39	 Four of a Kind Queens
+40	 Four of a Kind Queens
+41	 Four of a Kind Queens
+42	 Four of a Kind Queens
+43	 Four of a Kind Queens
+44	 Four of a Kind Queens
+45	 Four of a Kind Queens
+46	 Four of a Kind Queens
+47	 Four of a Kind Jacks
+48	 Four of a Kind Jacks
+49	 Four of a Kind Jacks
+50	 Four of a Kind Jacks
+51	 Four of a Kind Jacks
+52	 Four of a Kind Jacks
+53	 Four of a Kind Jacks
+54	 Four of a Kind Jacks
+55	 Four of a Kind Jacks
+56	 Four of a Kind Jacks
+57	 Four of a Kind Jacks
+58	 Four of a Kind Jacks
+59	 Four of a Kind Tens
+60	 Four of a Kind Tens
+61	 Four of a Kind Tens
+62	 Four of a Kind Tens
+63	 Four of a Kind Tens
+64	 Four of a Kind Tens
+65	 Four of a Kind Tens
+66	 Four of a Kind Tens
+67	 Four of a Kind Tens
+68	 Four of a Kind Tens
+69	 Four of a Kind Tens
+70	 Four of a Kind Tens
+71	 Four of a Kind Nines
+72	 Four of a Kind Nines
+73	 Four of a Kind Nines
+74	 Four of a Kind Nines
+75	 Four of a Kind Nines
+76	 Four of a Kind Nines
+77	 Four of a Kind Nines
+78	 Four of a Kind Nines
+79	 Four of a Kind Nines
+80	 Four of a Kind Nines
+81	 Four of a Kind Nines
+82	 Four of a Kind Nines
+83	 Four of a Kind Eights
+84	 Four of a Kind Eights
+85	 Four of a Kind Eights
+86	 Four of a Kind Eights
+87	 Four of a Kind Eights
+88	 Four of a Kind Eights
+89	 Four of a Kind Eights
+90	 Four of a Kind Eights
+91	 Four of a Kind Eights
+92	 Four of a Kind Eights
+93	 Four of a Kind Eights
+94	 Four of a Kind Eights
+95	 Four of a Kind Sevens
+96	 Four of a Kind Sevens
+97	 Four of a Kind Sevens
+98	 Four of a Kind Sevens
+99	 Four of a Kind Sevens
+100	 Four of a Kind Sevens
+101	 Four of a Kind Sevens
+102	 Four of a Kind Sevens
+103	 Four of a Kind Sevens
+104	 Four of a Kind Sevens
+105	 Four of a Kind Sevens
+106	 Four of a Kind Sevens
+107	 Four of a Kind Sixes
+108	 Four of a Kind Sixes
+109	 Four of a Kind Sixes
+110	 Four of a Kind Sixes
+111	 Four of a Kind Sixes
+112	 Four of a Kind Sixes
+113	 Four of a Kind Sixes
+114	 Four of a Kind Sixes
+115	 Four of a Kind Sixes
+116	 Four of a Kind Sixes
+117	 Four of a Kind Sixes
+118	 Four of a Kind Sixes
+119	 Four of a Kind Fives
+120	 Four of a Kind Fives
+121	 Four of a Kind Fives
+122	 Four of a Kind Fives
+123	 Four of a Kind Fives
+124	 Four of a Kind Fives
+125	 Four of a Kind Fives
+126	 Four of a Kind Fives
+127	 Four of a Kind Fives
+128	 Four of a Kind Fives
+129	 Four of a Kind Fives
+130	 Four of a Kind Fives
+131	 Four of a Kind Fours
+132	 Four of a Kind Fours
+133	 Four of a Kind Fours
+134	 Four of a Kind Fours
+135	 Four of a Kind Fours
+136	 Four of a Kind Fours
+137	 Four of a Kind Fours
+138	 Four of a Kind Fours
+139	 Four of a Kind Fours
+140	 Four of a Kind Fours
+141	 Four of a Kind Fours
+142	 Four of a Kind Fours
+143	 Four of a Kind Threes
+144	 Four of a Kind Threes
+145	 Four of a Kind Threes
+146	 Four of a Kind Threes
+147	 Four of a Kind Threes
+148	 Four of a Kind Threes
+149	 Four of a Kind Threes
+150	 Four of a Kind Threes
+151	 Four of a Kind Threes
+152	 Four of a Kind Threes
+153	 Four of a Kind Threes
+154	 Four of a Kind Threes
+155	 Four of a Kind Twos
+156	 Four of a Kind Twos
+157	 Four of a Kind Twos
+158	 Four of a Kind Twos
+159	 Four of a Kind Twos
+160	 Four of a Kind Twos
+161	 Four of a Kind Twos
+162	 Four of a Kind Twos
+163	 Four of a Kind Twos
+164	 Four of a Kind Twos
+165	 Four of a Kind Twos
+166	 Four of a Kind Twos
+167	 Full House  Aces Full over Kings
+168	 Full House  Aces Full over Queens
+169	 Full House  Aces Full over Jacks
+170	 Full House  Aces Full over Tens
+171	 Full House  Aces Full over Nines
+172	 Full House  Aces Full over Eights
+173	 Full House  Aces Full over Sevens
+174	 Full House  Aces Full over Sixes
+175	 Full House  Aces Full over Fives
+176	 Full House  Aces Full over Fours
+177	 Full House  Aces Full over Threes
+178	 Full House  Aces Full over Twos
+179	 Full House  Kings Full over Aces
+180	 Full House  Kings Full over Queens
+181	 Full House  Kings Full over Jacks
+182	 Full House  Kings Full over Tens
+183	 Full House  Kings Full over Nines
+184	 Full House  Kings Full over Eights
+185	 Full House  Kings Full over Sevens
+186	 Full House  Kings Full over Sixes
+187	 Full House  Kings Full over Fives
+188	 Full House  Kings Full over Fours
+189	 Full House  Kings Full over Threes
+190	 Full House  Kings Full over Twos
+191	 Full House  Queens Full over Aces
+192	 Full House  Queens Full over Kings
+193	 Full House  Queens Full over Jacks
+194	 Full House  Queens Full over Tens
+195	 Full House  Queens Full over Nines
+196	 Full House  Queens Full over Eights
+197	 Full House  Queens Full over Sevens
+198	 Full House  Queens Full over Sixes
+199	 Full House  Queens Full over Fives
+200	 Full House  Queens Full over Fours
+201	 Full House  Queens Full over Threes
+202	 Full House  Queens Full over Twos
+203	 Full House  Jacks Full over Aces
+204	 Full House  Jacks Full over Kings
+205	 Full House  Jacks Full over Queens
+206	 Full House  Jacks Full over Tens
+207	 Full House  Jacks Full over Nines
+208	 Full House  Jacks Full over Eights
+209	 Full House  Jacks Full over Sevens
+210	 Full House  Jacks Full over Sixes
+211	 Full House  Jacks Full over Fives
+212	 Full House  Jacks Full over Fours
+213	 Full House  Jacks Full over Threes
+214	 Full House  Jacks Full over Twos
+215	 Full House  Tens Full over Aces
+216	 Full House  Tens Full over Kings
+217	 Full House  Tens Full over Queens
+218	 Full House  Tens Full over Jacks
+219	 Full House  Tens Full over Nines
+220	 Full House  Tens Full over Eights
+221	 Full House  Tens Full over Sevens
+222	 Full House  Tens Full over Sixes
+223	 Full House  Tens Full over Fives
+224	 Full House  Tens Full over Fours
+225	 Full House  Tens Full over Threes
+226	 Full House  Tens Full over Twos
+227	 Full House  Nines Full over Aces
+228	 Full House  Nines Full over Kings
+229	 Full House  Nines Full over Queens
+230	 Full House  Nines Full over Jacks
+231	 Full House  Nines Full over Tens
+232	 Full House  Nines Full over Eights
+233	 Full House  Nines Full over Sevens
+234	 Full House  Nines Full over Sixes
+235	 Full House  Nines Full over Fives
+236	 Full House  Nines Full over Fours
+237	 Full House  Nines Full over Threes
+238	 Full House  Nines Full over Twos
+239	 Full House  Eights Full over Aces
+240	 Full House  Eights Full over Kings
+241	 Full House  Eights Full over Queens
+242	 Full House  Eights Full over Jacks
+243	 Full House  Eights Full over Tens
+244	 Full House  Eights Full over Nines
+245	 Full House  Eights Full over Sevens
+246	 Full House  Eights Full over Sixes
+247	 Full House  Eights Full over Fives
+248	 Full House  Eights Full over Fours
+249	 Full House  Eights Full over Threes
+250	 Full House  Eights Full over Twos
+251	 Full House  Sevens Full over Aces
+252	 Full House  Sevens Full over Kings
+253	 Full House  Sevens Full over Queens
+254	 Full House  Sevens Full over Jacks
+255	 Full House  Sevens Full over Tens
+256	 Full House  Sevens Full over Nines
+257	 Full House  Sevens Full over Eights
+258	 Full House  Sevens Full over Sixes
+259	 Full House  Sevens Full over Fives
+260	 Full House  Sevens Full over Fours
+261	 Full House  Sevens Full over Threes
+262	 Full House  Sevens Full over Twos
+263	 Full House  Sixes Full over Aces
+264	 Full House  Sixes Full over Kings
+265	 Full House  Sixes Full over Queens
+266	 Full House  Sixes Full over Jacks
+267	 Full House  Sixes Full over Tens
+268	 Full House  Sixes Full over Nines
+269	 Full House  Sixes Full over Eights
+270	 Full House  Sixes Full over Sevens
+271	 Full House  Sixes Full over Fives
+272	 Full House  Sixes Full over Fours
+273	 Full House  Sixes Full over Threes
+274	 Full House  Sixes Full over Twos
+275	 Full House  Fives Full over Aces
+276	 Full House  Fives Full over Kings
+277	 Full House  Fives Full over Queens
+278	 Full House  Fives Full over Jacks
+279	 Full House  Fives Full over Tens
+280	 Full House  Fives Full over Nines
+281	 Full House  Fives Full over Eights
+282	 Full House  Fives Full over Sevens
+283	 Full House  Fives Full over Sixes
+284	 Full House  Fives Full over Fours
+285	 Full House  Fives Full over Threes
+286	 Full House  Fives Full over Twos
+287	 Full House  Fours Full over Aces
+288	 Full House  Fours Full over Kings
+289	 Full House  Fours Full over Queens
+290	 Full House  Fours Full over Jacks
+291	 Full House  Fours Full over Tens
+292	 Full House  Fours Full over Nines
+293	 Full House  Fours Full over Eights
+294	 Full House  Fours Full over Sevens
+295	 Full House  Fours Full over Sixes
+296	 Full House  Fours Full over Fives
+297	 Full House  Fours Full over Threes
+298	 Full House  Fours Full over Twos
+299	 Full House  Threes Full over Aces
+300	 Full House  Threes Full over Kings
+301	 Full House  Threes Full over Queens
+302	 Full House  Threes Full over Jacks
+303	 Full House  Threes Full over Tens
+304	 Full House  Threes Full over Nines
+305	 Full House  Threes Full over Eights
+306	 Full House  Threes Full over Sevens
+307	 Full House  Threes Full over Sixes
+308	 Full House  Threes Full over Fives
+309	 Full House  Threes Full over Fours
+310	 Full House  Threes Full over Twos
+311	 Full House  Twos Full over Aces
+312	 Full House  Twos Full over Kings
+313	 Full House  Twos Full over Queens
+314	 Full House  Twos Full over Jacks
+315	 Full House  Twos Full over Tens
+316	 Full House  Twos Full over Nines
+317	 Full House  Twos Full over Eights
+318	 Full House  Twos Full over Sevens
+319	 Full House  Twos Full over Sixes
+320	 Full House  Twos Full over Fives
+321	 Full House  Twos Full over Fours
+322	 Full House  Twos Full over Threes
+323	 Ace-High Flush
+324	 Ace-High Flush
+325	 Ace-High Flush
+326	 Ace-High Flush
+327	 Ace-High Flush
+328	 Ace-High Flush
+329	 Ace-High Flush
+330	 Ace-High Flush
+331	 Ace-High Flush
+332	 Ace-High Flush
+333	 Ace-High Flush
+334	 Ace-High Flush
+335	 Ace-High Flush
+336	 Ace-High Flush
+337	 Ace-High Flush
+338	 Ace-High Flush
+339	 Ace-High Flush
+340	 Ace-High Flush
+341	 Ace-High Flush
+342	 Ace-High Flush
+343	 Ace-High Flush
+344	 Ace-High Flush
+345	 Ace-High Flush
+346	 Ace-High Flush
+347	 Ace-High Flush
+348	 Ace-High Flush
+349	 Ace-High Flush
+350	 Ace-High Flush
+351	 Ace-High Flush
+352	 Ace-High Flush
+353	 Ace-High Flush
+354	 Ace-High Flush
+355	 Ace-High Flush
+356	 Ace-High Flush
+357	 Ace-High Flush
+358	 Ace-High Flush
+359	 Ace-High Flush
+360	 Ace-High Flush
+361	 Ace-High Flush
+362	 Ace-High Flush
+363	 Ace-High Flush
+364	 Ace-High Flush
+365	 Ace-High Flush
+366	 Ace-High Flush
+367	 Ace-High Flush
+368	 Ace-High Flush
+369	 Ace-High Flush
+370	 Ace-High Flush
+371	 Ace-High Flush
+372	 Ace-High Flush
+373	 Ace-High Flush
+374	 Ace-High Flush
+375	 Ace-High Flush
+376	 Ace-High Flush
+377	 Ace-High Flush
+378	 Ace-High Flush
+379	 Ace-High Flush
+380	 Ace-High Flush
+381	 Ace-High Flush
+382	 Ace-High Flush
+383	 Ace-High Flush
+384	 Ace-High Flush
+385	 Ace-High Flush
+386	 Ace-High Flush
+387	 Ace-High Flush
+388	 Ace-High Flush
+389	 Ace-High Flush
+390	 Ace-High Flush
+391	 Ace-High Flush
+392	 Ace-High Flush
+393	 Ace-High Flush
+394	 Ace-High Flush
+395	 Ace-High Flush
+396	 Ace-High Flush
+397	 Ace-High Flush
+398	 Ace-High Flush
+399	 Ace-High Flush
+400	 Ace-High Flush
+401	 Ace-High Flush
+402	 Ace-High Flush
+403	 Ace-High Flush
+404	 Ace-High Flush
+405	 Ace-High Flush
+406	 Ace-High Flush
+407	 Ace-High Flush
+408	 Ace-High Flush
+409	 Ace-High Flush
+410	 Ace-High Flush
+411	 Ace-High Flush
+412	 Ace-High Flush
+413	 Ace-High Flush
+414	 Ace-High Flush
+415	 Ace-High Flush
+416	 Ace-High Flush
+417	 Ace-High Flush
+418	 Ace-High Flush
+419	 Ace-High Flush
+420	 Ace-High Flush
+421	 Ace-High Flush
+422	 Ace-High Flush
+423	 Ace-High Flush
+424	 Ace-High Flush
+425	 Ace-High Flush
+426	 Ace-High Flush
+427	 Ace-High Flush
+428	 Ace-High Flush
+429	 Ace-High Flush
+430	 Ace-High Flush
+431	 Ace-High Flush
+432	 Ace-High Flush
+433	 Ace-High Flush
+434	 Ace-High Flush
+435	 Ace-High Flush
+436	 Ace-High Flush
+437	 Ace-High Flush
+438	 Ace-High Flush
+439	 Ace-High Flush
+440	 Ace-High Flush
+441	 Ace-High Flush
+442	 Ace-High Flush
+443	 Ace-High Flush
+444	 Ace-High Flush
+445	 Ace-High Flush
+446	 Ace-High Flush
+447	 Ace-High Flush
+448	 Ace-High Flush
+449	 Ace-High Flush
+450	 Ace-High Flush
+451	 Ace-High Flush
+452	 Ace-High Flush
+453	 Ace-High Flush
+454	 Ace-High Flush
+455	 Ace-High Flush
+456	 Ace-High Flush
+457	 Ace-High Flush
+458	 Ace-High Flush
+459	 Ace-High Flush
+460	 Ace-High Flush
+461	 Ace-High Flush
+462	 Ace-High Flush
+463	 Ace-High Flush
+464	 Ace-High Flush
+465	 Ace-High Flush
+466	 Ace-High Flush
+467	 Ace-High Flush
+468	 Ace-High Flush
+469	 Ace-High Flush
+470	 Ace-High Flush
+471	 Ace-High Flush
+472	 Ace-High Flush
+473	 Ace-High Flush
+474	 Ace-High Flush
+475	 Ace-High Flush
+476	 Ace-High Flush
+477	 Ace-High Flush
+478	 Ace-High Flush
+479	 Ace-High Flush
+480	 Ace-High Flush
+481	 Ace-High Flush
+482	 Ace-High Flush
+483	 Ace-High Flush
+484	 Ace-High Flush
+485	 Ace-High Flush
+486	 Ace-High Flush
+487	 Ace-High Flush
+488	 Ace-High Flush
+489	 Ace-High Flush
+490	 Ace-High Flush
+491	 Ace-High Flush
+492	 Ace-High Flush
+493	 Ace-High Flush
+494	 Ace-High Flush
+495	 Ace-High Flush
+496	 Ace-High Flush
+497	 Ace-High Flush
+498	 Ace-High Flush
+499	 Ace-High Flush
+500	 Ace-High Flush
+501	 Ace-High Flush
+502	 Ace-High Flush
+503	 Ace-High Flush
+504	 Ace-High Flush
+505	 Ace-High Flush
+506	 Ace-High Flush
+507	 Ace-High Flush
+508	 Ace-High Flush
+509	 Ace-High Flush
+510	 Ace-High Flush
+511	 Ace-High Flush
+512	 Ace-High Flush
+513	 Ace-High Flush
+514	 Ace-High Flush
+515	 Ace-High Flush
+516	 Ace-High Flush
+517	 Ace-High Flush
+518	 Ace-High Flush
+519	 Ace-High Flush
+520	 Ace-High Flush
+521	 Ace-High Flush
+522	 Ace-High Flush
+523	 Ace-High Flush
+524	 Ace-High Flush
+525	 Ace-High Flush
+526	 Ace-High Flush
+527	 Ace-High Flush
+528	 Ace-High Flush
+529	 Ace-High Flush
+530	 Ace-High Flush
+531	 Ace-High Flush
+532	 Ace-High Flush
+533	 Ace-High Flush
+534	 Ace-High Flush
+535	 Ace-High Flush
+536	 Ace-High Flush
+537	 Ace-High Flush
+538	 Ace-High Flush
+539	 Ace-High Flush
+540	 Ace-High Flush
+541	 Ace-High Flush
+542	 Ace-High Flush
+543	 Ace-High Flush
+544	 Ace-High Flush
+545	 Ace-High Flush
+546	 Ace-High Flush
+547	 Ace-High Flush
+548	 Ace-High Flush
+549	 Ace-High Flush
+550	 Ace-High Flush
+551	 Ace-High Flush
+552	 Ace-High Flush
+553	 Ace-High Flush
+554	 Ace-High Flush
+555	 Ace-High Flush
+556	 Ace-High Flush
+557	 Ace-High Flush
+558	 Ace-High Flush
+559	 Ace-High Flush
+560	 Ace-High Flush
+561	 Ace-High Flush
+562	 Ace-High Flush
+563	 Ace-High Flush
+564	 Ace-High Flush
+565	 Ace-High Flush
+566	 Ace-High Flush
+567	 Ace-High Flush
+568	 Ace-High Flush
+569	 Ace-High Flush
+570	 Ace-High Flush
+571	 Ace-High Flush
+572	 Ace-High Flush
+573	 Ace-High Flush
+574	 Ace-High Flush
+575	 Ace-High Flush
+576	 Ace-High Flush
+577	 Ace-High Flush
+578	 Ace-High Flush
+579	 Ace-High Flush
+580	 Ace-High Flush
+581	 Ace-High Flush
+582	 Ace-High Flush
+583	 Ace-High Flush
+584	 Ace-High Flush
+585	 Ace-High Flush
+586	 Ace-High Flush
+587	 Ace-High Flush
+588	 Ace-High Flush
+589	 Ace-High Flush
+590	 Ace-High Flush
+591	 Ace-High Flush
+592	 Ace-High Flush
+593	 Ace-High Flush
+594	 Ace-High Flush
+595	 Ace-High Flush
+596	 Ace-High Flush
+597	 Ace-High Flush
+598	 Ace-High Flush
+599	 Ace-High Flush
+600	 Ace-High Flush
+601	 Ace-High Flush
+602	 Ace-High Flush
+603	 Ace-High Flush
+604	 Ace-High Flush
+605	 Ace-High Flush
+606	 Ace-High Flush
+607	 Ace-High Flush
+608	 Ace-High Flush
+609	 Ace-High Flush
+610	 Ace-High Flush
+611	 Ace-High Flush
+612	 Ace-High Flush
+613	 Ace-High Flush
+614	 Ace-High Flush
+615	 Ace-High Flush
+616	 Ace-High Flush
+617	 Ace-High Flush
+618	 Ace-High Flush
+619	 Ace-High Flush
+620	 Ace-High Flush
+621	 Ace-High Flush
+622	 Ace-High Flush
+623	 Ace-High Flush
+624	 Ace-High Flush
+625	 Ace-High Flush
+626	 Ace-High Flush
+627	 Ace-High Flush
+628	 Ace-High Flush
+629	 Ace-High Flush
+630	 Ace-High Flush
+631	 Ace-High Flush
+632	 Ace-High Flush
+633	 Ace-High Flush
+634	 Ace-High Flush
+635	 Ace-High Flush
+636	 Ace-High Flush
+637	 Ace-High Flush
+638	 Ace-High Flush
+639	 Ace-High Flush
+640	 Ace-High Flush
+641	 Ace-High Flush
+642	 Ace-High Flush
+643	 Ace-High Flush
+644	 Ace-High Flush
+645	 Ace-High Flush
+646	 Ace-High Flush
+647	 Ace-High Flush
+648	 Ace-High Flush
+649	 Ace-High Flush
+650	 Ace-High Flush
+651	 Ace-High Flush
+652	 Ace-High Flush
+653	 Ace-High Flush
+654	 Ace-High Flush
+655	 Ace-High Flush
+656	 Ace-High Flush
+657	 Ace-High Flush
+658	 Ace-High Flush
+659	 Ace-High Flush
+660	 Ace-High Flush
+661	 Ace-High Flush
+662	 Ace-High Flush
+663	 Ace-High Flush
+664	 Ace-High Flush
+665	 Ace-High Flush
+666	 Ace-High Flush
+667	 Ace-High Flush
+668	 Ace-High Flush
+669	 Ace-High Flush
+670	 Ace-High Flush
+671	 Ace-High Flush
+672	 Ace-High Flush
+673	 Ace-High Flush
+674	 Ace-High Flush
+675	 Ace-High Flush
+676	 Ace-High Flush
+677	 Ace-High Flush
+678	 Ace-High Flush
+679	 Ace-High Flush
+680	 Ace-High Flush
+681	 Ace-High Flush
+682	 Ace-High Flush
+683	 Ace-High Flush
+684	 Ace-High Flush
+685	 Ace-High Flush
+686	 Ace-High Flush
+687	 Ace-High Flush
+688	 Ace-High Flush
+689	 Ace-High Flush
+690	 Ace-High Flush
+691	 Ace-High Flush
+692	 Ace-High Flush
+693	 Ace-High Flush
+694	 Ace-High Flush
+695	 Ace-High Flush
+696	 Ace-High Flush
+697	 Ace-High Flush
+698	 Ace-High Flush
+699	 Ace-High Flush
+700	 Ace-High Flush
+701	 Ace-High Flush
+702	 Ace-High Flush
+703	 Ace-High Flush
+704	 Ace-High Flush
+705	 Ace-High Flush
+706	 Ace-High Flush
+707	 Ace-High Flush
+708	 Ace-High Flush
+709	 Ace-High Flush
+710	 Ace-High Flush
+711	 Ace-High Flush
+712	 Ace-High Flush
+713	 Ace-High Flush
+714	 Ace-High Flush
+715	 Ace-High Flush
+716	 Ace-High Flush
+717	 Ace-High Flush
+718	 Ace-High Flush
+719	 Ace-High Flush
+720	 Ace-High Flush
+721	 Ace-High Flush
+722	 Ace-High Flush
+723	 Ace-High Flush
+724	 Ace-High Flush
+725	 Ace-High Flush
+726	 Ace-High Flush
+727	 Ace-High Flush
+728	 Ace-High Flush
+729	 Ace-High Flush
+730	 Ace-High Flush
+731	 Ace-High Flush
+732	 Ace-High Flush
+733	 Ace-High Flush
+734	 Ace-High Flush
+735	 Ace-High Flush
+736	 Ace-High Flush
+737	 Ace-High Flush
+738	 Ace-High Flush
+739	 Ace-High Flush
+740	 Ace-High Flush
+741	 Ace-High Flush
+742	 Ace-High Flush
+743	 Ace-High Flush
+744	 Ace-High Flush
+745	 Ace-High Flush
+746	 Ace-High Flush
+747	 Ace-High Flush
+748	 Ace-High Flush
+749	 Ace-High Flush
+750	 Ace-High Flush
+751	 Ace-High Flush
+752	 Ace-High Flush
+753	 Ace-High Flush
+754	 Ace-High Flush
+755	 Ace-High Flush
+756	 Ace-High Flush
+757	 Ace-High Flush
+758	 Ace-High Flush
+759	 Ace-High Flush
+760	 Ace-High Flush
+761	 Ace-High Flush
+762	 Ace-High Flush
+763	 Ace-High Flush
+764	 Ace-High Flush
+765	 Ace-High Flush
+766	 Ace-High Flush
+767	 Ace-High Flush
+768	 Ace-High Flush
+769	 Ace-High Flush
+770	 Ace-High Flush
+771	 Ace-High Flush
+772	 Ace-High Flush
+773	 Ace-High Flush
+774	 Ace-High Flush
+775	 Ace-High Flush
+776	 Ace-High Flush
+777	 Ace-High Flush
+778	 Ace-High Flush
+779	 Ace-High Flush
+780	 Ace-High Flush
+781	 Ace-High Flush
+782	 Ace-High Flush
+783	 Ace-High Flush
+784	 Ace-High Flush
+785	 Ace-High Flush
+786	 Ace-High Flush
+787	 Ace-High Flush
+788	 Ace-High Flush
+789	 Ace-High Flush
+790	 Ace-High Flush
+791	 Ace-High Flush
+792	 Ace-High Flush
+793	 Ace-High Flush
+794	 Ace-High Flush
+795	 Ace-High Flush
+796	 Ace-High Flush
+797	 Ace-High Flush
+798	 Ace-High Flush
+799	 Ace-High Flush
+800	 Ace-High Flush
+801	 Ace-High Flush
+802	 Ace-High Flush
+803	 Ace-High Flush
+804	 Ace-High Flush
+805	 Ace-High Flush
+806	 Ace-High Flush
+807	 Ace-High Flush
+808	 Ace-High Flush
+809	 Ace-High Flush
+810	 Ace-High Flush
+811	 Ace-High Flush
+812	 Ace-High Flush
+813	 Ace-High Flush
+814	 Ace-High Flush
+815	 Ace-High Flush
+816	 King-High Flush
+817	 King-High Flush
+818	 King-High Flush
+819	 King-High Flush
+820	 King-High Flush
+821	 King-High Flush
+822	 King-High Flush
+823	 King-High Flush
+824	 King-High Flush
+825	 King-High Flush
+826	 King-High Flush
+827	 King-High Flush
+828	 King-High Flush
+829	 King-High Flush
+830	 King-High Flush
+831	 King-High Flush
+832	 King-High Flush
+833	 King-High Flush
+834	 King-High Flush
+835	 King-High Flush
+836	 King-High Flush
+837	 King-High Flush
+838	 King-High Flush
+839	 King-High Flush
+840	 King-High Flush
+841	 King-High Flush
+842	 King-High Flush
+843	 King-High Flush
+844	 King-High Flush
+845	 King-High Flush
+846	 King-High Flush
+847	 King-High Flush
+848	 King-High Flush
+849	 King-High Flush
+850	 King-High Flush
+851	 King-High Flush
+852	 King-High Flush
+853	 King-High Flush
+854	 King-High Flush
+855	 King-High Flush
+856	 King-High Flush
+857	 King-High Flush
+858	 King-High Flush
+859	 King-High Flush
+860	 King-High Flush
+861	 King-High Flush
+862	 King-High Flush
+863	 King-High Flush
+864	 King-High Flush
+865	 King-High Flush
+866	 King-High Flush
+867	 King-High Flush
+868	 King-High Flush
+869	 King-High Flush
+870	 King-High Flush
+871	 King-High Flush
+872	 King-High Flush
+873	 King-High Flush
+874	 King-High Flush
+875	 King-High Flush
+876	 King-High Flush
+877	 King-High Flush
+878	 King-High Flush
+879	 King-High Flush
+880	 King-High Flush
+881	 King-High Flush
+882	 King-High Flush
+883	 King-High Flush
+884	 King-High Flush
+885	 King-High Flush
+886	 King-High Flush
+887	 King-High Flush
+888	 King-High Flush
+889	 King-High Flush
+890	 King-High Flush
+891	 King-High Flush
+892	 King-High Flush
+893	 King-High Flush
+894	 King-High Flush
+895	 King-High Flush
+896	 King-High Flush
+897	 King-High Flush
+898	 King-High Flush
+899	 King-High Flush
+900	 King-High Flush
+901	 King-High Flush
+902	 King-High Flush
+903	 King-High Flush
+904	 King-High Flush
+905	 King-High Flush
+906	 King-High Flush
+907	 King-High Flush
+908	 King-High Flush
+909	 King-High Flush
+910	 King-High Flush
+911	 King-High Flush
+912	 King-High Flush
+913	 King-High Flush
+914	 King-High Flush
+915	 King-High Flush
+916	 King-High Flush
+917	 King-High Flush
+918	 King-High Flush
+919	 King-High Flush
+920	 King-High Flush
+921	 King-High Flush
+922	 King-High Flush
+923	 King-High Flush
+924	 King-High Flush
+925	 King-High Flush
+926	 King-High Flush
+927	 King-High Flush
+928	 King-High Flush
+929	 King-High Flush
+930	 King-High Flush
+931	 King-High Flush
+932	 King-High Flush
+933	 King-High Flush
+934	 King-High Flush
+935	 King-High Flush
+936	 King-High Flush
+937	 King-High Flush
+938	 King-High Flush
+939	 King-High Flush
+940	 King-High Flush
+941	 King-High Flush
+942	 King-High Flush
+943	 King-High Flush
+944	 King-High Flush
+945	 King-High Flush
+946	 King-High Flush
+947	 King-High Flush
+948	 King-High Flush
+949	 King-High Flush
+950	 King-High Flush
+951	 King-High Flush
+952	 King-High Flush
+953	 King-High Flush
+954	 King-High Flush
+955	 King-High Flush
+956	 King-High Flush
+957	 King-High Flush
+958	 King-High Flush
+959	 King-High Flush
+960	 King-High Flush
+961	 King-High Flush
+962	 King-High Flush
+963	 King-High Flush
+964	 King-High Flush
+965	 King-High Flush
+966	 King-High Flush
+967	 King-High Flush
+968	 King-High Flush
+969	 King-High Flush
+970	 King-High Flush
+971	 King-High Flush
+972	 King-High Flush
+973	 King-High Flush
+974	 King-High Flush
+975	 King-High Flush
+976	 King-High Flush
+977	 King-High Flush
+978	 King-High Flush
+979	 King-High Flush
+980	 King-High Flush
+981	 King-High Flush
+982	 King-High Flush
+983	 King-High Flush
+984	 King-High Flush
+985	 King-High Flush
+986	 King-High Flush
+987	 King-High Flush
+988	 King-High Flush
+989	 King-High Flush
+990	 King-High Flush
+991	 King-High Flush
+992	 King-High Flush
+993	 King-High Flush
+994	 King-High Flush
+995	 King-High Flush
+996	 King-High Flush
+997	 King-High Flush
+998	 King-High Flush
+999	 King-High Flush
+1000	 King-High Flush
+1001	 King-High Flush
+1002	 King-High Flush
+1003	 King-High Flush
+1004	 King-High Flush
+1005	 King-High Flush
+1006	 King-High Flush
+1007	 King-High Flush
+1008	 King-High Flush
+1009	 King-High Flush
+1010	 King-High Flush
+1011	 King-High Flush
+1012	 King-High Flush
+1013	 King-High Flush
+1014	 King-High Flush
+1015	 King-High Flush
+1016	 King-High Flush
+1017	 King-High Flush
+1018	 King-High Flush
+1019	 King-High Flush
+1020	 King-High Flush
+1021	 King-High Flush
+1022	 King-High Flush
+1023	 King-High Flush
+1024	 King-High Flush
+1025	 King-High Flush
+1026	 King-High Flush
+1027	 King-High Flush
+1028	 King-High Flush
+1029	 King-High Flush
+1030	 King-High Flush
+1031	 King-High Flush
+1032	 King-High Flush
+1033	 King-High Flush
+1034	 King-High Flush
+1035	 King-High Flush
+1036	 King-High Flush
+1037	 King-High Flush
+1038	 King-High Flush
+1039	 King-High Flush
+1040	 King-High Flush
+1041	 King-High Flush
+1042	 King-High Flush
+1043	 King-High Flush
+1044	 King-High Flush
+1045	 King-High Flush
+1046	 King-High Flush
+1047	 King-High Flush
+1048	 King-High Flush
+1049	 King-High Flush
+1050	 King-High Flush
+1051	 King-High Flush
+1052	 King-High Flush
+1053	 King-High Flush
+1054	 King-High Flush
+1055	 King-High Flush
+1056	 King-High Flush
+1057	 King-High Flush
+1058	 King-High Flush
+1059	 King-High Flush
+1060	 King-High Flush
+1061	 King-High Flush
+1062	 King-High Flush
+1063	 King-High Flush
+1064	 King-High Flush
+1065	 King-High Flush
+1066	 King-High Flush
+1067	 King-High Flush
+1068	 King-High Flush
+1069	 King-High Flush
+1070	 King-High Flush
+1071	 King-High Flush
+1072	 King-High Flush
+1073	 King-High Flush
+1074	 King-High Flush
+1075	 King-High Flush
+1076	 King-High Flush
+1077	 King-High Flush
+1078	 King-High Flush
+1079	 King-High Flush
+1080	 King-High Flush
+1081	 King-High Flush
+1082	 King-High Flush
+1083	 King-High Flush
+1084	 King-High Flush
+1085	 King-High Flush
+1086	 King-High Flush
+1087	 King-High Flush
+1088	 King-High Flush
+1089	 King-High Flush
+1090	 King-High Flush
+1091	 King-High Flush
+1092	 King-High Flush
+1093	 King-High Flush
+1094	 King-High Flush
+1095	 King-High Flush
+1096	 King-High Flush
+1097	 King-High Flush
+1098	 King-High Flush
+1099	 King-High Flush
+1100	 King-High Flush
+1101	 King-High Flush
+1102	 King-High Flush
+1103	 King-High Flush
+1104	 King-High Flush
+1105	 King-High Flush
+1106	 King-High Flush
+1107	 King-High Flush
+1108	 King-High Flush
+1109	 King-High Flush
+1110	 King-High Flush
+1111	 King-High Flush
+1112	 King-High Flush
+1113	 King-High Flush
+1114	 King-High Flush
+1115	 King-High Flush
+1116	 King-High Flush
+1117	 King-High Flush
+1118	 King-High Flush
+1119	 King-High Flush
+1120	 King-High Flush
+1121	 King-High Flush
+1122	 King-High Flush
+1123	 King-High Flush
+1124	 King-High Flush
+1125	 King-High Flush
+1126	 King-High Flush
+1127	 King-High Flush
+1128	 King-High Flush
+1129	 King-High Flush
+1130	 King-High Flush
+1131	 King-High Flush
+1132	 King-High Flush
+1133	 King-High Flush
+1134	 King-High Flush
+1135	 King-High Flush
+1136	 King-High Flush
+1137	 King-High Flush
+1138	 King-High Flush
+1139	 King-High Flush
+1140	 King-High Flush
+1141	 King-High Flush
+1142	 King-High Flush
+1143	 King-High Flush
+1144	 King-High Flush
+1145	 Queen-High Flush
+1146	 Queen-High Flush
+1147	 Queen-High Flush
+1148	 Queen-High Flush
+1149	 Queen-High Flush
+1150	 Queen-High Flush
+1151	 Queen-High Flush
+1152	 Queen-High Flush
+1153	 Queen-High Flush
+1154	 Queen-High Flush
+1155	 Queen-High Flush
+1156	 Queen-High Flush
+1157	 Queen-High Flush
+1158	 Queen-High Flush
+1159	 Queen-High Flush
+1160	 Queen-High Flush
+1161	 Queen-High Flush
+1162	 Queen-High Flush
+1163	 Queen-High Flush
+1164	 Queen-High Flush
+1165	 Queen-High Flush
+1166	 Queen-High Flush
+1167	 Queen-High Flush
+1168	 Queen-High Flush
+1169	 Queen-High Flush
+1170	 Queen-High Flush
+1171	 Queen-High Flush
+1172	 Queen-High Flush
+1173	 Queen-High Flush
+1174	 Queen-High Flush
+1175	 Queen-High Flush
+1176	 Queen-High Flush
+1177	 Queen-High Flush
+1178	 Queen-High Flush
+1179	 Queen-High Flush
+1180	 Queen-High Flush
+1181	 Queen-High Flush
+1182	 Queen-High Flush
+1183	 Queen-High Flush
+1184	 Queen-High Flush
+1185	 Queen-High Flush
+1186	 Queen-High Flush
+1187	 Queen-High Flush
+1188	 Queen-High Flush
+1189	 Queen-High Flush
+1190	 Queen-High Flush
+1191	 Queen-High Flush
+1192	 Queen-High Flush
+1193	 Queen-High Flush
+1194	 Queen-High Flush
+1195	 Queen-High Flush
+1196	 Queen-High Flush
+1197	 Queen-High Flush
+1198	 Queen-High Flush
+1199	 Queen-High Flush
+1200	 Queen-High Flush
+1201	 Queen-High Flush
+1202	 Queen-High Flush
+1203	 Queen-High Flush
+1204	 Queen-High Flush
+1205	 Queen-High Flush
+1206	 Queen-High Flush
+1207	 Queen-High Flush
+1208	 Queen-High Flush
+1209	 Queen-High Flush
+1210	 Queen-High Flush
+1211	 Queen-High Flush
+1212	 Queen-High Flush
+1213	 Queen-High Flush
+1214	 Queen-High Flush
+1215	 Queen-High Flush
+1216	 Queen-High Flush
+1217	 Queen-High Flush
+1218	 Queen-High Flush
+1219	 Queen-High Flush
+1220	 Queen-High Flush
+1221	 Queen-High Flush
+1222	 Queen-High Flush
+1223	 Queen-High Flush
+1224	 Queen-High Flush
+1225	 Queen-High Flush
+1226	 Queen-High Flush
+1227	 Queen-High Flush
+1228	 Queen-High Flush
+1229	 Queen-High Flush
+1230	 Queen-High Flush
+1231	 Queen-High Flush
+1232	 Queen-High Flush
+1233	 Queen-High Flush
+1234	 Queen-High Flush
+1235	 Queen-High Flush
+1236	 Queen-High Flush
+1237	 Queen-High Flush
+1238	 Queen-High Flush
+1239	 Queen-High Flush
+1240	 Queen-High Flush
+1241	 Queen-High Flush
+1242	 Queen-High Flush
+1243	 Queen-High Flush
+1244	 Queen-High Flush
+1245	 Queen-High Flush
+1246	 Queen-High Flush
+1247	 Queen-High Flush
+1248	 Queen-High Flush
+1249	 Queen-High Flush
+1250	 Queen-High Flush
+1251	 Queen-High Flush
+1252	 Queen-High Flush
+1253	 Queen-High Flush
+1254	 Queen-High Flush
+1255	 Queen-High Flush
+1256	 Queen-High Flush
+1257	 Queen-High Flush
+1258	 Queen-High Flush
+1259	 Queen-High Flush
+1260	 Queen-High Flush
+1261	 Queen-High Flush
+1262	 Queen-High Flush
+1263	 Queen-High Flush
+1264	 Queen-High Flush
+1265	 Queen-High Flush
+1266	 Queen-High Flush
+1267	 Queen-High Flush
+1268	 Queen-High Flush
+1269	 Queen-High Flush
+1270	 Queen-High Flush
+1271	 Queen-High Flush
+1272	 Queen-High Flush
+1273	 Queen-High Flush
+1274	 Queen-High Flush
+1275	 Queen-High Flush
+1276	 Queen-High Flush
+1277	 Queen-High Flush
+1278	 Queen-High Flush
+1279	 Queen-High Flush
+1280	 Queen-High Flush
+1281	 Queen-High Flush
+1282	 Queen-High Flush
+1283	 Queen-High Flush
+1284	 Queen-High Flush
+1285	 Queen-High Flush
+1286	 Queen-High Flush
+1287	 Queen-High Flush
+1288	 Queen-High Flush
+1289	 Queen-High Flush
+1290	 Queen-High Flush
+1291	 Queen-High Flush
+1292	 Queen-High Flush
+1293	 Queen-High Flush
+1294	 Queen-High Flush
+1295	 Queen-High Flush
+1296	 Queen-High Flush
+1297	 Queen-High Flush
+1298	 Queen-High Flush
+1299	 Queen-High Flush
+1300	 Queen-High Flush
+1301	 Queen-High Flush
+1302	 Queen-High Flush
+1303	 Queen-High Flush
+1304	 Queen-High Flush
+1305	 Queen-High Flush
+1306	 Queen-High Flush
+1307	 Queen-High Flush
+1308	 Queen-High Flush
+1309	 Queen-High Flush
+1310	 Queen-High Flush
+1311	 Queen-High Flush
+1312	 Queen-High Flush
+1313	 Queen-High Flush
+1314	 Queen-High Flush
+1315	 Queen-High Flush
+1316	 Queen-High Flush
+1317	 Queen-High Flush
+1318	 Queen-High Flush
+1319	 Queen-High Flush
+1320	 Queen-High Flush
+1321	 Queen-High Flush
+1322	 Queen-High Flush
+1323	 Queen-High Flush
+1324	 Queen-High Flush
+1325	 Queen-High Flush
+1326	 Queen-High Flush
+1327	 Queen-High Flush
+1328	 Queen-High Flush
+1329	 Queen-High Flush
+1330	 Queen-High Flush
+1331	 Queen-High Flush
+1332	 Queen-High Flush
+1333	 Queen-High Flush
+1334	 Queen-High Flush
+1335	 Queen-High Flush
+1336	 Queen-High Flush
+1337	 Queen-High Flush
+1338	 Queen-High Flush
+1339	 Queen-High Flush
+1340	 Queen-High Flush
+1341	 Queen-High Flush
+1342	 Queen-High Flush
+1343	 Queen-High Flush
+1344	 Queen-High Flush
+1345	 Queen-High Flush
+1346	 Queen-High Flush
+1347	 Queen-High Flush
+1348	 Queen-High Flush
+1349	 Queen-High Flush
+1350	 Queen-High Flush
+1351	 Queen-High Flush
+1352	 Queen-High Flush
+1353	 Queen-High Flush
+1354	 Jack-High Flush
+1355	 Jack-High Flush
+1356	 Jack-High Flush
+1357	 Jack-High Flush
+1358	 Jack-High Flush
+1359	 Jack-High Flush
+1360	 Jack-High Flush
+1361	 Jack-High Flush
+1362	 Jack-High Flush
+1363	 Jack-High Flush
+1364	 Jack-High Flush
+1365	 Jack-High Flush
+1366	 Jack-High Flush
+1367	 Jack-High Flush
+1368	 Jack-High Flush
+1369	 Jack-High Flush
+1370	 Jack-High Flush
+1371	 Jack-High Flush
+1372	 Jack-High Flush
+1373	 Jack-High Flush
+1374	 Jack-High Flush
+1375	 Jack-High Flush
+1376	 Jack-High Flush
+1377	 Jack-High Flush
+1378	 Jack-High Flush
+1379	 Jack-High Flush
+1380	 Jack-High Flush
+1381	 Jack-High Flush
+1382	 Jack-High Flush
+1383	 Jack-High Flush
+1384	 Jack-High Flush
+1385	 Jack-High Flush
+1386	 Jack-High Flush
+1387	 Jack-High Flush
+1388	 Jack-High Flush
+1389	 Jack-High Flush
+1390	 Jack-High Flush
+1391	 Jack-High Flush
+1392	 Jack-High Flush
+1393	 Jack-High Flush
+1394	 Jack-High Flush
+1395	 Jack-High Flush
+1396	 Jack-High Flush
+1397	 Jack-High Flush
+1398	 Jack-High Flush
+1399	 Jack-High Flush
+1400	 Jack-High Flush
+1401	 Jack-High Flush
+1402	 Jack-High Flush
+1403	 Jack-High Flush
+1404	 Jack-High Flush
+1405	 Jack-High Flush
+1406	 Jack-High Flush
+1407	 Jack-High Flush
+1408	 Jack-High Flush
+1409	 Jack-High Flush
+1410	 Jack-High Flush
+1411	 Jack-High Flush
+1412	 Jack-High Flush
+1413	 Jack-High Flush
+1414	 Jack-High Flush
+1415	 Jack-High Flush
+1416	 Jack-High Flush
+1417	 Jack-High Flush
+1418	 Jack-High Flush
+1419	 Jack-High Flush
+1420	 Jack-High Flush
+1421	 Jack-High Flush
+1422	 Jack-High Flush
+1423	 Jack-High Flush
+1424	 Jack-High Flush
+1425	 Jack-High Flush
+1426	 Jack-High Flush
+1427	 Jack-High Flush
+1428	 Jack-High Flush
+1429	 Jack-High Flush
+1430	 Jack-High Flush
+1431	 Jack-High Flush
+1432	 Jack-High Flush
+1433	 Jack-High Flush
+1434	 Jack-High Flush
+1435	 Jack-High Flush
+1436	 Jack-High Flush
+1437	 Jack-High Flush
+1438	 Jack-High Flush
+1439	 Jack-High Flush
+1440	 Jack-High Flush
+1441	 Jack-High Flush
+1442	 Jack-High Flush
+1443	 Jack-High Flush
+1444	 Jack-High Flush
+1445	 Jack-High Flush
+1446	 Jack-High Flush
+1447	 Jack-High Flush
+1448	 Jack-High Flush
+1449	 Jack-High Flush
+1450	 Jack-High Flush
+1451	 Jack-High Flush
+1452	 Jack-High Flush
+1453	 Jack-High Flush
+1454	 Jack-High Flush
+1455	 Jack-High Flush
+1456	 Jack-High Flush
+1457	 Jack-High Flush
+1458	 Jack-High Flush
+1459	 Jack-High Flush
+1460	 Jack-High Flush
+1461	 Jack-High Flush
+1462	 Jack-High Flush
+1463	 Jack-High Flush
+1464	 Jack-High Flush
+1465	 Jack-High Flush
+1466	 Jack-High Flush
+1467	 Jack-High Flush
+1468	 Jack-High Flush
+1469	 Jack-High Flush
+1470	 Jack-High Flush
+1471	 Jack-High Flush
+1472	 Jack-High Flush
+1473	 Jack-High Flush
+1474	 Jack-High Flush
+1475	 Jack-High Flush
+1476	 Jack-High Flush
+1477	 Jack-High Flush
+1478	 Jack-High Flush
+1479	 Ten-High Flush
+1480	 Ten-High Flush
+1481	 Ten-High Flush
+1482	 Ten-High Flush
+1483	 Ten-High Flush
+1484	 Ten-High Flush
+1485	 Ten-High Flush
+1486	 Ten-High Flush
+1487	 Ten-High Flush
+1488	 Ten-High Flush
+1489	 Ten-High Flush
+1490	 Ten-High Flush
+1491	 Ten-High Flush
+1492	 Ten-High Flush
+1493	 Ten-High Flush
+1494	 Ten-High Flush
+1495	 Ten-High Flush
+1496	 Ten-High Flush
+1497	 Ten-High Flush
+1498	 Ten-High Flush
+1499	 Ten-High Flush
+1500	 Ten-High Flush
+1501	 Ten-High Flush
+1502	 Ten-High Flush
+1503	 Ten-High Flush
+1504	 Ten-High Flush
+1505	 Ten-High Flush
+1506	 Ten-High Flush
+1507	 Ten-High Flush
+1508	 Ten-High Flush
+1509	 Ten-High Flush
+1510	 Ten-High Flush
+1511	 Ten-High Flush
+1512	 Ten-High Flush
+1513	 Ten-High Flush
+1514	 Ten-High Flush
+1515	 Ten-High Flush
+1516	 Ten-High Flush
+1517	 Ten-High Flush
+1518	 Ten-High Flush
+1519	 Ten-High Flush
+1520	 Ten-High Flush
+1521	 Ten-High Flush
+1522	 Ten-High Flush
+1523	 Ten-High Flush
+1524	 Ten-High Flush
+1525	 Ten-High Flush
+1526	 Ten-High Flush
+1527	 Ten-High Flush
+1528	 Ten-High Flush
+1529	 Ten-High Flush
+1530	 Ten-High Flush
+1531	 Ten-High Flush
+1532	 Ten-High Flush
+1533	 Ten-High Flush
+1534	 Ten-High Flush
+1535	 Ten-High Flush
+1536	 Ten-High Flush
+1537	 Ten-High Flush
+1538	 Ten-High Flush
+1539	 Ten-High Flush
+1540	 Ten-High Flush
+1541	 Ten-High Flush
+1542	 Ten-High Flush
+1543	 Ten-High Flush
+1544	 Ten-High Flush
+1545	 Ten-High Flush
+1546	 Ten-High Flush
+1547	 Ten-High Flush
+1548	 Nine-High Flush
+1549	 Nine-High Flush
+1550	 Nine-High Flush
+1551	 Nine-High Flush
+1552	 Nine-High Flush
+1553	 Nine-High Flush
+1554	 Nine-High Flush
+1555	 Nine-High Flush
+1556	 Nine-High Flush
+1557	 Nine-High Flush
+1558	 Nine-High Flush
+1559	 Nine-High Flush
+1560	 Nine-High Flush
+1561	 Nine-High Flush
+1562	 Nine-High Flush
+1563	 Nine-High Flush
+1564	 Nine-High Flush
+1565	 Nine-High Flush
+1566	 Nine-High Flush
+1567	 Nine-High Flush
+1568	 Nine-High Flush
+1569	 Nine-High Flush
+1570	 Nine-High Flush
+1571	 Nine-High Flush
+1572	 Nine-High Flush
+1573	 Nine-High Flush
+1574	 Nine-High Flush
+1575	 Nine-High Flush
+1576	 Nine-High Flush
+1577	 Nine-High Flush
+1578	 Nine-High Flush
+1579	 Nine-High Flush
+1580	 Nine-High Flush
+1581	 Nine-High Flush
+1582	 Eight-High Flush
+1583	 Eight-High Flush
+1584	 Eight-High Flush
+1585	 Eight-High Flush
+1586	 Eight-High Flush
+1587	 Eight-High Flush
+1588	 Eight-High Flush
+1589	 Eight-High Flush
+1590	 Eight-High Flush
+1591	 Eight-High Flush
+1592	 Eight-High Flush
+1593	 Eight-High Flush
+1594	 Eight-High Flush
+1595	 Eight-High Flush
+1596	 Seven-High Flush
+1597	 Seven-High Flush
+1598	 Seven-High Flush
+1599	 Seven-High Flush
+1600	 Ace-High Straight
+1601	 King-High Straight
+1602	 Queen-High Straight
+1603	 Jack-High Straight
+1604	 Ten-High Straight
+1605	 Nine-High Straight
+1606	 Eight-High Straight
+1607	 Seven-High Straight
+1608	 Six-High Straight
+1609	 Five-High Straight
+1610	 Three of a Kind - Aces
+1611	 Three of a Kind - Aces
+1612	 Three of a Kind - Aces
+1613	 Three of a Kind - Aces
+1614	 Three of a Kind - Aces
+1615	 Three of a Kind - Aces
+1616	 Three of a Kind - Aces
+1617	 Three of a Kind - Aces
+1618	 Three of a Kind - Aces
+1619	 Three of a Kind - Aces
+1620	 Three of a Kind - Aces
+1621	 Three of a Kind - Aces
+1622	 Three of a Kind - Aces
+1623	 Three of a Kind - Aces
+1624	 Three of a Kind - Aces
+1625	 Three of a Kind - Aces
+1626	 Three of a Kind - Aces
+1627	 Three of a Kind - Aces
+1628	 Three of a Kind - Aces
+1629	 Three of a Kind - Aces
+1630	 Three of a Kind - Aces
+1631	 Three of a Kind - Aces
+1632	 Three of a Kind - Aces
+1633	 Three of a Kind - Aces
+1634	 Three of a Kind - Aces
+1635	 Three of a Kind - Aces
+1636	 Three of a Kind - Aces
+1637	 Three of a Kind - Aces
+1638	 Three of a Kind - Aces
+1639	 Three of a Kind - Aces
+1640	 Three of a Kind - Aces
+1641	 Three of a Kind - Aces
+1642	 Three of a Kind - Aces
+1643	 Three of a Kind - Aces
+1644	 Three of a Kind - Aces
+1645	 Three of a Kind - Aces
+1646	 Three of a Kind - Aces
+1647	 Three of a Kind - Aces
+1648	 Three of a Kind - Aces
+1649	 Three of a Kind - Aces
+1650	 Three of a Kind - Aces
+1651	 Three of a Kind - Aces
+1652	 Three of a Kind - Aces
+1653	 Three of a Kind - Aces
+1654	 Three of a Kind - Aces
+1655	 Three of a Kind - Aces
+1656	 Three of a Kind - Aces
+1657	 Three of a Kind - Aces
+1658	 Three of a Kind - Aces
+1659	 Three of a Kind - Aces
+1660	 Three of a Kind - Aces
+1661	 Three of a Kind - Aces
+1662	 Three of a Kind - Aces
+1663	 Three of a Kind - Aces
+1664	 Three of a Kind - Aces
+1665	 Three of a Kind - Aces
+1666	 Three of a Kind - Aces
+1667	 Three of a Kind - Aces
+1668	 Three of a Kind - Aces
+1669	 Three of a Kind - Aces
+1670	 Three of a Kind - Aces
+1671	 Three of a Kind - Aces
+1672	 Three of a Kind - Aces
+1673	 Three of a Kind - Aces
+1674	 Three of a Kind - Aces
+1675	 Three of a Kind - Aces
+1676	 Three of a Kind - Kings
+1677	 Three of a Kind - Kings
+1678	 Three of a Kind - Kings
+1679	 Three of a Kind - Kings
+1680	 Three of a Kind - Kings
+1681	 Three of a Kind - Kings
+1682	 Three of a Kind - Kings
+1683	 Three of a Kind - Kings
+1684	 Three of a Kind - Kings
+1685	 Three of a Kind - Kings
+1686	 Three of a Kind - Kings
+1687	 Three of a Kind - Kings
+1688	 Three of a Kind - Kings
+1689	 Three of a Kind - Kings
+1690	 Three of a Kind - Kings
+1691	 Three of a Kind - Kings
+1692	 Three of a Kind - Kings
+1693	 Three of a Kind - Kings
+1694	 Three of a Kind - Kings
+1695	 Three of a Kind - Kings
+1696	 Three of a Kind - Kings
+1697	 Three of a Kind - Kings
+1698	 Three of a Kind - Kings
+1699	 Three of a Kind - Kings
+1700	 Three of a Kind - Kings
+1701	 Three of a Kind - Kings
+1702	 Three of a Kind - Kings
+1703	 Three of a Kind - Kings
+1704	 Three of a Kind - Kings
+1705	 Three of a Kind - Kings
+1706	 Three of a Kind - Kings
+1707	 Three of a Kind - Kings
+1708	 Three of a Kind - Kings
+1709	 Three of a Kind - Kings
+1710	 Three of a Kind - Kings
+1711	 Three of a Kind - Kings
+1712	 Three of a Kind - Kings
+1713	 Three of a Kind - Kings
+1714	 Three of a Kind - Kings
+1715	 Three of a Kind - Kings
+1716	 Three of a Kind - Kings
+1717	 Three of a Kind - Kings
+1718	 Three of a Kind - Kings
+1719	 Three of a Kind - Kings
+1720	 Three of a Kind - Kings
+1721	 Three of a Kind - Kings
+1722	 Three of a Kind - Kings
+1723	 Three of a Kind - Kings
+1724	 Three of a Kind - Kings
+1725	 Three of a Kind - Kings
+1726	 Three of a Kind - Kings
+1727	 Three of a Kind - Kings
+1728	 Three of a Kind - Kings
+1729	 Three of a Kind - Kings
+1730	 Three of a Kind - Kings
+1731	 Three of a Kind - Kings
+1732	 Three of a Kind - Kings
+1733	 Three of a Kind - Kings
+1734	 Three of a Kind - Kings
+1735	 Three of a Kind - Kings
+1736	 Three of a Kind - Kings
+1737	 Three of a Kind - Kings
+1738	 Three of a Kind - Kings
+1739	 Three of a Kind - Kings
+1740	 Three of a Kind - Kings
+1741	 Three of a Kind - Kings
+1742	 Three of a Kind - Queens
+1743	 Three of a Kind - Queens
+1744	 Three of a Kind - Queens
+1745	 Three of a Kind - Queens
+1746	 Three of a Kind - Queens
+1747	 Three of a Kind - Queens
+1748	 Three of a Kind - Queens
+1749	 Three of a Kind - Queens
+1750	 Three of a Kind - Queens
+1751	 Three of a Kind - Queens
+1752	 Three of a Kind - Queens
+1753	 Three of a Kind - Queens
+1754	 Three of a Kind - Queens
+1755	 Three of a Kind - Queens
+1756	 Three of a Kind - Queens
+1757	 Three of a Kind - Queens
+1758	 Three of a Kind - Queens
+1759	 Three of a Kind - Queens
+1760	 Three of a Kind - Queens
+1761	 Three of a Kind - Queens
+1762	 Three of a Kind - Queens
+1763	 Three of a Kind - Queens
+1764	 Three of a Kind - Queens
+1765	 Three of a Kind - Queens
+1766	 Three of a Kind - Queens
+1767	 Three of a Kind - Queens
+1768	 Three of a Kind - Queens
+1769	 Three of a Kind - Queens
+1770	 Three of a Kind - Queens
+1771	 Three of a Kind - Queens
+1772	 Three of a Kind - Queens
+1773	 Three of a Kind - Queens
+1774	 Three of a Kind - Queens
+1775	 Three of a Kind - Queens
+1776	 Three of a Kind - Queens
+1777	 Three of a Kind - Queens
+1778	 Three of a Kind - Queens
+1779	 Three of a Kind - Queens
+1780	 Three of a Kind - Queens
+1781	 Three of a Kind - Queens
+1782	 Three of a Kind - Queens
+1783	 Three of a Kind - Queens
+1784	 Three of a Kind - Queens
+1785	 Three of a Kind - Queens
+1786	 Three of a Kind - Queens
+1787	 Three of a Kind - Queens
+1788	 Three of a Kind - Queens
+1789	 Three of a Kind - Queens
+1790	 Three of a Kind - Queens
+1791	 Three of a Kind - Queens
+1792	 Three of a Kind - Queens
+1793	 Three of a Kind - Queens
+1794	 Three of a Kind - Queens
+1795	 Three of a Kind - Queens
+1796	 Three of a Kind - Queens
+1797	 Three of a Kind - Queens
+1798	 Three of a Kind - Queens
+1799	 Three of a Kind - Queens
+1800	 Three of a Kind - Queens
+1801	 Three of a Kind - Queens
+1802	 Three of a Kind - Queens
+1803	 Three of a Kind - Queens
+1804	 Three of a Kind - Queens
+1805	 Three of a Kind - Queens
+1806	 Three of a Kind - Queens
+1807	 Three of a Kind - Queens
+1808	 Three of a Kind - Jacks
+1809	 Three of a Kind - Jacks
+1810	 Three of a Kind - Jacks
+1811	 Three of a Kind - Jacks
+1812	 Three of a Kind - Jacks
+1813	 Three of a Kind - Jacks
+1814	 Three of a Kind - Jacks
+1815	 Three of a Kind - Jacks
+1816	 Three of a Kind - Jacks
+1817	 Three of a Kind - Jacks
+1818	 Three of a Kind - Jacks
+1819	 Three of a Kind - Jacks
+1820	 Three of a Kind - Jacks
+1821	 Three of a Kind - Jacks
+1822	 Three of a Kind - Jacks
+1823	 Three of a Kind - Jacks
+1824	 Three of a Kind - Jacks
+1825	 Three of a Kind - Jacks
+1826	 Three of a Kind - Jacks
+1827	 Three of a Kind - Jacks
+1828	 Three of a Kind - Jacks
+1829	 Three of a Kind - Jacks
+1830	 Three of a Kind - Jacks
+1831	 Three of a Kind - Jacks
+1832	 Three of a Kind - Jacks
+1833	 Three of a Kind - Jacks
+1834	 Three of a Kind - Jacks
+1835	 Three of a Kind - Jacks
+1836	 Three of a Kind - Jacks
+1837	 Three of a Kind - Jacks
+1838	 Three of a Kind - Jacks
+1839	 Three of a Kind - Jacks
+1840	 Three of a Kind - Jacks
+1841	 Three of a Kind - Jacks
+1842	 Three of a Kind - Jacks
+1843	 Three of a Kind - Jacks
+1844	 Three of a Kind - Jacks
+1845	 Three of a Kind - Jacks
+1846	 Three of a Kind - Jacks
+1847	 Three of a Kind - Jacks
+1848	 Three of a Kind - Jacks
+1849	 Three of a Kind - Jacks
+1850	 Three of a Kind - Jacks
+1851	 Three of a Kind - Jacks
+1852	 Three of a Kind - Jacks
+1853	 Three of a Kind - Jacks
+1854	 Three of a Kind - Jacks
+1855	 Three of a Kind - Jacks
+1856	 Three of a Kind - Jacks
+1857	 Three of a Kind - Jacks
+1858	 Three of a Kind - Jacks
+1859	 Three of a Kind - Jacks
+1860	 Three of a Kind - Jacks
+1861	 Three of a Kind - Jacks
+1862	 Three of a Kind - Jacks
+1863	 Three of a Kind - Jacks
+1864	 Three of a Kind - Jacks
+1865	 Three of a Kind - Jacks
+1866	 Three of a Kind - Jacks
+1867	 Three of a Kind - Jacks
+1868	 Three of a Kind - Jacks
+1869	 Three of a Kind - Jacks
+1870	 Three of a Kind - Jacks
+1871	 Three of a Kind - Jacks
+1872	 Three of a Kind - Jacks
+1873	 Three of a Kind - Jacks
+1874	 Three of a Kind - Tens
+1875	 Three of a Kind - Tens
+1876	 Three of a Kind - Tens
+1877	 Three of a Kind - Tens
+1878	 Three of a Kind - Tens
+1879	 Three of a Kind - Tens
+1880	 Three of a Kind - Tens
+1881	 Three of a Kind - Tens
+1882	 Three of a Kind - Tens
+1883	 Three of a Kind - Tens
+1884	 Three of a Kind - Tens
+1885	 Three of a Kind - Tens
+1886	 Three of a Kind - Tens
+1887	 Three of a Kind - Tens
+1888	 Three of a Kind - Tens
+1889	 Three of a Kind - Tens
+1890	 Three of a Kind - Tens
+1891	 Three of a Kind - Tens
+1892	 Three of a Kind - Tens
+1893	 Three of a Kind - Tens
+1894	 Three of a Kind - Tens
+1895	 Three of a Kind - Tens
+1896	 Three of a Kind - Tens
+1897	 Three of a Kind - Tens
+1898	 Three of a Kind - Tens
+1899	 Three of a Kind - Tens
+1900	 Three of a Kind - Tens
+1901	 Three of a Kind - Tens
+1902	 Three of a Kind - Tens
+1903	 Three of a Kind - Tens
+1904	 Three of a Kind - Tens
+1905	 Three of a Kind - Tens
+1906	 Three of a Kind - Tens
+1907	 Three of a Kind - Tens
+1908	 Three of a Kind - Tens
+1909	 Three of a Kind - Tens
+1910	 Three of a Kind - Tens
+1911	 Three of a Kind - Tens
+1912	 Three of a Kind - Tens
+1913	 Three of a Kind - Tens
+1914	 Three of a Kind - Tens
+1915	 Three of a Kind - Tens
+1916	 Three of a Kind - Tens
+1917	 Three of a Kind - Tens
+1918	 Three of a Kind - Tens
+1919	 Three of a Kind - Tens
+1920	 Three of a Kind - Tens
+1921	 Three of a Kind - Tens
+1922	 Three of a Kind - Tens
+1923	 Three of a Kind - Tens
+1924	 Three of a Kind - Tens
+1925	 Three of a Kind - Tens
+1926	 Three of a Kind - Tens
+1927	 Three of a Kind - Tens
+1928	 Three of a Kind - Tens
+1929	 Three of a Kind - Tens
+1930	 Three of a Kind - Tens
+1931	 Three of a Kind - Tens
+1932	 Three of a Kind - Tens
+1933	 Three of a Kind - Tens
+1934	 Three of a Kind - Tens
+1935	 Three of a Kind - Tens
+1936	 Three of a Kind - Tens
+1937	 Three of a Kind - Tens
+1938	 Three of a Kind - Tens
+1939	 Three of a Kind - Tens
+1940	 Three of a Kind - Nines
+1941	 Three of a Kind - Nines
+1942	 Three of a Kind - Nines
+1943	 Three of a Kind - Nines
+1944	 Three of a Kind - Nines
+1945	 Three of a Kind - Nines
+1946	 Three of a Kind - Nines
+1947	 Three of a Kind - Nines
+1948	 Three of a Kind - Nines
+1949	 Three of a Kind - Nines
+1950	 Three of a Kind - Nines
+1951	 Three of a Kind - Nines
+1952	 Three of a Kind - Nines
+1953	 Three of a Kind - Nines
+1954	 Three of a Kind - Nines
+1955	 Three of a Kind - Nines
+1956	 Three of a Kind - Nines
+1957	 Three of a Kind - Nines
+1958	 Three of a Kind - Nines
+1959	 Three of a Kind - Nines
+1960	 Three of a Kind - Nines
+1961	 Three of a Kind - Nines
+1962	 Three of a Kind - Nines
+1963	 Three of a Kind - Nines
+1964	 Three of a Kind - Nines
+1965	 Three of a Kind - Nines
+1966	 Three of a Kind - Nines
+1967	 Three of a Kind - Nines
+1968	 Three of a Kind - Nines
+1969	 Three of a Kind - Nines
+1970	 Three of a Kind - Nines
+1971	 Three of a Kind - Nines
+1972	 Three of a Kind - Nines
+1973	 Three of a Kind - Nines
+1974	 Three of a Kind - Nines
+1975	 Three of a Kind - Nines
+1976	 Three of a Kind - Nines
+1977	 Three of a Kind - Nines
+1978	 Three of a Kind - Nines
+1979	 Three of a Kind - Nines
+1980	 Three of a Kind - Nines
+1981	 Three of a Kind - Nines
+1982	 Three of a Kind - Nines
+1983	 Three of a Kind - Nines
+1984	 Three of a Kind - Nines
+1985	 Three of a Kind - Nines
+1986	 Three of a Kind - Nines
+1987	 Three of a Kind - Nines
+1988	 Three of a Kind - Nines
+1989	 Three of a Kind - Nines
+1990	 Three of a Kind - Nines
+1991	 Three of a Kind - Nines
+1992	 Three of a Kind - Nines
+1993	 Three of a Kind - Nines
+1994	 Three of a Kind - Nines
+1995	 Three of a Kind - Nines
+1996	 Three of a Kind - Nines
+1997	 Three of a Kind - Nines
+1998	 Three of a Kind - Nines
+1999	 Three of a Kind - Nines
+2000	 Three of a Kind - Nines
+2001	 Three of a Kind - Nines
+2002	 Three of a Kind - Nines
+2003	 Three of a Kind - Nines
+2004	 Three of a Kind - Nines
+2005	 Three of a Kind - Nines
+2006	 Three of a Kind - Eights
+2007	 Three of a Kind - Eights
+2008	 Three of a Kind - Eights
+2009	 Three of a Kind - Eights
+2010	 Three of a Kind - Eights
+2011	 Three of a Kind - Eights
+2012	 Three of a Kind - Eights
+2013	 Three of a Kind - Eights
+2014	 Three of a Kind - Eights
+2015	 Three of a Kind - Eights
+2016	 Three of a Kind - Eights
+2017	 Three of a Kind - Eights
+2018	 Three of a Kind - Eights
+2019	 Three of a Kind - Eights
+2020	 Three of a Kind - Eights
+2021	 Three of a Kind - Eights
+2022	 Three of a Kind - Eights
+2023	 Three of a Kind - Eights
+2024	 Three of a Kind - Eights
+2025	 Three of a Kind - Eights
+2026	 Three of a Kind - Eights
+2027	 Three of a Kind - Eights
+2028	 Three of a Kind - Eights
+2029	 Three of a Kind - Eights
+2030	 Three of a Kind - Eights
+2031	 Three of a Kind - Eights
+2032	 Three of a Kind - Eights
+2033	 Three of a Kind - Eights
+2034	 Three of a Kind - Eights
+2035	 Three of a Kind - Eights
+2036	 Three of a Kind - Eights
+2037	 Three of a Kind - Eights
+2038	 Three of a Kind - Eights
+2039	 Three of a Kind - Eights
+2040	 Three of a Kind - Eights
+2041	 Three of a Kind - Eights
+2042	 Three of a Kind - Eights
+2043	 Three of a Kind - Eights
+2044	 Three of a Kind - Eights
+2045	 Three of a Kind - Eights
+2046	 Three of a Kind - Eights
+2047	 Three of a Kind - Eights
+2048	 Three of a Kind - Eights
+2049	 Three of a Kind - Eights
+2050	 Three of a Kind - Eights
+2051	 Three of a Kind - Eights
+2052	 Three of a Kind - Eights
+2053	 Three of a Kind - Eights
+2054	 Three of a Kind - Eights
+2055	 Three of a Kind - Eights
+2056	 Three of a Kind - Eights
+2057	 Three of a Kind - Eights
+2058	 Three of a Kind - Eights
+2059	 Three of a Kind - Eights
+2060	 Three of a Kind - Eights
+2061	 Three of a Kind - Eights
+2062	 Three of a Kind - Eights
+2063	 Three of a Kind - Eights
+2064	 Three of a Kind - Eights
+2065	 Three of a Kind - Eights
+2066	 Three of a Kind - Eights
+2067	 Three of a Kind - Eights
+2068	 Three of a Kind - Eights
+2069	 Three of a Kind - Eights
+2070	 Three of a Kind - Eights
+2071	 Three of a Kind - Eights
+2072	 Three of a Kind - Sevens
+2073	 Three of a Kind - Sevens
+2074	 Three of a Kind - Sevens
+2075	 Three of a Kind - Sevens
+2076	 Three of a Kind - Sevens
+2077	 Three of a Kind - Sevens
+2078	 Three of a Kind - Sevens
+2079	 Three of a Kind - Sevens
+2080	 Three of a Kind - Sevens
+2081	 Three of a Kind - Sevens
+2082	 Three of a Kind - Sevens
+2083	 Three of a Kind - Sevens
+2084	 Three of a Kind - Sevens
+2085	 Three of a Kind - Sevens
+2086	 Three of a Kind - Sevens
+2087	 Three of a Kind - Sevens
+2088	 Three of a Kind - Sevens
+2089	 Three of a Kind - Sevens
+2090	 Three of a Kind - Sevens
+2091	 Three of a Kind - Sevens
+2092	 Three of a Kind - Sevens
+2093	 Three of a Kind - Sevens
+2094	 Three of a Kind - Sevens
+2095	 Three of a Kind - Sevens
+2096	 Three of a Kind - Sevens
+2097	 Three of a Kind - Sevens
+2098	 Three of a Kind - Sevens
+2099	 Three of a Kind - Sevens
+2100	 Three of a Kind - Sevens
+2101	 Three of a Kind - Sevens
+2102	 Three of a Kind - Sevens
+2103	 Three of a Kind - Sevens
+2104	 Three of a Kind - Sevens
+2105	 Three of a Kind - Sevens
+2106	 Three of a Kind - Sevens
+2107	 Three of a Kind - Sevens
+2108	 Three of a Kind - Sevens
+2109	 Three of a Kind - Sevens
+2110	 Three of a Kind - Sevens
+2111	 Three of a Kind - Sevens
+2112	 Three of a Kind - Sevens
+2113	 Three of a Kind - Sevens
+2114	 Three of a Kind - Sevens
+2115	 Three of a Kind - Sevens
+2116	 Three of a Kind - Sevens
+2117	 Three of a Kind - Sevens
+2118	 Three of a Kind - Sevens
+2119	 Three of a Kind - Sevens
+2120	 Three of a Kind - Sevens
+2121	 Three of a Kind - Sevens
+2122	 Three of a Kind - Sevens
+2123	 Three of a Kind - Sevens
+2124	 Three of a Kind - Sevens
+2125	 Three of a Kind - Sevens
+2126	 Three of a Kind - Sevens
+2127	 Three of a Kind - Sevens
+2128	 Three of a Kind - Sevens
+2129	 Three of a Kind - Sevens
+2130	 Three of a Kind - Sevens
+2131	 Three of a Kind - Sevens
+2132	 Three of a Kind - Sevens
+2133	 Three of a Kind - Sevens
+2134	 Three of a Kind - Sevens
+2135	 Three of a Kind - Sevens
+2136	 Three of a Kind - Sevens
+2137	 Three of a Kind - Sevens
+2138	 Three of a Kind - Sixes
+2139	 Three of a Kind - Sixes
+2140	 Three of a Kind - Sixes
+2141	 Three of a Kind - Sixes
+2142	 Three of a Kind - Sixes
+2143	 Three of a Kind - Sixes
+2144	 Three of a Kind - Sixes
+2145	 Three of a Kind - Sixes
+2146	 Three of a Kind - Sixes
+2147	 Three of a Kind - Sixes
+2148	 Three of a Kind - Sixes
+2149	 Three of a Kind - Sixes
+2150	 Three of a Kind - Sixes
+2151	 Three of a Kind - Sixes
+2152	 Three of a Kind - Sixes
+2153	 Three of a Kind - Sixes
+2154	 Three of a Kind - Sixes
+2155	 Three of a Kind - Sixes
+2156	 Three of a Kind - Sixes
+2157	 Three of a Kind - Sixes
+2158	 Three of a Kind - Sixes
+2159	 Three of a Kind - Sixes
+2160	 Three of a Kind - Sixes
+2161	 Three of a Kind - Sixes
+2162	 Three of a Kind - Sixes
+2163	 Three of a Kind - Sixes
+2164	 Three of a Kind - Sixes
+2165	 Three of a Kind - Sixes
+2166	 Three of a Kind - Sixes
+2167	 Three of a Kind - Sixes
+2168	 Three of a Kind - Sixes
+2169	 Three of a Kind - Sixes
+2170	 Three of a Kind - Sixes
+2171	 Three of a Kind - Sixes
+2172	 Three of a Kind - Sixes
+2173	 Three of a Kind - Sixes
+2174	 Three of a Kind - Sixes
+2175	 Three of a Kind - Sixes
+2176	 Three of a Kind - Sixes
+2177	 Three of a Kind - Sixes
+2178	 Three of a Kind - Sixes
+2179	 Three of a Kind - Sixes
+2180	 Three of a Kind - Sixes
+2181	 Three of a Kind - Sixes
+2182	 Three of a Kind - Sixes
+2183	 Three of a Kind - Sixes
+2184	 Three of a Kind - Sixes
+2185	 Three of a Kind - Sixes
+2186	 Three of a Kind - Sixes
+2187	 Three of a Kind - Sixes
+2188	 Three of a Kind - Sixes
+2189	 Three of a Kind - Sixes
+2190	 Three of a Kind - Sixes
+2191	 Three of a Kind - Sixes
+2192	 Three of a Kind - Sixes
+2193	 Three of a Kind - Sixes
+2194	 Three of a Kind - Sixes
+2195	 Three of a Kind - Sixes
+2196	 Three of a Kind - Sixes
+2197	 Three of a Kind - Sixes
+2198	 Three of a Kind - Sixes
+2199	 Three of a Kind - Sixes
+2200	 Three of a Kind - Sixes
+2201	 Three of a Kind - Sixes
+2202	 Three of a Kind - Sixes
+2203	 Three of a Kind - Sixes
+2204	 Three of a Kind - Fives
+2205	 Three of a Kind - Fives
+2206	 Three of a Kind - Fives
+2207	 Three of a Kind - Fives
+2208	 Three of a Kind - Fives
+2209	 Three of a Kind - Fives
+2210	 Three of a Kind - Fives
+2211	 Three of a Kind - Fives
+2212	 Three of a Kind - Fives
+2213	 Three of a Kind - Fives
+2214	 Three of a Kind - Fives
+2215	 Three of a Kind - Fives
+2216	 Three of a Kind - Fives
+2217	 Three of a Kind - Fives
+2218	 Three of a Kind - Fives
+2219	 Three of a Kind - Fives
+2220	 Three of a Kind - Fives
+2221	 Three of a Kind - Fives
+2222	 Three of a Kind - Fives
+2223	 Three of a Kind - Fives
+2224	 Three of a Kind - Fives
+2225	 Three of a Kind - Fives
+2226	 Three of a Kind - Fives
+2227	 Three of a Kind - Fives
+2228	 Three of a Kind - Fives
+2229	 Three of a Kind - Fives
+2230	 Three of a Kind - Fives
+2231	 Three of a Kind - Fives
+2232	 Three of a Kind - Fives
+2233	 Three of a Kind - Fives
+2234	 Three of a Kind - Fives
+2235	 Three of a Kind - Fives
+2236	 Three of a Kind - Fives
+2237	 Three of a Kind - Fives
+2238	 Three of a Kind - Fives
+2239	 Three of a Kind - Fives
+2240	 Three of a Kind - Fives
+2241	 Three of a Kind - Fives
+2242	 Three of a Kind - Fives
+2243	 Three of a Kind - Fives
+2244	 Three of a Kind - Fives
+2245	 Three of a Kind - Fives
+2246	 Three of a Kind - Fives
+2247	 Three of a Kind - Fives
+2248	 Three of a Kind - Fives
+2249	 Three of a Kind - Fives
+2250	 Three of a Kind - Fives
+2251	 Three of a Kind - Fives
+2252	 Three of a Kind - Fives
+2253	 Three of a Kind - Fives
+2254	 Three of a Kind - Fives
+2255	 Three of a Kind - Fives
+2256	 Three of a Kind - Fives
+2257	 Three of a Kind - Fives
+2258	 Three of a Kind - Fives
+2259	 Three of a Kind - Fives
+2260	 Three of a Kind - Fives
+2261	 Three of a Kind - Fives
+2262	 Three of a Kind - Fives
+2263	 Three of a Kind - Fives
+2264	 Three of a Kind - Fives
+2265	 Three of a Kind - Fives
+2266	 Three of a Kind - Fives
+2267	 Three of a Kind - Fives
+2268	 Three of a Kind - Fives
+2269	 Three of a Kind - Fives
+2270	 Three of a Kind - Fours
+2271	 Three of a Kind - Fours
+2272	 Three of a Kind - Fours
+2273	 Three of a Kind - Fours
+2274	 Three of a Kind - Fours
+2275	 Three of a Kind - Fours
+2276	 Three of a Kind - Fours
+2277	 Three of a Kind - Fours
+2278	 Three of a Kind - Fours
+2279	 Three of a Kind - Fours
+2280	 Three of a Kind - Fours
+2281	 Three of a Kind - Fours
+2282	 Three of a Kind - Fours
+2283	 Three of a Kind - Fours
+2284	 Three of a Kind - Fours
+2285	 Three of a Kind - Fours
+2286	 Three of a Kind - Fours
+2287	 Three of a Kind - Fours
+2288	 Three of a Kind - Fours
+2289	 Three of a Kind - Fours
+2290	 Three of a Kind - Fours
+2291	 Three of a Kind - Fours
+2292	 Three of a Kind - Fours
+2293	 Three of a Kind - Fours
+2294	 Three of a Kind - Fours
+2295	 Three of a Kind - Fours
+2296	 Three of a Kind - Fours
+2297	 Three of a Kind - Fours
+2298	 Three of a Kind - Fours
+2299	 Three of a Kind - Fours
+2300	 Three of a Kind - Fours
+2301	 Three of a Kind - Fours
+2302	 Three of a Kind - Fours
+2303	 Three of a Kind - Fours
+2304	 Three of a Kind - Fours
+2305	 Three of a Kind - Fours
+2306	 Three of a Kind - Fours
+2307	 Three of a Kind - Fours
+2308	 Three of a Kind - Fours
+2309	 Three of a Kind - Fours
+2310	 Three of a Kind - Fours
+2311	 Three of a Kind - Fours
+2312	 Three of a Kind - Fours
+2313	 Three of a Kind - Fours
+2314	 Three of a Kind - Fours
+2315	 Three of a Kind - Fours
+2316	 Three of a Kind - Fours
+2317	 Three of a Kind - Fours
+2318	 Three of a Kind - Fours
+2319	 Three of a Kind - Fours
+2320	 Three of a Kind - Fours
+2321	 Three of a Kind - Fours
+2322	 Three of a Kind - Fours
+2323	 Three of a Kind - Fours
+2324	 Three of a Kind - Fours
+2325	 Three of a Kind - Fours
+2326	 Three of a Kind - Fours
+2327	 Three of a Kind - Fours
+2328	 Three of a Kind - Fours
+2329	 Three of a Kind - Fours
+2330	 Three of a Kind - Fours
+2331	 Three of a Kind - Fours
+2332	 Three of a Kind - Fours
+2333	 Three of a Kind - Fours
+2334	 Three of a Kind - Fours
+2335	 Three of a Kind - Fours
+2336	 Three of a Kind - Threes
+2337	 Three of a Kind - Threes
+2338	 Three of a Kind - Threes
+2339	 Three of a Kind - Threes
+2340	 Three of a Kind - Threes
+2341	 Three of a Kind - Threes
+2342	 Three of a Kind - Threes
+2343	 Three of a Kind - Threes
+2344	 Three of a Kind - Threes
+2345	 Three of a Kind - Threes
+2346	 Three of a Kind - Threes
+2347	 Three of a Kind - Threes
+2348	 Three of a Kind - Threes
+2349	 Three of a Kind - Threes
+2350	 Three of a Kind - Threes
+2351	 Three of a Kind - Threes
+2352	 Three of a Kind - Threes
+2353	 Three of a Kind - Threes
+2354	 Three of a Kind - Threes
+2355	 Three of a Kind - Threes
+2356	 Three of a Kind - Threes
+2357	 Three of a Kind - Threes
+2358	 Three of a Kind - Threes
+2359	 Three of a Kind - Threes
+2360	 Three of a Kind - Threes
+2361	 Three of a Kind - Threes
+2362	 Three of a Kind - Threes
+2363	 Three of a Kind - Threes
+2364	 Three of a Kind - Threes
+2365	 Three of a Kind - Threes
+2366	 Three of a Kind - Threes
+2367	 Three of a Kind - Threes
+2368	 Three of a Kind - Threes
+2369	 Three of a Kind - Threes
+2370	 Three of a Kind - Threes
+2371	 Three of a Kind - Threes
+2372	 Three of a Kind - Threes
+2373	 Three of a Kind - Threes
+2374	 Three of a Kind - Threes
+2375	 Three of a Kind - Threes
+2376	 Three of a Kind - Threes
+2377	 Three of a Kind - Threes
+2378	 Three of a Kind - Threes
+2379	 Three of a Kind - Threes
+2380	 Three of a Kind - Threes
+2381	 Three of a Kind - Threes
+2382	 Three of a Kind - Threes
+2383	 Three of a Kind - Threes
+2384	 Three of a Kind - Threes
+2385	 Three of a Kind - Threes
+2386	 Three of a Kind - Threes
+2387	 Three of a Kind - Threes
+2388	 Three of a Kind - Threes
+2389	 Three of a Kind - Threes
+2390	 Three of a Kind - Threes
+2391	 Three of a Kind - Threes
+2392	 Three of a Kind - Threes
+2393	 Three of a Kind - Threes
+2394	 Three of a Kind - Threes
+2395	 Three of a Kind - Threes
+2396	 Three of a Kind - Threes
+2397	 Three of a Kind - Threes
+2398	 Three of a Kind - Threes
+2399	 Three of a Kind - Threes
+2400	 Three of a Kind - Threes
+2401	 Three of a Kind - Threes
+2402	 Three of a Kind - Twos
+2403	 Three of a Kind - Twos
+2404	 Three of a Kind - Twos
+2405	 Three of a Kind - Twos
+2406	 Three of a Kind - Twos
+2407	 Three of a Kind - Twos
+2408	 Three of a Kind - Twos
+2409	 Three of a Kind - Twos
+2410	 Three of a Kind - Twos
+2411	 Three of a Kind - Twos
+2412	 Three of a Kind - Twos
+2413	 Three of a Kind - Twos
+2414	 Three of a Kind - Twos
+2415	 Three of a Kind - Twos
+2416	 Three of a Kind - Twos
+2417	 Three of a Kind - Twos
+2418	 Three of a Kind - Twos
+2419	 Three of a Kind - Twos
+2420	 Three of a Kind - Twos
+2421	 Three of a Kind - Twos
+2422	 Three of a Kind - Twos
+2423	 Three of a Kind - Twos
+2424	 Three of a Kind - Twos
+2425	 Three of a Kind - Twos
+2426	 Three of a Kind - Twos
+2427	 Three of a Kind - Twos
+2428	 Three of a Kind - Twos
+2429	 Three of a Kind - Twos
+2430	 Three of a Kind - Twos
+2431	 Three of a Kind - Twos
+2432	 Three of a Kind - Twos
+2433	 Three of a Kind - Twos
+2434	 Three of a Kind - Twos
+2435	 Three of a Kind - Twos
+2436	 Three of a Kind - Twos
+2437	 Three of a Kind - Twos
+2438	 Three of a Kind - Twos
+2439	 Three of a Kind - Twos
+2440	 Three of a Kind - Twos
+2441	 Three of a Kind - Twos
+2442	 Three of a Kind - Twos
+2443	 Three of a Kind - Twos
+2444	 Three of a Kind - Twos
+2445	 Three of a Kind - Twos
+2446	 Three of a Kind - Twos
+2447	 Three of a Kind - Twos
+2448	 Three of a Kind - Twos
+2449	 Three of a Kind - Twos
+2450	 Three of a Kind - Twos
+2451	 Three of a Kind - Twos
+2452	 Three of a Kind - Twos
+2453	 Three of a Kind - Twos
+2454	 Three of a Kind - Twos
+2455	 Three of a Kind - Twos
+2456	 Three of a Kind - Twos
+2457	 Three of a Kind - Twos
+2458	 Three of a Kind - Twos
+2459	 Three of a Kind - Twos
+2460	 Three of a Kind - Twos
+2461	 Three of a Kind - Twos
+2462	 Three of a Kind - Twos
+2463	 Three of a Kind - Twos
+2464	 Three of a Kind - Twos
+2465	 Three of a Kind - Twos
+2466	 Three of a Kind - Twos
+2467	 Three of a Kind - Twos
+2468	 Two Pair - Aces and Kings
+2469	 Two Pair - Aces and Kings
+2470	 Two Pair - Aces and Kings
+2471	 Two Pair - Aces and Kings
+2472	 Two Pair - Aces and Kings
+2473	 Two Pair - Aces and Kings
+2474	 Two Pair - Aces and Kings
+2475	 Two Pair - Aces and Kings
+2476	 Two Pair - Aces and Kings
+2477	 Two Pair - Aces and Kings
+2478	 Two Pair - Aces and Kings
+2479	 Two Pair - Aces and Queens
+2480	 Two Pair - Aces and Queens
+2481	 Two Pair - Aces and Queens
+2482	 Two Pair - Aces and Queens
+2483	 Two Pair - Aces and Queens
+2484	 Two Pair - Aces and Queens
+2485	 Two Pair - Aces and Queens
+2486	 Two Pair - Aces and Queens
+2487	 Two Pair - Aces and Queens
+2488	 Two Pair - Aces and Queens
+2489	 Two Pair - Aces and Queens
+2490	 Two Pair - Aces and Jacks
+2491	 Two Pair - Aces and Jacks
+2492	 Two Pair - Aces and Jacks
+2493	 Two Pair - Aces and Jacks
+2494	 Two Pair - Aces and Jacks
+2495	 Two Pair - Aces and Jacks
+2496	 Two Pair - Aces and Jacks
+2497	 Two Pair - Aces and Jacks
+2498	 Two Pair - Aces and Jacks
+2499	 Two Pair - Aces and Jacks
+2500	 Two Pair - Aces and Jacks
+2501	 Two Pair - Aces and Tens
+2502	 Two Pair - Aces and Tens
+2503	 Two Pair - Aces and Tens
+2504	 Two Pair - Aces and Tens
+2505	 Two Pair - Aces and Tens
+2506	 Two Pair - Aces and Tens
+2507	 Two Pair - Aces and Tens
+2508	 Two Pair - Aces and Tens
+2509	 Two Pair - Aces and Tens
+2510	 Two Pair - Aces and Tens
+2511	 Two Pair - Aces and Tens
+2512	 Two Pair - Aces and Nines
+2513	 Two Pair - Aces and Nines
+2514	 Two Pair - Aces and Nines
+2515	 Two Pair - Aces and Nines
+2516	 Two Pair - Aces and Nines
+2517	 Two Pair - Aces and Nines
+2518	 Two Pair - Aces and Nines
+2519	 Two Pair - Aces and Nines
+2520	 Two Pair - Aces and Nines
+2521	 Two Pair - Aces and Nines
+2522	 Two Pair - Aces and Nines
+2523	 Two Pair - Aces and Eights
+2524	 Two Pair - Aces and Eights
+2525	 Two Pair - Aces and Eights
+2526	 Two Pair - Aces and Eights
+2527	 Two Pair - Aces and Eights
+2528	 Two Pair - Aces and Eights
+2529	 Two Pair - Aces and Eights
+2530	 Two Pair - Aces and Eights
+2531	 Two Pair - Aces and Eights
+2532	 Two Pair - Aces and Eights
+2533	 Two Pair - Aces and Eights
+2534	 Two Pair - Aces and Sevens
+2535	 Two Pair - Aces and Sevens
+2536	 Two Pair - Aces and Sevens
+2537	 Two Pair - Aces and Sevens
+2538	 Two Pair - Aces and Sevens
+2539	 Two Pair - Aces and Sevens
+2540	 Two Pair - Aces and Sevens
+2541	 Two Pair - Aces and Sevens
+2542	 Two Pair - Aces and Sevens
+2543	 Two Pair - Aces and Sevens
+2544	 Two Pair - Aces and Sevens
+2545	 Two Pair - Aces and Sixes
+2546	 Two Pair - Aces and Sixes
+2547	 Two Pair - Aces and Sixes
+2548	 Two Pair - Aces and Sixes
+2549	 Two Pair - Aces and Sixes
+2550	 Two Pair - Aces and Sixes
+2551	 Two Pair - Aces and Sixes
+2552	 Two Pair - Aces and Sixes
+2553	 Two Pair - Aces and Sixes
+2554	 Two Pair - Aces and Sixes
+2555	 Two Pair - Aces and Sixes
+2556	 Two Pair - Aces and Fives
+2557	 Two Pair - Aces and Fives
+2558	 Two Pair - Aces and Fives
+2559	 Two Pair - Aces and Fives
+2560	 Two Pair - Aces and Fives
+2561	 Two Pair - Aces and Fives
+2562	 Two Pair - Aces and Fives
+2563	 Two Pair - Aces and Fives
+2564	 Two Pair - Aces and Fives
+2565	 Two Pair - Aces and Fives
+2566	 Two Pair - Aces and Fives
+2567	 Two Pair - Aces and Fours
+2568	 Two Pair - Aces and Fours
+2569	 Two Pair - Aces and Fours
+2570	 Two Pair - Aces and Fours
+2571	 Two Pair - Aces and Fours
+2572	 Two Pair - Aces and Fours
+2573	 Two Pair - Aces and Fours
+2574	 Two Pair - Aces and Fours
+2575	 Two Pair - Aces and Fours
+2576	 Two Pair - Aces and Fours
+2577	 Two Pair - Aces and Fours
+2578	 Two Pair - Aces and Threes
+2579	 Two Pair - Aces and Threes
+2580	 Two Pair - Aces and Threes
+2581	 Two Pair - Aces and Threes
+2582	 Two Pair - Aces and Threes
+2583	 Two Pair - Aces and Threes
+2584	 Two Pair - Aces and Threes
+2585	 Two Pair - Aces and Threes
+2586	 Two Pair - Aces and Threes
+2587	 Two Pair - Aces and Threes
+2588	 Two Pair - Aces and Threes
+2589	 Two Pair - Aces and Twos
+2590	 Two Pair - Aces and Twos
+2591	 Two Pair - Aces and Twos
+2592	 Two Pair - Aces and Twos
+2593	 Two Pair - Aces and Twos
+2594	 Two Pair - Aces and Twos
+2595	 Two Pair - Aces and Twos
+2596	 Two Pair - Aces and Twos
+2597	 Two Pair - Aces and Twos
+2598	 Two Pair - Aces and Twos
+2599	 Two Pair - Aces and Twos
+2600	 Two Pair - Kings and Queens
+2601	 Two Pair - Kings and Queens
+2602	 Two Pair - Kings and Queens
+2603	 Two Pair - Kings and Queens
+2604	 Two Pair - Kings and Queens
+2605	 Two Pair - Kings and Queens
+2606	 Two Pair - Kings and Queens
+2607	 Two Pair - Kings and Queens
+2608	 Two Pair - Kings and Queens
+2609	 Two Pair - Kings and Queens
+2610	 Two Pair - Kings and Queens
+2611	 Two Pair - Kings and Jacks
+2612	 Two Pair - Kings and Jacks
+2613	 Two Pair - Kings and Jacks
+2614	 Two Pair - Kings and Jacks
+2615	 Two Pair - Kings and Jacks
+2616	 Two Pair - Kings and Jacks
+2617	 Two Pair - Kings and Jacks
+2618	 Two Pair - Kings and Jacks
+2619	 Two Pair - Kings and Jacks
+2620	 Two Pair - Kings and Jacks
+2621	 Two Pair - Kings and Jacks
+2622	 Two Pair - Kings and Tens
+2623	 Two Pair - Kings and Tens
+2624	 Two Pair - Kings and Tens
+2625	 Two Pair - Kings and Tens
+2626	 Two Pair - Kings and Tens
+2627	 Two Pair - Kings and Tens
+2628	 Two Pair - Kings and Tens
+2629	 Two Pair - Kings and Tens
+2630	 Two Pair - Kings and Tens
+2631	 Two Pair - Kings and Tens
+2632	 Two Pair - Kings and Tens
+2633	 Two Pair - Kings and Nines
+2634	 Two Pair - Kings and Nines
+2635	 Two Pair - Kings and Nines
+2636	 Two Pair - Kings and Nines
+2637	 Two Pair - Kings and Nines
+2638	 Two Pair - Kings and Nines
+2639	 Two Pair - Kings and Nines
+2640	 Two Pair - Kings and Nines
+2641	 Two Pair - Kings and Nines
+2642	 Two Pair - Kings and Nines
+2643	 Two Pair - Kings and Nines
+2644	 Two Pair - Kings and Eights
+2645	 Two Pair - Kings and Eights
+2646	 Two Pair - Kings and Eights
+2647	 Two Pair - Kings and Eights
+2648	 Two Pair - Kings and Eights
+2649	 Two Pair - Kings and Eights
+2650	 Two Pair - Kings and Eights
+2651	 Two Pair - Kings and Eights
+2652	 Two Pair - Kings and Eights
+2653	 Two Pair - Kings and Eights
+2654	 Two Pair - Kings and Eights
+2655	 Two Pair - Kings and Sevens
+2656	 Two Pair - Kings and Sevens
+2657	 Two Pair - Kings and Sevens
+2658	 Two Pair - Kings and Sevens
+2659	 Two Pair - Kings and Sevens
+2660	 Two Pair - Kings and Sevens
+2661	 Two Pair - Kings and Sevens
+2662	 Two Pair - Kings and Sevens
+2663	 Two Pair - Kings and Sevens
+2664	 Two Pair - Kings and Sevens
+2665	 Two Pair - Kings and Sevens
+2666	 Two Pair - Kings and Sixes
+2667	 Two Pair - Kings and Sixes
+2668	 Two Pair - Kings and Sixes
+2669	 Two Pair - Kings and Sixes
+2670	 Two Pair - Kings and Sixes
+2671	 Two Pair - Kings and Sixes
+2672	 Two Pair - Kings and Sixes
+2673	 Two Pair - Kings and Sixes
+2674	 Two Pair - Kings and Sixes
+2675	 Two Pair - Kings and Sixes
+2676	 Two Pair - Kings and Sixes
+2677	 Two Pair - Kings and Fives
+2678	 Two Pair - Kings and Fives
+2679	 Two Pair - Kings and Fives
+2680	 Two Pair - Kings and Fives
+2681	 Two Pair - Kings and Fives
+2682	 Two Pair - Kings and Fives
+2683	 Two Pair - Kings and Fives
+2684	 Two Pair - Kings and Fives
+2685	 Two Pair - Kings and Fives
+2686	 Two Pair - Kings and Fives
+2687	 Two Pair - Kings and Fives
+2688	 Two Pair - Kings and Fours
+2689	 Two Pair - Kings and Fours
+2690	 Two Pair - Kings and Fours
+2691	 Two Pair - Kings and Fours
+2692	 Two Pair - Kings and Fours
+2693	 Two Pair - Kings and Fours
+2694	 Two Pair - Kings and Fours
+2695	 Two Pair - Kings and Fours
+2696	 Two Pair - Kings and Fours
+2697	 Two Pair - Kings and Fours
+2698	 Two Pair - Kings and Fours
+2699	 Two Pair - Kings and Threes
+2700	 Two Pair - Kings and Threes
+2701	 Two Pair - Kings and Threes
+2702	 Two Pair - Kings and Threes
+2703	 Two Pair - Kings and Threes
+2704	 Two Pair - Kings and Threes
+2705	 Two Pair - Kings and Threes
+2706	 Two Pair - Kings and Threes
+2707	 Two Pair - Kings and Threes
+2708	 Two Pair - Kings and Threes
+2709	 Two Pair - Kings and Threes
+2710	 Two Pair - Kings and Twos
+2711	 Two Pair - Kings and Twos
+2712	 Two Pair - Kings and Twos
+2713	 Two Pair - Kings and Twos
+2714	 Two Pair - Kings and Twos
+2715	 Two Pair - Kings and Twos
+2716	 Two Pair - Kings and Twos
+2717	 Two Pair - Kings and Twos
+2718	 Two Pair - Kings and Twos
+2719	 Two Pair - Kings and Twos
+2720	 Two Pair - Kings and Twos
+2721	 Two Pair - Queens and Jacks
+2722	 Two Pair - Queens and Jacks
+2723	 Two Pair - Queens and Jacks
+2724	 Two Pair - Queens and Jacks
+2725	 Two Pair - Queens and Jacks
+2726	 Two Pair - Queens and Jacks
+2727	 Two Pair - Queens and Jacks
+2728	 Two Pair - Queens and Jacks
+2729	 Two Pair - Queens and Jacks
+2730	 Two Pair - Queens and Jacks
+2731	 Two Pair - Queens and Jacks
+2732	 Two Pair - Queens and Tens
+2733	 Two Pair - Queens and Tens
+2734	 Two Pair - Queens and Tens
+2735	 Two Pair - Queens and Tens
+2736	 Two Pair - Queens and Tens
+2737	 Two Pair - Queens and Tens
+2738	 Two Pair - Queens and Tens
+2739	 Two Pair - Queens and Tens
+2740	 Two Pair - Queens and Tens
+2741	 Two Pair - Queens and Tens
+2742	 Two Pair - Queens and Tens
+2743	 Two Pair - Queens and Nines
+2744	 Two Pair - Queens and Nines
+2745	 Two Pair - Queens and Nines
+2746	 Two Pair - Queens and Nines
+2747	 Two Pair - Queens and Nines
+2748	 Two Pair - Queens and Nines
+2749	 Two Pair - Queens and Nines
+2750	 Two Pair - Queens and Nines
+2751	 Two Pair - Queens and Nines
+2752	 Two Pair - Queens and Nines
+2753	 Two Pair - Queens and Nines
+2754	 Two Pair - Queens and Eights
+2755	 Two Pair - Queens and Eights
+2756	 Two Pair - Queens and Eights
+2757	 Two Pair - Queens and Eights
+2758	 Two Pair - Queens and Eights
+2759	 Two Pair - Queens and Eights
+2760	 Two Pair - Queens and Eights
+2761	 Two Pair - Queens and Eights
+2762	 Two Pair - Queens and Eights
+2763	 Two Pair - Queens and Eights
+2764	 Two Pair - Queens and Eights
+2765	 Two Pair - Queens and Sevens
+2766	 Two Pair - Queens and Sevens
+2767	 Two Pair - Queens and Sevens
+2768	 Two Pair - Queens and Sevens
+2769	 Two Pair - Queens and Sevens
+2770	 Two Pair - Queens and Sevens
+2771	 Two Pair - Queens and Sevens
+2772	 Two Pair - Queens and Sevens
+2773	 Two Pair - Queens and Sevens
+2774	 Two Pair - Queens and Sevens
+2775	 Two Pair - Queens and Sevens
+2776	 Two Pair - Queens and Sixes
+2777	 Two Pair - Queens and Sixes
+2778	 Two Pair - Queens and Sixes
+2779	 Two Pair - Queens and Sixes
+2780	 Two Pair - Queens and Sixes
+2781	 Two Pair - Queens and Sixes
+2782	 Two Pair - Queens and Sixes
+2783	 Two Pair - Queens and Sixes
+2784	 Two Pair - Queens and Sixes
+2785	 Two Pair - Queens and Sixes
+2786	 Two Pair - Queens and Sixes
+2787	 Two Pair - Queens and Fives
+2788	 Two Pair - Queens and Fives
+2789	 Two Pair - Queens and Fives
+2790	 Two Pair - Queens and Fives
+2791	 Two Pair - Queens and Fives
+2792	 Two Pair - Queens and Fives
+2793	 Two Pair - Queens and Fives
+2794	 Two Pair - Queens and Fives
+2795	 Two Pair - Queens and Fives
+2796	 Two Pair - Queens and Fives
+2797	 Two Pair - Queens and Fives
+2798	 Two Pair - Queens and Fours
+2799	 Two Pair - Queens and Fours
+2800	 Two Pair - Queens and Fours
+2801	 Two Pair - Queens and Fours
+2802	 Two Pair - Queens and Fours
+2803	 Two Pair - Queens and Fours
+2804	 Two Pair - Queens and Fours
+2805	 Two Pair - Queens and Fours
+2806	 Two Pair - Queens and Fours
+2807	 Two Pair - Queens and Fours
+2808	 Two Pair - Queens and Fours
+2809	 Two Pair - Queens and Threes
+2810	 Two Pair - Queens and Threes
+2811	 Two Pair - Queens and Threes
+2812	 Two Pair - Queens and Threes
+2813	 Two Pair - Queens and Threes
+2814	 Two Pair - Queens and Threes
+2815	 Two Pair - Queens and Threes
+2816	 Two Pair - Queens and Threes
+2817	 Two Pair - Queens and Threes
+2818	 Two Pair - Queens and Threes
+2819	 Two Pair - Queens and Threes
+2820	 Two Pair - Queens and Twos
+2821	 Two Pair - Queens and Twos
+2822	 Two Pair - Queens and Twos
+2823	 Two Pair - Queens and Twos
+2824	 Two Pair - Queens and Twos
+2825	 Two Pair - Queens and Twos
+2826	 Two Pair - Queens and Twos
+2827	 Two Pair - Queens and Twos
+2828	 Two Pair - Queens and Twos
+2829	 Two Pair - Queens and Twos
+2830	 Two Pair - Queens and Twos
+2831	 Two Pair - Jacks and Tens
+2832	 Two Pair - Jacks and Tens
+2833	 Two Pair - Jacks and Tens
+2834	 Two Pair - Jacks and Tens
+2835	 Two Pair - Jacks and Tens
+2836	 Two Pair - Jacks and Tens
+2837	 Two Pair - Jacks and Tens
+2838	 Two Pair - Jacks and Tens
+2839	 Two Pair - Jacks and Tens
+2840	 Two Pair - Jacks and Tens
+2841	 Two Pair - Jacks and Tens
+2842	 Two Pair - Jacks and Nines
+2843	 Two Pair - Jacks and Nines
+2844	 Two Pair - Jacks and Nines
+2845	 Two Pair - Jacks and Nines
+2846	 Two Pair - Jacks and Nines
+2847	 Two Pair - Jacks and Nines
+2848	 Two Pair - Jacks and Nines
+2849	 Two Pair - Jacks and Nines
+2850	 Two Pair - Jacks and Nines
+2851	 Two Pair - Jacks and Nines
+2852	 Two Pair - Jacks and Nines
+2853	 Two Pair - Jacks and Eights
+2854	 Two Pair - Jacks and Eights
+2855	 Two Pair - Jacks and Eights
+2856	 Two Pair - Jacks and Eights
+2857	 Two Pair - Jacks and Eights
+2858	 Two Pair - Jacks and Eights
+2859	 Two Pair - Jacks and Eights
+2860	 Two Pair - Jacks and Eights
+2861	 Two Pair - Jacks and Eights
+2862	 Two Pair - Jacks and Eights
+2863	 Two Pair - Jacks and Eights
+2864	 Two Pair - Jacks and Sevens
+2865	 Two Pair - Jacks and Sevens
+2866	 Two Pair - Jacks and Sevens
+2867	 Two Pair - Jacks and Sevens
+2868	 Two Pair - Jacks and Sevens
+2869	 Two Pair - Jacks and Sevens
+2870	 Two Pair - Jacks and Sevens
+2871	 Two Pair - Jacks and Sevens
+2872	 Two Pair - Jacks and Sevens
+2873	 Two Pair - Jacks and Sevens
+2874	 Two Pair - Jacks and Sevens
+2875	 Two Pair - Jacks and Sixes
+2876	 Two Pair - Jacks and Sixes
+2877	 Two Pair - Jacks and Sixes
+2878	 Two Pair - Jacks and Sixes
+2879	 Two Pair - Jacks and Sixes
+2880	 Two Pair - Jacks and Sixes
+2881	 Two Pair - Jacks and Sixes
+2882	 Two Pair - Jacks and Sixes
+2883	 Two Pair - Jacks and Sixes
+2884	 Two Pair - Jacks and Sixes
+2885	 Two Pair - Jacks and Sixes
+2886	 Two Pair - Jacks and Fives
+2887	 Two Pair - Jacks and Fives
+2888	 Two Pair - Jacks and Fives
+2889	 Two Pair - Jacks and Fives
+2890	 Two Pair - Jacks and Fives
+2891	 Two Pair - Jacks and Fives
+2892	 Two Pair - Jacks and Fives
+2893	 Two Pair - Jacks and Fives
+2894	 Two Pair - Jacks and Fives
+2895	 Two Pair - Jacks and Fives
+2896	 Two Pair - Jacks and Fives
+2897	 Two Pair - Jacks and Fours
+2898	 Two Pair - Jacks and Fours
+2899	 Two Pair - Jacks and Fours
+2900	 Two Pair - Jacks and Fours
+2901	 Two Pair - Jacks and Fours
+2902	 Two Pair - Jacks and Fours
+2903	 Two Pair - Jacks and Fours
+2904	 Two Pair - Jacks and Fours
+2905	 Two Pair - Jacks and Fours
+2906	 Two Pair - Jacks and Fours
+2907	 Two Pair - Jacks and Fours
+2908	 Two Pair - Jacks and Threes
+2909	 Two Pair - Jacks and Threes
+2910	 Two Pair - Jacks and Threes
+2911	 Two Pair - Jacks and Threes
+2912	 Two Pair - Jacks and Threes
+2913	 Two Pair - Jacks and Threes
+2914	 Two Pair - Jacks and Threes
+2915	 Two Pair - Jacks and Threes
+2916	 Two Pair - Jacks and Threes
+2917	 Two Pair - Jacks and Threes
+2918	 Two Pair - Jacks and Threes
+2919	 Two Pair - Jacks and Twos
+2920	 Two Pair - Jacks and Twos
+2921	 Two Pair - Jacks and Twos
+2922	 Two Pair - Jacks and Twos
+2923	 Two Pair - Jacks and Twos
+2924	 Two Pair - Jacks and Twos
+2925	 Two Pair - Jacks and Twos
+2926	 Two Pair - Jacks and Twos
+2927	 Two Pair - Jacks and Twos
+2928	 Two Pair - Jacks and Twos
+2929	 Two Pair - Jacks and Twos
+2930	 Two Pair - Tens and Nines
+2931	 Two Pair - Tens and Nines
+2932	 Two Pair - Tens and Nines
+2933	 Two Pair - Tens and Nines
+2934	 Two Pair - Tens and Nines
+2935	 Two Pair - Tens and Nines
+2936	 Two Pair - Tens and Nines
+2937	 Two Pair - Tens and Nines
+2938	 Two Pair - Tens and Nines
+2939	 Two Pair - Tens and Nines
+2940	 Two Pair - Tens and Nines
+2941	 Two Pair - Tens and Eights
+2942	 Two Pair - Tens and Eights
+2943	 Two Pair - Tens and Eights
+2944	 Two Pair - Tens and Eights
+2945	 Two Pair - Tens and Eights
+2946	 Two Pair - Tens and Eights
+2947	 Two Pair - Tens and Eights
+2948	 Two Pair - Tens and Eights
+2949	 Two Pair - Tens and Eights
+2950	 Two Pair - Tens and Eights
+2951	 Two Pair - Tens and Eights
+2952	 Two Pair - Tens and Sevens
+2953	 Two Pair - Tens and Sevens
+2954	 Two Pair - Tens and Sevens
+2955	 Two Pair - Tens and Sevens
+2956	 Two Pair - Tens and Sevens
+2957	 Two Pair - Tens and Sevens
+2958	 Two Pair - Tens and Sevens
+2959	 Two Pair - Tens and Sevens
+2960	 Two Pair - Tens and Sevens
+2961	 Two Pair - Tens and Sevens
+2962	 Two Pair - Tens and Sevens
+2963	 Two Pair - Tens and Sixes
+2964	 Two Pair - Tens and Sixes
+2965	 Two Pair - Tens and Sixes
+2966	 Two Pair - Tens and Sixes
+2967	 Two Pair - Tens and Sixes
+2968	 Two Pair - Tens and Sixes
+2969	 Two Pair - Tens and Sixes
+2970	 Two Pair - Tens and Sixes
+2971	 Two Pair - Tens and Sixes
+2972	 Two Pair - Tens and Sixes
+2973	 Two Pair - Tens and Sixes
+2974	 Two Pair - Tens and Fives
+2975	 Two Pair - Tens and Fives
+2976	 Two Pair - Tens and Fives
+2977	 Two Pair - Tens and Fives
+2978	 Two Pair - Tens and Fives
+2979	 Two Pair - Tens and Fives
+2980	 Two Pair - Tens and Fives
+2981	 Two Pair - Tens and Fives
+2982	 Two Pair - Tens and Fives
+2983	 Two Pair - Tens and Fives
+2984	 Two Pair - Tens and Fives
+2985	 Two Pair - Tens and Fours
+2986	 Two Pair - Tens and Fours
+2987	 Two Pair - Tens and Fours
+2988	 Two Pair - Tens and Fours
+2989	 Two Pair - Tens and Fours
+2990	 Two Pair - Tens and Fours
+2991	 Two Pair - Tens and Fours
+2992	 Two Pair - Tens and Fours
+2993	 Two Pair - Tens and Fours
+2994	 Two Pair - Tens and Fours
+2995	 Two Pair - Tens and Fours
+2996	 Two Pair - Tens and Threes
+2997	 Two Pair - Tens and Threes
+2998	 Two Pair - Tens and Threes
+2999	 Two Pair - Tens and Threes
+3000	 Two Pair - Tens and Threes
+3001	 Two Pair - Tens and Threes
+3002	 Two Pair - Tens and Threes
+3003	 Two Pair - Tens and Threes
+3004	 Two Pair - Tens and Threes
+3005	 Two Pair - Tens and Threes
+3006	 Two Pair - Tens and Threes
+3007	 Two Pair - Tens and Twos
+3008	 Two Pair - Tens and Twos
+3009	 Two Pair - Tens and Twos
+3010	 Two Pair - Tens and Twos
+3011	 Two Pair - Tens and Twos
+3012	 Two Pair - Tens and Twos
+3013	 Two Pair - Tens and Twos
+3014	 Two Pair - Tens and Twos
+3015	 Two Pair - Tens and Twos
+3016	 Two Pair - Tens and Twos
+3017	 Two Pair - Tens and Twos
+3018	 Two Pair - Nines and Eights
+3019	 Two Pair - Nines and Eights
+3020	 Two Pair - Nines and Eights
+3021	 Two Pair - Nines and Eights
+3022	 Two Pair - Nines and Eights
+3023	 Two Pair - Nines and Eights
+3024	 Two Pair - Nines and Eights
+3025	 Two Pair - Nines and Eights
+3026	 Two Pair - Nines and Eights
+3027	 Two Pair - Nines and Eights
+3028	 Two Pair - Nines and Eights
+3029	 Two Pair - Nines and Sevens
+3030	 Two Pair - Nines and Sevens
+3031	 Two Pair - Nines and Sevens
+3032	 Two Pair - Nines and Sevens
+3033	 Two Pair - Nines and Sevens
+3034	 Two Pair - Nines and Sevens
+3035	 Two Pair - Nines and Sevens
+3036	 Two Pair - Nines and Sevens
+3037	 Two Pair - Nines and Sevens
+3038	 Two Pair - Nines and Sevens
+3039	 Two Pair - Nines and Sevens
+3040	 Two Pair - Nines and Sixes
+3041	 Two Pair - Nines and Sixes
+3042	 Two Pair - Nines and Sixes
+3043	 Two Pair - Nines and Sixes
+3044	 Two Pair - Nines and Sixes
+3045	 Two Pair - Nines and Sixes
+3046	 Two Pair - Nines and Sixes
+3047	 Two Pair - Nines and Sixes
+3048	 Two Pair - Nines and Sixes
+3049	 Two Pair - Nines and Sixes
+3050	 Two Pair - Nines and Sixes
+3051	 Two Pair - Nines and Fives
+3052	 Two Pair - Nines and Fives
+3053	 Two Pair - Nines and Fives
+3054	 Two Pair - Nines and Fives
+3055	 Two Pair - Nines and Fives
+3056	 Two Pair - Nines and Fives
+3057	 Two Pair - Nines and Fives
+3058	 Two Pair - Nines and Fives
+3059	 Two Pair - Nines and Fives
+3060	 Two Pair - Nines and Fives
+3061	 Two Pair - Nines and Fives
+3062	 Two Pair - Nines and Fours
+3063	 Two Pair - Nines and Fours
+3064	 Two Pair - Nines and Fours
+3065	 Two Pair - Nines and Fours
+3066	 Two Pair - Nines and Fours
+3067	 Two Pair - Nines and Fours
+3068	 Two Pair - Nines and Fours
+3069	 Two Pair - Nines and Fours
+3070	 Two Pair - Nines and Fours
+3071	 Two Pair - Nines and Fours
+3072	 Two Pair - Nines and Fours
+3073	 Two Pair - Nines and Threes
+3074	 Two Pair - Nines and Threes
+3075	 Two Pair - Nines and Threes
+3076	 Two Pair - Nines and Threes
+3077	 Two Pair - Nines and Threes
+3078	 Two Pair - Nines and Threes
+3079	 Two Pair - Nines and Threes
+3080	 Two Pair - Nines and Threes
+3081	 Two Pair - Nines and Threes
+3082	 Two Pair - Nines and Threes
+3083	 Two Pair - Nines and Threes
+3084	 Two Pair - Nines and Twos
+3085	 Two Pair - Nines and Twos
+3086	 Two Pair - Nines and Twos
+3087	 Two Pair - Nines and Twos
+3088	 Two Pair - Nines and Twos
+3089	 Two Pair - Nines and Twos
+3090	 Two Pair - Nines and Twos
+3091	 Two Pair - Nines and Twos
+3092	 Two Pair - Nines and Twos
+3093	 Two Pair - Nines and Twos
+3094	 Two Pair - Nines and Twos
+3095	 Two Pair - Eights and Sevens
+3096	 Two Pair - Eights and Sevens
+3097	 Two Pair - Eights and Sevens
+3098	 Two Pair - Eights and Sevens
+3099	 Two Pair - Eights and Sevens
+3100	 Two Pair - Eights and Sevens
+3101	 Two Pair - Eights and Sevens
+3102	 Two Pair - Eights and Sevens
+3103	 Two Pair - Eights and Sevens
+3104	 Two Pair - Eights and Sevens
+3105	 Two Pair - Eights and Sevens
+3106	 Two Pair - Eights and Sixes
+3107	 Two Pair - Eights and Sixes
+3108	 Two Pair - Eights and Sixes
+3109	 Two Pair - Eights and Sixes
+3110	 Two Pair - Eights and Sixes
+3111	 Two Pair - Eights and Sixes
+3112	 Two Pair - Eights and Sixes
+3113	 Two Pair - Eights and Sixes
+3114	 Two Pair - Eights and Sixes
+3115	 Two Pair - Eights and Sixes
+3116	 Two Pair - Eights and Sixes
+3117	 Two Pair - Eights and Fives
+3118	 Two Pair - Eights and Fives
+3119	 Two Pair - Eights and Fives
+3120	 Two Pair - Eights and Fives
+3121	 Two Pair - Eights and Fives
+3122	 Two Pair - Eights and Fives
+3123	 Two Pair - Eights and Fives
+3124	 Two Pair - Eights and Fives
+3125	 Two Pair - Eights and Fives
+3126	 Two Pair - Eights and Fives
+3127	 Two Pair - Eights and Fives
+3128	 Two Pair - Eights and Fours
+3129	 Two Pair - Eights and Fours
+3130	 Two Pair - Eights and Fours
+3131	 Two Pair - Eights and Fours
+3132	 Two Pair - Eights and Fours
+3133	 Two Pair - Eights and Fours
+3134	 Two Pair - Eights and Fours
+3135	 Two Pair - Eights and Fours
+3136	 Two Pair - Eights and Fours
+3137	 Two Pair - Eights and Fours
+3138	 Two Pair - Eights and Fours
+3139	 Two Pair - Eights and Threes
+3140	 Two Pair - Eights and Threes
+3141	 Two Pair - Eights and Threes
+3142	 Two Pair - Eights and Threes
+3143	 Two Pair - Eights and Threes
+3144	 Two Pair - Eights and Threes
+3145	 Two Pair - Eights and Threes
+3146	 Two Pair - Eights and Threes
+3147	 Two Pair - Eights and Threes
+3148	 Two Pair - Eights and Threes
+3149	 Two Pair - Eights and Threes
+3150	 Two Pair - Eights and Twos
+3151	 Two Pair - Eights and Twos
+3152	 Two Pair - Eights and Twos
+3153	 Two Pair - Eights and Twos
+3154	 Two Pair - Eights and Twos
+3155	 Two Pair - Eights and Twos
+3156	 Two Pair - Eights and Twos
+3157	 Two Pair - Eights and Twos
+3158	 Two Pair - Eights and Twos
+3159	 Two Pair - Eights and Twos
+3160	 Two Pair - Eights and Twos
+3161	 Two Pair - Sevens and Sixes
+3162	 Two Pair - Sevens and Sixes
+3163	 Two Pair - Sevens and Sixes
+3164	 Two Pair - Sevens and Sixes
+3165	 Two Pair - Sevens and Sixes
+3166	 Two Pair - Sevens and Sixes
+3167	 Two Pair - Sevens and Sixes
+3168	 Two Pair - Sevens and Sixes
+3169	 Two Pair - Sevens and Sixes
+3170	 Two Pair - Sevens and Sixes
+3171	 Two Pair - Sevens and Sixes
+3172	 Two Pair - Sevens and Fives
+3173	 Two Pair - Sevens and Fives
+3174	 Two Pair - Sevens and Fives
+3175	 Two Pair - Sevens and Fives
+3176	 Two Pair - Sevens and Fives
+3177	 Two Pair - Sevens and Fives
+3178	 Two Pair - Sevens and Fives
+3179	 Two Pair - Sevens and Fives
+3180	 Two Pair - Sevens and Fives
+3181	 Two Pair - Sevens and Fives
+3182	 Two Pair - Sevens and Fives
+3183	 Two Pair - Sevens and Fours
+3184	 Two Pair - Sevens and Fours
+3185	 Two Pair - Sevens and Fours
+3186	 Two Pair - Sevens and Fours
+3187	 Two Pair - Sevens and Fours
+3188	 Two Pair - Sevens and Fours
+3189	 Two Pair - Sevens and Fours
+3190	 Two Pair - Sevens and Fours
+3191	 Two Pair - Sevens and Fours
+3192	 Two Pair - Sevens and Fours
+3193	 Two Pair - Sevens and Fours
+3194	 Two Pair - Sevens and Threes
+3195	 Two Pair - Sevens and Threes
+3196	 Two Pair - Sevens and Threes
+3197	 Two Pair - Sevens and Threes
+3198	 Two Pair - Sevens and Threes
+3199	 Two Pair - Sevens and Threes
+3200	 Two Pair - Sevens and Threes
+3201	 Two Pair - Sevens and Threes
+3202	 Two Pair - Sevens and Threes
+3203	 Two Pair - Sevens and Threes
+3204	 Two Pair - Sevens and Threes
+3205	 Two Pair - Sevens and Twos
+3206	 Two Pair - Sevens and Twos
+3207	 Two Pair - Sevens and Twos
+3208	 Two Pair - Sevens and Twos
+3209	 Two Pair - Sevens and Twos
+3210	 Two Pair - Sevens and Twos
+3211	 Two Pair - Sevens and Twos
+3212	 Two Pair - Sevens and Twos
+3213	 Two Pair - Sevens and Twos
+3214	 Two Pair - Sevens and Twos
+3215	 Two Pair - Sevens and Twos
+3216	 Two Pair - Sixes and Fives
+3217	 Two Pair - Sixes and Fives
+3218	 Two Pair - Sixes and Fives
+3219	 Two Pair - Sixes and Fives
+3220	 Two Pair - Sixes and Fives
+3221	 Two Pair - Sixes and Fives
+3222	 Two Pair - Sixes and Fives
+3223	 Two Pair - Sixes and Fives
+3224	 Two Pair - Sixes and Fives
+3225	 Two Pair - Sixes and Fives
+3226	 Two Pair - Sixes and Fives
+3227	 Two Pair - Sixes and Fours
+3228	 Two Pair - Sixes and Fours
+3229	 Two Pair - Sixes and Fours
+3230	 Two Pair - Sixes and Fours
+3231	 Two Pair - Sixes and Fours
+3232	 Two Pair - Sixes and Fours
+3233	 Two Pair - Sixes and Fours
+3234	 Two Pair - Sixes and Fours
+3235	 Two Pair - Sixes and Fours
+3236	 Two Pair - Sixes and Fours
+3237	 Two Pair - Sixes and Fours
+3238	 Two Pair - Sixes and Threes
+3239	 Two Pair - Sixes and Threes
+3240	 Two Pair - Sixes and Threes
+3241	 Two Pair - Sixes and Threes
+3242	 Two Pair - Sixes and Threes
+3243	 Two Pair - Sixes and Threes
+3244	 Two Pair - Sixes and Threes
+3245	 Two Pair - Sixes and Threes
+3246	 Two Pair - Sixes and Threes
+3247	 Two Pair - Sixes and Threes
+3248	 Two Pair - Sixes and Threes
+3249	 Two Pair - Sixes and Twos
+3250	 Two Pair - Sixes and Twos
+3251	 Two Pair - Sixes and Twos
+3252	 Two Pair - Sixes and Twos
+3253	 Two Pair - Sixes and Twos
+3254	 Two Pair - Sixes and Twos
+3255	 Two Pair - Sixes and Twos
+3256	 Two Pair - Sixes and Twos
+3257	 Two Pair - Sixes and Twos
+3258	 Two Pair - Sixes and Twos
+3259	 Two Pair - Sixes and Twos
+3260	 Two Pair - Fives and Fours
+3261	 Two Pair - Fives and Fours
+3262	 Two Pair - Fives and Fours
+3263	 Two Pair - Fives and Fours
+3264	 Two Pair - Fives and Fours
+3265	 Two Pair - Fives and Fours
+3266	 Two Pair - Fives and Fours
+3267	 Two Pair - Fives and Fours
+3268	 Two Pair - Fives and Fours
+3269	 Two Pair - Fives and Fours
+3270	 Two Pair - Fives and Fours
+3271	 Two Pair - Fives and Threes
+3272	 Two Pair - Fives and Threes
+3273	 Two Pair - Fives and Threes
+3274	 Two Pair - Fives and Threes
+3275	 Two Pair - Fives and Threes
+3276	 Two Pair - Fives and Threes
+3277	 Two Pair - Fives and Threes
+3278	 Two Pair - Fives and Threes
+3279	 Two Pair - Fives and Threes
+3280	 Two Pair - Fives and Threes
+3281	 Two Pair - Fives and Threes
+3282	 Two Pair - Fives and Twos
+3283	 Two Pair - Fives and Twos
+3284	 Two Pair - Fives and Twos
+3285	 Two Pair - Fives and Twos
+3286	 Two Pair - Fives and Twos
+3287	 Two Pair - Fives and Twos
+3288	 Two Pair - Fives and Twos
+3289	 Two Pair - Fives and Twos
+3290	 Two Pair - Fives and Twos
+3291	 Two Pair - Fives and Twos
+3292	 Two Pair - Fives and Twos
+3293	 Two Pair - Fours and Threes
+3294	 Two Pair - Fours and Threes
+3295	 Two Pair - Fours and Threes
+3296	 Two Pair - Fours and Threes
+3297	 Two Pair - Fours and Threes
+3298	 Two Pair - Fours and Threes
+3299	 Two Pair - Fours and Threes
+3300	 Two Pair - Fours and Threes
+3301	 Two Pair - Fours and Threes
+3302	 Two Pair - Fours and Threes
+3303	 Two Pair - Fours and Threes
+3304	 Two Pair - Fours and Twos
+3305	 Two Pair - Fours and Twos
+3306	 Two Pair - Fours and Twos
+3307	 Two Pair - Fours and Twos
+3308	 Two Pair - Fours and Twos
+3309	 Two Pair - Fours and Twos
+3310	 Two Pair - Fours and Twos
+3311	 Two Pair - Fours and Twos
+3312	 Two Pair - Fours and Twos
+3313	 Two Pair - Fours and Twos
+3314	 Two Pair - Fours and Twos
+3315	 Two Pair - Threes and Twos
+3316	 Two Pair - Threes and Twos
+3317	 Two Pair - Threes and Twos
+3318	 Two Pair - Threes and Twos
+3319	 Two Pair - Threes and Twos
+3320	 Two Pair - Threes and Twos
+3321	 Two Pair - Threes and Twos
+3322	 Two Pair - Threes and Twos
+3323	 Two Pair - Threes and Twos
+3324	 Two Pair - Threes and Twos
+3325	 Two Pair - Threes and Twos
+3326	 Pair of Aces
+3327	 Pair of Aces
+3328	 Pair of Aces
+3329	 Pair of Aces
+3330	 Pair of Aces
+3331	 Pair of Aces
+3332	 Pair of Aces
+3333	 Pair of Aces
+3334	 Pair of Aces
+3335	 Pair of Aces
+3336	 Pair of Aces
+3337	 Pair of Aces
+3338	 Pair of Aces
+3339	 Pair of Aces
+3340	 Pair of Aces
+3341	 Pair of Aces
+3342	 Pair of Aces
+3343	 Pair of Aces
+3344	 Pair of Aces
+3345	 Pair of Aces
+3346	 Pair of Aces
+3347	 Pair of Aces
+3348	 Pair of Aces
+3349	 Pair of Aces
+3350	 Pair of Aces
+3351	 Pair of Aces
+3352	 Pair of Aces
+3353	 Pair of Aces
+3354	 Pair of Aces
+3355	 Pair of Aces
+3356	 Pair of Aces
+3357	 Pair of Aces
+3358	 Pair of Aces
+3359	 Pair of Aces
+3360	 Pair of Aces
+3361	 Pair of Aces
+3362	 Pair of Aces
+3363	 Pair of Aces
+3364	 Pair of Aces
+3365	 Pair of Aces
+3366	 Pair of Aces
+3367	 Pair of Aces
+3368	 Pair of Aces
+3369	 Pair of Aces
+3370	 Pair of Aces
+3371	 Pair of Aces
+3372	 Pair of Aces
+3373	 Pair of Aces
+3374	 Pair of Aces
+3375	 Pair of Aces
+3376	 Pair of Aces
+3377	 Pair of Aces
+3378	 Pair of Aces
+3379	 Pair of Aces
+3380	 Pair of Aces
+3381	 Pair of Aces
+3382	 Pair of Aces
+3383	 Pair of Aces
+3384	 Pair of Aces
+3385	 Pair of Aces
+3386	 Pair of Aces
+3387	 Pair of Aces
+3388	 Pair of Aces
+3389	 Pair of Aces
+3390	 Pair of Aces
+3391	 Pair of Aces
+3392	 Pair of Aces
+3393	 Pair of Aces
+3394	 Pair of Aces
+3395	 Pair of Aces
+3396	 Pair of Aces
+3397	 Pair of Aces
+3398	 Pair of Aces
+3399	 Pair of Aces
+3400	 Pair of Aces
+3401	 Pair of Aces
+3402	 Pair of Aces
+3403	 Pair of Aces
+3404	 Pair of Aces
+3405	 Pair of Aces
+3406	 Pair of Aces
+3407	 Pair of Aces
+3408	 Pair of Aces
+3409	 Pair of Aces
+3410	 Pair of Aces
+3411	 Pair of Aces
+3412	 Pair of Aces
+3413	 Pair of Aces
+3414	 Pair of Aces
+3415	 Pair of Aces
+3416	 Pair of Aces
+3417	 Pair of Aces
+3418	 Pair of Aces
+3419	 Pair of Aces
+3420	 Pair of Aces
+3421	 Pair of Aces
+3422	 Pair of Aces
+3423	 Pair of Aces
+3424	 Pair of Aces
+3425	 Pair of Aces
+3426	 Pair of Aces
+3427	 Pair of Aces
+3428	 Pair of Aces
+3429	 Pair of Aces
+3430	 Pair of Aces
+3431	 Pair of Aces
+3432	 Pair of Aces
+3433	 Pair of Aces
+3434	 Pair of Aces
+3435	 Pair of Aces
+3436	 Pair of Aces
+3437	 Pair of Aces
+3438	 Pair of Aces
+3439	 Pair of Aces
+3440	 Pair of Aces
+3441	 Pair of Aces
+3442	 Pair of Aces
+3443	 Pair of Aces
+3444	 Pair of Aces
+3445	 Pair of Aces
+3446	 Pair of Aces
+3447	 Pair of Aces
+3448	 Pair of Aces
+3449	 Pair of Aces
+3450	 Pair of Aces
+3451	 Pair of Aces
+3452	 Pair of Aces
+3453	 Pair of Aces
+3454	 Pair of Aces
+3455	 Pair of Aces
+3456	 Pair of Aces
+3457	 Pair of Aces
+3458	 Pair of Aces
+3459	 Pair of Aces
+3460	 Pair of Aces
+3461	 Pair of Aces
+3462	 Pair of Aces
+3463	 Pair of Aces
+3464	 Pair of Aces
+3465	 Pair of Aces
+3466	 Pair of Aces
+3467	 Pair of Aces
+3468	 Pair of Aces
+3469	 Pair of Aces
+3470	 Pair of Aces
+3471	 Pair of Aces
+3472	 Pair of Aces
+3473	 Pair of Aces
+3474	 Pair of Aces
+3475	 Pair of Aces
+3476	 Pair of Aces
+3477	 Pair of Aces
+3478	 Pair of Aces
+3479	 Pair of Aces
+3480	 Pair of Aces
+3481	 Pair of Aces
+3482	 Pair of Aces
+3483	 Pair of Aces
+3484	 Pair of Aces
+3485	 Pair of Aces
+3486	 Pair of Aces
+3487	 Pair of Aces
+3488	 Pair of Aces
+3489	 Pair of Aces
+3490	 Pair of Aces
+3491	 Pair of Aces
+3492	 Pair of Aces
+3493	 Pair of Aces
+3494	 Pair of Aces
+3495	 Pair of Aces
+3496	 Pair of Aces
+3497	 Pair of Aces
+3498	 Pair of Aces
+3499	 Pair of Aces
+3500	 Pair of Aces
+3501	 Pair of Aces
+3502	 Pair of Aces
+3503	 Pair of Aces
+3504	 Pair of Aces
+3505	 Pair of Aces
+3506	 Pair of Aces
+3507	 Pair of Aces
+3508	 Pair of Aces
+3509	 Pair of Aces
+3510	 Pair of Aces
+3511	 Pair of Aces
+3512	 Pair of Aces
+3513	 Pair of Aces
+3514	 Pair of Aces
+3515	 Pair of Aces
+3516	 Pair of Aces
+3517	 Pair of Aces
+3518	 Pair of Aces
+3519	 Pair of Aces
+3520	 Pair of Aces
+3521	 Pair of Aces
+3522	 Pair of Aces
+3523	 Pair of Aces
+3524	 Pair of Aces
+3525	 Pair of Aces
+3526	 Pair of Aces
+3527	 Pair of Aces
+3528	 Pair of Aces
+3529	 Pair of Aces
+3530	 Pair of Aces
+3531	 Pair of Aces
+3532	 Pair of Aces
+3533	 Pair of Aces
+3534	 Pair of Aces
+3535	 Pair of Aces
+3536	 Pair of Aces
+3537	 Pair of Aces
+3538	 Pair of Aces
+3539	 Pair of Aces
+3540	 Pair of Aces
+3541	 Pair of Aces
+3542	 Pair of Aces
+3543	 Pair of Aces
+3544	 Pair of Aces
+3545	 Pair of Aces
+3546	 Pair of Kings
+3547	 Pair of Kings
+3548	 Pair of Kings
+3549	 Pair of Kings
+3550	 Pair of Kings
+3551	 Pair of Kings
+3552	 Pair of Kings
+3553	 Pair of Kings
+3554	 Pair of Kings
+3555	 Pair of Kings
+3556	 Pair of Kings
+3557	 Pair of Kings
+3558	 Pair of Kings
+3559	 Pair of Kings
+3560	 Pair of Kings
+3561	 Pair of Kings
+3562	 Pair of Kings
+3563	 Pair of Kings
+3564	 Pair of Kings
+3565	 Pair of Kings
+3566	 Pair of Kings
+3567	 Pair of Kings
+3568	 Pair of Kings
+3569	 Pair of Kings
+3570	 Pair of Kings
+3571	 Pair of Kings
+3572	 Pair of Kings
+3573	 Pair of Kings
+3574	 Pair of Kings
+3575	 Pair of Kings
+3576	 Pair of Kings
+3577	 Pair of Kings
+3578	 Pair of Kings
+3579	 Pair of Kings
+3580	 Pair of Kings
+3581	 Pair of Kings
+3582	 Pair of Kings
+3583	 Pair of Kings
+3584	 Pair of Kings
+3585	 Pair of Kings
+3586	 Pair of Kings
+3587	 Pair of Kings
+3588	 Pair of Kings
+3589	 Pair of Kings
+3590	 Pair of Kings
+3591	 Pair of Kings
+3592	 Pair of Kings
+3593	 Pair of Kings
+3594	 Pair of Kings
+3595	 Pair of Kings
+3596	 Pair of Kings
+3597	 Pair of Kings
+3598	 Pair of Kings
+3599	 Pair of Kings
+3600	 Pair of Kings
+3601	 Pair of Kings
+3602	 Pair of Kings
+3603	 Pair of Kings
+3604	 Pair of Kings
+3605	 Pair of Kings
+3606	 Pair of Kings
+3607	 Pair of Kings
+3608	 Pair of Kings
+3609	 Pair of Kings
+3610	 Pair of Kings
+3611	 Pair of Kings
+3612	 Pair of Kings
+3613	 Pair of Kings
+3614	 Pair of Kings
+3615	 Pair of Kings
+3616	 Pair of Kings
+3617	 Pair of Kings
+3618	 Pair of Kings
+3619	 Pair of Kings
+3620	 Pair of Kings
+3621	 Pair of Kings
+3622	 Pair of Kings
+3623	 Pair of Kings
+3624	 Pair of Kings
+3625	 Pair of Kings
+3626	 Pair of Kings
+3627	 Pair of Kings
+3628	 Pair of Kings
+3629	 Pair of Kings
+3630	 Pair of Kings
+3631	 Pair of Kings
+3632	 Pair of Kings
+3633	 Pair of Kings
+3634	 Pair of Kings
+3635	 Pair of Kings
+3636	 Pair of Kings
+3637	 Pair of Kings
+3638	 Pair of Kings
+3639	 Pair of Kings
+3640	 Pair of Kings
+3641	 Pair of Kings
+3642	 Pair of Kings
+3643	 Pair of Kings
+3644	 Pair of Kings
+3645	 Pair of Kings
+3646	 Pair of Kings
+3647	 Pair of Kings
+3648	 Pair of Kings
+3649	 Pair of Kings
+3650	 Pair of Kings
+3651	 Pair of Kings
+3652	 Pair of Kings
+3653	 Pair of Kings
+3654	 Pair of Kings
+3655	 Pair of Kings
+3656	 Pair of Kings
+3657	 Pair of Kings
+3658	 Pair of Kings
+3659	 Pair of Kings
+3660	 Pair of Kings
+3661	 Pair of Kings
+3662	 Pair of Kings
+3663	 Pair of Kings
+3664	 Pair of Kings
+3665	 Pair of Kings
+3666	 Pair of Kings
+3667	 Pair of Kings
+3668	 Pair of Kings
+3669	 Pair of Kings
+3670	 Pair of Kings
+3671	 Pair of Kings
+3672	 Pair of Kings
+3673	 Pair of Kings
+3674	 Pair of Kings
+3675	 Pair of Kings
+3676	 Pair of Kings
+3677	 Pair of Kings
+3678	 Pair of Kings
+3679	 Pair of Kings
+3680	 Pair of Kings
+3681	 Pair of Kings
+3682	 Pair of Kings
+3683	 Pair of Kings
+3684	 Pair of Kings
+3685	 Pair of Kings
+3686	 Pair of Kings
+3687	 Pair of Kings
+3688	 Pair of Kings
+3689	 Pair of Kings
+3690	 Pair of Kings
+3691	 Pair of Kings
+3692	 Pair of Kings
+3693	 Pair of Kings
+3694	 Pair of Kings
+3695	 Pair of Kings
+3696	 Pair of Kings
+3697	 Pair of Kings
+3698	 Pair of Kings
+3699	 Pair of Kings
+3700	 Pair of Kings
+3701	 Pair of Kings
+3702	 Pair of Kings
+3703	 Pair of Kings
+3704	 Pair of Kings
+3705	 Pair of Kings
+3706	 Pair of Kings
+3707	 Pair of Kings
+3708	 Pair of Kings
+3709	 Pair of Kings
+3710	 Pair of Kings
+3711	 Pair of Kings
+3712	 Pair of Kings
+3713	 Pair of Kings
+3714	 Pair of Kings
+3715	 Pair of Kings
+3716	 Pair of Kings
+3717	 Pair of Kings
+3718	 Pair of Kings
+3719	 Pair of Kings
+3720	 Pair of Kings
+3721	 Pair of Kings
+3722	 Pair of Kings
+3723	 Pair of Kings
+3724	 Pair of Kings
+3725	 Pair of Kings
+3726	 Pair of Kings
+3727	 Pair of Kings
+3728	 Pair of Kings
+3729	 Pair of Kings
+3730	 Pair of Kings
+3731	 Pair of Kings
+3732	 Pair of Kings
+3733	 Pair of Kings
+3734	 Pair of Kings
+3735	 Pair of Kings
+3736	 Pair of Kings
+3737	 Pair of Kings
+3738	 Pair of Kings
+3739	 Pair of Kings
+3740	 Pair of Kings
+3741	 Pair of Kings
+3742	 Pair of Kings
+3743	 Pair of Kings
+3744	 Pair of Kings
+3745	 Pair of Kings
+3746	 Pair of Kings
+3747	 Pair of Kings
+3748	 Pair of Kings
+3749	 Pair of Kings
+3750	 Pair of Kings
+3751	 Pair of Kings
+3752	 Pair of Kings
+3753	 Pair of Kings
+3754	 Pair of Kings
+3755	 Pair of Kings
+3756	 Pair of Kings
+3757	 Pair of Kings
+3758	 Pair of Kings
+3759	 Pair of Kings
+3760	 Pair of Kings
+3761	 Pair of Kings
+3762	 Pair of Kings
+3763	 Pair of Kings
+3764	 Pair of Kings
+3765	 Pair of Kings
+3766	 Pair of Queens
+3767	 Pair of Queens
+3768	 Pair of Queens
+3769	 Pair of Queens
+3770	 Pair of Queens
+3771	 Pair of Queens
+3772	 Pair of Queens
+3773	 Pair of Queens
+3774	 Pair of Queens
+3775	 Pair of Queens
+3776	 Pair of Queens
+3777	 Pair of Queens
+3778	 Pair of Queens
+3779	 Pair of Queens
+3780	 Pair of Queens
+3781	 Pair of Queens
+3782	 Pair of Queens
+3783	 Pair of Queens
+3784	 Pair of Queens
+3785	 Pair of Queens
+3786	 Pair of Queens
+3787	 Pair of Queens
+3788	 Pair of Queens
+3789	 Pair of Queens
+3790	 Pair of Queens
+3791	 Pair of Queens
+3792	 Pair of Queens
+3793	 Pair of Queens
+3794	 Pair of Queens
+3795	 Pair of Queens
+3796	 Pair of Queens
+3797	 Pair of Queens
+3798	 Pair of Queens
+3799	 Pair of Queens
+3800	 Pair of Queens
+3801	 Pair of Queens
+3802	 Pair of Queens
+3803	 Pair of Queens
+3804	 Pair of Queens
+3805	 Pair of Queens
+3806	 Pair of Queens
+3807	 Pair of Queens
+3808	 Pair of Queens
+3809	 Pair of Queens
+3810	 Pair of Queens
+3811	 Pair of Queens
+3812	 Pair of Queens
+3813	 Pair of Queens
+3814	 Pair of Queens
+3815	 Pair of Queens
+3816	 Pair of Queens
+3817	 Pair of Queens
+3818	 Pair of Queens
+3819	 Pair of Queens
+3820	 Pair of Queens
+3821	 Pair of Queens
+3822	 Pair of Queens
+3823	 Pair of Queens
+3824	 Pair of Queens
+3825	 Pair of Queens
+3826	 Pair of Queens
+3827	 Pair of Queens
+3828	 Pair of Queens
+3829	 Pair of Queens
+3830	 Pair of Queens
+3831	 Pair of Queens
+3832	 Pair of Queens
+3833	 Pair of Queens
+3834	 Pair of Queens
+3835	 Pair of Queens
+3836	 Pair of Queens
+3837	 Pair of Queens
+3838	 Pair of Queens
+3839	 Pair of Queens
+3840	 Pair of Queens
+3841	 Pair of Queens
+3842	 Pair of Queens
+3843	 Pair of Queens
+3844	 Pair of Queens
+3845	 Pair of Queens
+3846	 Pair of Queens
+3847	 Pair of Queens
+3848	 Pair of Queens
+3849	 Pair of Queens
+3850	 Pair of Queens
+3851	 Pair of Queens
+3852	 Pair of Queens
+3853	 Pair of Queens
+3854	 Pair of Queens
+3855	 Pair of Queens
+3856	 Pair of Queens
+3857	 Pair of Queens
+3858	 Pair of Queens
+3859	 Pair of Queens
+3860	 Pair of Queens
+3861	 Pair of Queens
+3862	 Pair of Queens
+3863	 Pair of Queens
+3864	 Pair of Queens
+3865	 Pair of Queens
+3866	 Pair of Queens
+3867	 Pair of Queens
+3868	 Pair of Queens
+3869	 Pair of Queens
+3870	 Pair of Queens
+3871	 Pair of Queens
+3872	 Pair of Queens
+3873	 Pair of Queens
+3874	 Pair of Queens
+3875	 Pair of Queens
+3876	 Pair of Queens
+3877	 Pair of Queens
+3878	 Pair of Queens
+3879	 Pair of Queens
+3880	 Pair of Queens
+3881	 Pair of Queens
+3882	 Pair of Queens
+3883	 Pair of Queens
+3884	 Pair of Queens
+3885	 Pair of Queens
+3886	 Pair of Queens
+3887	 Pair of Queens
+3888	 Pair of Queens
+3889	 Pair of Queens
+3890	 Pair of Queens
+3891	 Pair of Queens
+3892	 Pair of Queens
+3893	 Pair of Queens
+3894	 Pair of Queens
+3895	 Pair of Queens
+3896	 Pair of Queens
+3897	 Pair of Queens
+3898	 Pair of Queens
+3899	 Pair of Queens
+3900	 Pair of Queens
+3901	 Pair of Queens
+3902	 Pair of Queens
+3903	 Pair of Queens
+3904	 Pair of Queens
+3905	 Pair of Queens
+3906	 Pair of Queens
+3907	 Pair of Queens
+3908	 Pair of Queens
+3909	 Pair of Queens
+3910	 Pair of Queens
+3911	 Pair of Queens
+3912	 Pair of Queens
+3913	 Pair of Queens
+3914	 Pair of Queens
+3915	 Pair of Queens
+3916	 Pair of Queens
+3917	 Pair of Queens
+3918	 Pair of Queens
+3919	 Pair of Queens
+3920	 Pair of Queens
+3921	 Pair of Queens
+3922	 Pair of Queens
+3923	 Pair of Queens
+3924	 Pair of Queens
+3925	 Pair of Queens
+3926	 Pair of Queens
+3927	 Pair of Queens
+3928	 Pair of Queens
+3929	 Pair of Queens
+3930	 Pair of Queens
+3931	 Pair of Queens
+3932	 Pair of Queens
+3933	 Pair of Queens
+3934	 Pair of Queens
+3935	 Pair of Queens
+3936	 Pair of Queens
+3937	 Pair of Queens
+3938	 Pair of Queens
+3939	 Pair of Queens
+3940	 Pair of Queens
+3941	 Pair of Queens
+3942	 Pair of Queens
+3943	 Pair of Queens
+3944	 Pair of Queens
+3945	 Pair of Queens
+3946	 Pair of Queens
+3947	 Pair of Queens
+3948	 Pair of Queens
+3949	 Pair of Queens
+3950	 Pair of Queens
+3951	 Pair of Queens
+3952	 Pair of Queens
+3953	 Pair of Queens
+3954	 Pair of Queens
+3955	 Pair of Queens
+3956	 Pair of Queens
+3957	 Pair of Queens
+3958	 Pair of Queens
+3959	 Pair of Queens
+3960	 Pair of Queens
+3961	 Pair of Queens
+3962	 Pair of Queens
+3963	 Pair of Queens
+3964	 Pair of Queens
+3965	 Pair of Queens
+3966	 Pair of Queens
+3967	 Pair of Queens
+3968	 Pair of Queens
+3969	 Pair of Queens
+3970	 Pair of Queens
+3971	 Pair of Queens
+3972	 Pair of Queens
+3973	 Pair of Queens
+3974	 Pair of Queens
+3975	 Pair of Queens
+3976	 Pair of Queens
+3977	 Pair of Queens
+3978	 Pair of Queens
+3979	 Pair of Queens
+3980	 Pair of Queens
+3981	 Pair of Queens
+3982	 Pair of Queens
+3983	 Pair of Queens
+3984	 Pair of Queens
+3985	 Pair of Queens
+3986	 Pair of Jacks
+3987	 Pair of Jacks
+3988	 Pair of Jacks
+3989	 Pair of Jacks
+3990	 Pair of Jacks
+3991	 Pair of Jacks
+3992	 Pair of Jacks
+3993	 Pair of Jacks
+3994	 Pair of Jacks
+3995	 Pair of Jacks
+3996	 Pair of Jacks
+3997	 Pair of Jacks
+3998	 Pair of Jacks
+3999	 Pair of Jacks
+4000	 Pair of Jacks
+4001	 Pair of Jacks
+4002	 Pair of Jacks
+4003	 Pair of Jacks
+4004	 Pair of Jacks
+4005	 Pair of Jacks
+4006	 Pair of Jacks
+4007	 Pair of Jacks
+4008	 Pair of Jacks
+4009	 Pair of Jacks
+4010	 Pair of Jacks
+4011	 Pair of Jacks
+4012	 Pair of Jacks
+4013	 Pair of Jacks
+4014	 Pair of Jacks
+4015	 Pair of Jacks
+4016	 Pair of Jacks
+4017	 Pair of Jacks
+4018	 Pair of Jacks
+4019	 Pair of Jacks
+4020	 Pair of Jacks
+4021	 Pair of Jacks
+4022	 Pair of Jacks
+4023	 Pair of Jacks
+4024	 Pair of Jacks
+4025	 Pair of Jacks
+4026	 Pair of Jacks
+4027	 Pair of Jacks
+4028	 Pair of Jacks
+4029	 Pair of Jacks
+4030	 Pair of Jacks
+4031	 Pair of Jacks
+4032	 Pair of Jacks
+4033	 Pair of Jacks
+4034	 Pair of Jacks
+4035	 Pair of Jacks
+4036	 Pair of Jacks
+4037	 Pair of Jacks
+4038	 Pair of Jacks
+4039	 Pair of Jacks
+4040	 Pair of Jacks
+4041	 Pair of Jacks
+4042	 Pair of Jacks
+4043	 Pair of Jacks
+4044	 Pair of Jacks
+4045	 Pair of Jacks
+4046	 Pair of Jacks
+4047	 Pair of Jacks
+4048	 Pair of Jacks
+4049	 Pair of Jacks
+4050	 Pair of Jacks
+4051	 Pair of Jacks
+4052	 Pair of Jacks
+4053	 Pair of Jacks
+4054	 Pair of Jacks
+4055	 Pair of Jacks
+4056	 Pair of Jacks
+4057	 Pair of Jacks
+4058	 Pair of Jacks
+4059	 Pair of Jacks
+4060	 Pair of Jacks
+4061	 Pair of Jacks
+4062	 Pair of Jacks
+4063	 Pair of Jacks
+4064	 Pair of Jacks
+4065	 Pair of Jacks
+4066	 Pair of Jacks
+4067	 Pair of Jacks
+4068	 Pair of Jacks
+4069	 Pair of Jacks
+4070	 Pair of Jacks
+4071	 Pair of Jacks
+4072	 Pair of Jacks
+4073	 Pair of Jacks
+4074	 Pair of Jacks
+4075	 Pair of Jacks
+4076	 Pair of Jacks
+4077	 Pair of Jacks
+4078	 Pair of Jacks
+4079	 Pair of Jacks
+4080	 Pair of Jacks
+4081	 Pair of Jacks
+4082	 Pair of Jacks
+4083	 Pair of Jacks
+4084	 Pair of Jacks
+4085	 Pair of Jacks
+4086	 Pair of Jacks
+4087	 Pair of Jacks
+4088	 Pair of Jacks
+4089	 Pair of Jacks
+4090	 Pair of Jacks
+4091	 Pair of Jacks
+4092	 Pair of Jacks
+4093	 Pair of Jacks
+4094	 Pair of Jacks
+4095	 Pair of Jacks
+4096	 Pair of Jacks
+4097	 Pair of Jacks
+4098	 Pair of Jacks
+4099	 Pair of Jacks
+4100	 Pair of Jacks
+4101	 Pair of Jacks
+4102	 Pair of Jacks
+4103	 Pair of Jacks
+4104	 Pair of Jacks
+4105	 Pair of Jacks
+4106	 Pair of Jacks
+4107	 Pair of Jacks
+4108	 Pair of Jacks
+4109	 Pair of Jacks
+4110	 Pair of Jacks
+4111	 Pair of Jacks
+4112	 Pair of Jacks
+4113	 Pair of Jacks
+4114	 Pair of Jacks
+4115	 Pair of Jacks
+4116	 Pair of Jacks
+4117	 Pair of Jacks
+4118	 Pair of Jacks
+4119	 Pair of Jacks
+4120	 Pair of Jacks
+4121	 Pair of Jacks
+4122	 Pair of Jacks
+4123	 Pair of Jacks
+4124	 Pair of Jacks
+4125	 Pair of Jacks
+4126	 Pair of Jacks
+4127	 Pair of Jacks
+4128	 Pair of Jacks
+4129	 Pair of Jacks
+4130	 Pair of Jacks
+4131	 Pair of Jacks
+4132	 Pair of Jacks
+4133	 Pair of Jacks
+4134	 Pair of Jacks
+4135	 Pair of Jacks
+4136	 Pair of Jacks
+4137	 Pair of Jacks
+4138	 Pair of Jacks
+4139	 Pair of Jacks
+4140	 Pair of Jacks
+4141	 Pair of Jacks
+4142	 Pair of Jacks
+4143	 Pair of Jacks
+4144	 Pair of Jacks
+4145	 Pair of Jacks
+4146	 Pair of Jacks
+4147	 Pair of Jacks
+4148	 Pair of Jacks
+4149	 Pair of Jacks
+4150	 Pair of Jacks
+4151	 Pair of Jacks
+4152	 Pair of Jacks
+4153	 Pair of Jacks
+4154	 Pair of Jacks
+4155	 Pair of Jacks
+4156	 Pair of Jacks
+4157	 Pair of Jacks
+4158	 Pair of Jacks
+4159	 Pair of Jacks
+4160	 Pair of Jacks
+4161	 Pair of Jacks
+4162	 Pair of Jacks
+4163	 Pair of Jacks
+4164	 Pair of Jacks
+4165	 Pair of Jacks
+4166	 Pair of Jacks
+4167	 Pair of Jacks
+4168	 Pair of Jacks
+4169	 Pair of Jacks
+4170	 Pair of Jacks
+4171	 Pair of Jacks
+4172	 Pair of Jacks
+4173	 Pair of Jacks
+4174	 Pair of Jacks
+4175	 Pair of Jacks
+4176	 Pair of Jacks
+4177	 Pair of Jacks
+4178	 Pair of Jacks
+4179	 Pair of Jacks
+4180	 Pair of Jacks
+4181	 Pair of Jacks
+4182	 Pair of Jacks
+4183	 Pair of Jacks
+4184	 Pair of Jacks
+4185	 Pair of Jacks
+4186	 Pair of Jacks
+4187	 Pair of Jacks
+4188	 Pair of Jacks
+4189	 Pair of Jacks
+4190	 Pair of Jacks
+4191	 Pair of Jacks
+4192	 Pair of Jacks
+4193	 Pair of Jacks
+4194	 Pair of Jacks
+4195	 Pair of Jacks
+4196	 Pair of Jacks
+4197	 Pair of Jacks
+4198	 Pair of Jacks
+4199	 Pair of Jacks
+4200	 Pair of Jacks
+4201	 Pair of Jacks
+4202	 Pair of Jacks
+4203	 Pair of Jacks
+4204	 Pair of Jacks
+4205	 Pair of Jacks
+4206	 Pair of Tens
+4207	 Pair of Tens
+4208	 Pair of Tens
+4209	 Pair of Tens
+4210	 Pair of Tens
+4211	 Pair of Tens
+4212	 Pair of Tens
+4213	 Pair of Tens
+4214	 Pair of Tens
+4215	 Pair of Tens
+4216	 Pair of Tens
+4217	 Pair of Tens
+4218	 Pair of Tens
+4219	 Pair of Tens
+4220	 Pair of Tens
+4221	 Pair of Tens
+4222	 Pair of Tens
+4223	 Pair of Tens
+4224	 Pair of Tens
+4225	 Pair of Tens
+4226	 Pair of Tens
+4227	 Pair of Tens
+4228	 Pair of Tens
+4229	 Pair of Tens
+4230	 Pair of Tens
+4231	 Pair of Tens
+4232	 Pair of Tens
+4233	 Pair of Tens
+4234	 Pair of Tens
+4235	 Pair of Tens
+4236	 Pair of Tens
+4237	 Pair of Tens
+4238	 Pair of Tens
+4239	 Pair of Tens
+4240	 Pair of Tens
+4241	 Pair of Tens
+4242	 Pair of Tens
+4243	 Pair of Tens
+4244	 Pair of Tens
+4245	 Pair of Tens
+4246	 Pair of Tens
+4247	 Pair of Tens
+4248	 Pair of Tens
+4249	 Pair of Tens
+4250	 Pair of Tens
+4251	 Pair of Tens
+4252	 Pair of Tens
+4253	 Pair of Tens
+4254	 Pair of Tens
+4255	 Pair of Tens
+4256	 Pair of Tens
+4257	 Pair of Tens
+4258	 Pair of Tens
+4259	 Pair of Tens
+4260	 Pair of Tens
+4261	 Pair of Tens
+4262	 Pair of Tens
+4263	 Pair of Tens
+4264	 Pair of Tens
+4265	 Pair of Tens
+4266	 Pair of Tens
+4267	 Pair of Tens
+4268	 Pair of Tens
+4269	 Pair of Tens
+4270	 Pair of Tens
+4271	 Pair of Tens
+4272	 Pair of Tens
+4273	 Pair of Tens
+4274	 Pair of Tens
+4275	 Pair of Tens
+4276	 Pair of Tens
+4277	 Pair of Tens
+4278	 Pair of Tens
+4279	 Pair of Tens
+4280	 Pair of Tens
+4281	 Pair of Tens
+4282	 Pair of Tens
+4283	 Pair of Tens
+4284	 Pair of Tens
+4285	 Pair of Tens
+4286	 Pair of Tens
+4287	 Pair of Tens
+4288	 Pair of Tens
+4289	 Pair of Tens
+4290	 Pair of Tens
+4291	 Pair of Tens
+4292	 Pair of Tens
+4293	 Pair of Tens
+4294	 Pair of Tens
+4295	 Pair of Tens
+4296	 Pair of Tens
+4297	 Pair of Tens
+4298	 Pair of Tens
+4299	 Pair of Tens
+4300	 Pair of Tens
+4301	 Pair of Tens
+4302	 Pair of Tens
+4303	 Pair of Tens
+4304	 Pair of Tens
+4305	 Pair of Tens
+4306	 Pair of Tens
+4307	 Pair of Tens
+4308	 Pair of Tens
+4309	 Pair of Tens
+4310	 Pair of Tens
+4311	 Pair of Tens
+4312	 Pair of Tens
+4313	 Pair of Tens
+4314	 Pair of Tens
+4315	 Pair of Tens
+4316	 Pair of Tens
+4317	 Pair of Tens
+4318	 Pair of Tens
+4319	 Pair of Tens
+4320	 Pair of Tens
+4321	 Pair of Tens
+4322	 Pair of Tens
+4323	 Pair of Tens
+4324	 Pair of Tens
+4325	 Pair of Tens
+4326	 Pair of Tens
+4327	 Pair of Tens
+4328	 Pair of Tens
+4329	 Pair of Tens
+4330	 Pair of Tens
+4331	 Pair of Tens
+4332	 Pair of Tens
+4333	 Pair of Tens
+4334	 Pair of Tens
+4335	 Pair of Tens
+4336	 Pair of Tens
+4337	 Pair of Tens
+4338	 Pair of Tens
+4339	 Pair of Tens
+4340	 Pair of Tens
+4341	 Pair of Tens
+4342	 Pair of Tens
+4343	 Pair of Tens
+4344	 Pair of Tens
+4345	 Pair of Tens
+4346	 Pair of Tens
+4347	 Pair of Tens
+4348	 Pair of Tens
+4349	 Pair of Tens
+4350	 Pair of Tens
+4351	 Pair of Tens
+4352	 Pair of Tens
+4353	 Pair of Tens
+4354	 Pair of Tens
+4355	 Pair of Tens
+4356	 Pair of Tens
+4357	 Pair of Tens
+4358	 Pair of Tens
+4359	 Pair of Tens
+4360	 Pair of Tens
+4361	 Pair of Tens
+4362	 Pair of Tens
+4363	 Pair of Tens
+4364	 Pair of Tens
+4365	 Pair of Tens
+4366	 Pair of Tens
+4367	 Pair of Tens
+4368	 Pair of Tens
+4369	 Pair of Tens
+4370	 Pair of Tens
+4371	 Pair of Tens
+4372	 Pair of Tens
+4373	 Pair of Tens
+4374	 Pair of Tens
+4375	 Pair of Tens
+4376	 Pair of Tens
+4377	 Pair of Tens
+4378	 Pair of Tens
+4379	 Pair of Tens
+4380	 Pair of Tens
+4381	 Pair of Tens
+4382	 Pair of Tens
+4383	 Pair of Tens
+4384	 Pair of Tens
+4385	 Pair of Tens
+4386	 Pair of Tens
+4387	 Pair of Tens
+4388	 Pair of Tens
+4389	 Pair of Tens
+4390	 Pair of Tens
+4391	 Pair of Tens
+4392	 Pair of Tens
+4393	 Pair of Tens
+4394	 Pair of Tens
+4395	 Pair of Tens
+4396	 Pair of Tens
+4397	 Pair of Tens
+4398	 Pair of Tens
+4399	 Pair of Tens
+4400	 Pair of Tens
+4401	 Pair of Tens
+4402	 Pair of Tens
+4403	 Pair of Tens
+4404	 Pair of Tens
+4405	 Pair of Tens
+4406	 Pair of Tens
+4407	 Pair of Tens
+4408	 Pair of Tens
+4409	 Pair of Tens
+4410	 Pair of Tens
+4411	 Pair of Tens
+4412	 Pair of Tens
+4413	 Pair of Tens
+4414	 Pair of Tens
+4415	 Pair of Tens
+4416	 Pair of Tens
+4417	 Pair of Tens
+4418	 Pair of Tens
+4419	 Pair of Tens
+4420	 Pair of Tens
+4421	 Pair of Tens
+4422	 Pair of Tens
+4423	 Pair of Tens
+4424	 Pair of Tens
+4425	 Pair of Tens
+4426	 Pair of Nines
+4427	 Pair of Nines
+4428	 Pair of Nines
+4429	 Pair of Nines
+4430	 Pair of Nines
+4431	 Pair of Nines
+4432	 Pair of Nines
+4433	 Pair of Nines
+4434	 Pair of Nines
+4435	 Pair of Nines
+4436	 Pair of Nines
+4437	 Pair of Nines
+4438	 Pair of Nines
+4439	 Pair of Nines
+4440	 Pair of Nines
+4441	 Pair of Nines
+4442	 Pair of Nines
+4443	 Pair of Nines
+4444	 Pair of Nines
+4445	 Pair of Nines
+4446	 Pair of Nines
+4447	 Pair of Nines
+4448	 Pair of Nines
+4449	 Pair of Nines
+4450	 Pair of Nines
+4451	 Pair of Nines
+4452	 Pair of Nines
+4453	 Pair of Nines
+4454	 Pair of Nines
+4455	 Pair of Nines
+4456	 Pair of Nines
+4457	 Pair of Nines
+4458	 Pair of Nines
+4459	 Pair of Nines
+4460	 Pair of Nines
+4461	 Pair of Nines
+4462	 Pair of Nines
+4463	 Pair of Nines
+4464	 Pair of Nines
+4465	 Pair of Nines
+4466	 Pair of Nines
+4467	 Pair of Nines
+4468	 Pair of Nines
+4469	 Pair of Nines
+4470	 Pair of Nines
+4471	 Pair of Nines
+4472	 Pair of Nines
+4473	 Pair of Nines
+4474	 Pair of Nines
+4475	 Pair of Nines
+4476	 Pair of Nines
+4477	 Pair of Nines
+4478	 Pair of Nines
+4479	 Pair of Nines
+4480	 Pair of Nines
+4481	 Pair of Nines
+4482	 Pair of Nines
+4483	 Pair of Nines
+4484	 Pair of Nines
+4485	 Pair of Nines
+4486	 Pair of Nines
+4487	 Pair of Nines
+4488	 Pair of Nines
+4489	 Pair of Nines
+4490	 Pair of Nines
+4491	 Pair of Nines
+4492	 Pair of Nines
+4493	 Pair of Nines
+4494	 Pair of Nines
+4495	 Pair of Nines
+4496	 Pair of Nines
+4497	 Pair of Nines
+4498	 Pair of Nines
+4499	 Pair of Nines
+4500	 Pair of Nines
+4501	 Pair of Nines
+4502	 Pair of Nines
+4503	 Pair of Nines
+4504	 Pair of Nines
+4505	 Pair of Nines
+4506	 Pair of Nines
+4507	 Pair of Nines
+4508	 Pair of Nines
+4509	 Pair of Nines
+4510	 Pair of Nines
+4511	 Pair of Nines
+4512	 Pair of Nines
+4513	 Pair of Nines
+4514	 Pair of Nines
+4515	 Pair of Nines
+4516	 Pair of Nines
+4517	 Pair of Nines
+4518	 Pair of Nines
+4519	 Pair of Nines
+4520	 Pair of Nines
+4521	 Pair of Nines
+4522	 Pair of Nines
+4523	 Pair of Nines
+4524	 Pair of Nines
+4525	 Pair of Nines
+4526	 Pair of Nines
+4527	 Pair of Nines
+4528	 Pair of Nines
+4529	 Pair of Nines
+4530	 Pair of Nines
+4531	 Pair of Nines
+4532	 Pair of Nines
+4533	 Pair of Nines
+4534	 Pair of Nines
+4535	 Pair of Nines
+4536	 Pair of Nines
+4537	 Pair of Nines
+4538	 Pair of Nines
+4539	 Pair of Nines
+4540	 Pair of Nines
+4541	 Pair of Nines
+4542	 Pair of Nines
+4543	 Pair of Nines
+4544	 Pair of Nines
+4545	 Pair of Nines
+4546	 Pair of Nines
+4547	 Pair of Nines
+4548	 Pair of Nines
+4549	 Pair of Nines
+4550	 Pair of Nines
+4551	 Pair of Nines
+4552	 Pair of Nines
+4553	 Pair of Nines
+4554	 Pair of Nines
+4555	 Pair of Nines
+4556	 Pair of Nines
+4557	 Pair of Nines
+4558	 Pair of Nines
+4559	 Pair of Nines
+4560	 Pair of Nines
+4561	 Pair of Nines
+4562	 Pair of Nines
+4563	 Pair of Nines
+4564	 Pair of Nines
+4565	 Pair of Nines
+4566	 Pair of Nines
+4567	 Pair of Nines
+4568	 Pair of Nines
+4569	 Pair of Nines
+4570	 Pair of Nines
+4571	 Pair of Nines
+4572	 Pair of Nines
+4573	 Pair of Nines
+4574	 Pair of Nines
+4575	 Pair of Nines
+4576	 Pair of Nines
+4577	 Pair of Nines
+4578	 Pair of Nines
+4579	 Pair of Nines
+4580	 Pair of Nines
+4581	 Pair of Nines
+4582	 Pair of Nines
+4583	 Pair of Nines
+4584	 Pair of Nines
+4585	 Pair of Nines
+4586	 Pair of Nines
+4587	 Pair of Nines
+4588	 Pair of Nines
+4589	 Pair of Nines
+4590	 Pair of Nines
+4591	 Pair of Nines
+4592	 Pair of Nines
+4593	 Pair of Nines
+4594	 Pair of Nines
+4595	 Pair of Nines
+4596	 Pair of Nines
+4597	 Pair of Nines
+4598	 Pair of Nines
+4599	 Pair of Nines
+4600	 Pair of Nines
+4601	 Pair of Nines
+4602	 Pair of Nines
+4603	 Pair of Nines
+4604	 Pair of Nines
+4605	 Pair of Nines
+4606	 Pair of Nines
+4607	 Pair of Nines
+4608	 Pair of Nines
+4609	 Pair of Nines
+4610	 Pair of Nines
+4611	 Pair of Nines
+4612	 Pair of Nines
+4613	 Pair of Nines
+4614	 Pair of Nines
+4615	 Pair of Nines
+4616	 Pair of Nines
+4617	 Pair of Nines
+4618	 Pair of Nines
+4619	 Pair of Nines
+4620	 Pair of Nines
+4621	 Pair of Nines
+4622	 Pair of Nines
+4623	 Pair of Nines
+4624	 Pair of Nines
+4625	 Pair of Nines
+4626	 Pair of Nines
+4627	 Pair of Nines
+4628	 Pair of Nines
+4629	 Pair of Nines
+4630	 Pair of Nines
+4631	 Pair of Nines
+4632	 Pair of Nines
+4633	 Pair of Nines
+4634	 Pair of Nines
+4635	 Pair of Nines
+4636	 Pair of Nines
+4637	 Pair of Nines
+4638	 Pair of Nines
+4639	 Pair of Nines
+4640	 Pair of Nines
+4641	 Pair of Nines
+4642	 Pair of Nines
+4643	 Pair of Nines
+4644	 Pair of Nines
+4645	 Pair of Nines
+4646	 Pair of Eights
+4647	 Pair of Eights
+4648	 Pair of Eights
+4649	 Pair of Eights
+4650	 Pair of Eights
+4651	 Pair of Eights
+4652	 Pair of Eights
+4653	 Pair of Eights
+4654	 Pair of Eights
+4655	 Pair of Eights
+4656	 Pair of Eights
+4657	 Pair of Eights
+4658	 Pair of Eights
+4659	 Pair of Eights
+4660	 Pair of Eights
+4661	 Pair of Eights
+4662	 Pair of Eights
+4663	 Pair of Eights
+4664	 Pair of Eights
+4665	 Pair of Eights
+4666	 Pair of Eights
+4667	 Pair of Eights
+4668	 Pair of Eights
+4669	 Pair of Eights
+4670	 Pair of Eights
+4671	 Pair of Eights
+4672	 Pair of Eights
+4673	 Pair of Eights
+4674	 Pair of Eights
+4675	 Pair of Eights
+4676	 Pair of Eights
+4677	 Pair of Eights
+4678	 Pair of Eights
+4679	 Pair of Eights
+4680	 Pair of Eights
+4681	 Pair of Eights
+4682	 Pair of Eights
+4683	 Pair of Eights
+4684	 Pair of Eights
+4685	 Pair of Eights
+4686	 Pair of Eights
+4687	 Pair of Eights
+4688	 Pair of Eights
+4689	 Pair of Eights
+4690	 Pair of Eights
+4691	 Pair of Eights
+4692	 Pair of Eights
+4693	 Pair of Eights
+4694	 Pair of Eights
+4695	 Pair of Eights
+4696	 Pair of Eights
+4697	 Pair of Eights
+4698	 Pair of Eights
+4699	 Pair of Eights
+4700	 Pair of Eights
+4701	 Pair of Eights
+4702	 Pair of Eights
+4703	 Pair of Eights
+4704	 Pair of Eights
+4705	 Pair of Eights
+4706	 Pair of Eights
+4707	 Pair of Eights
+4708	 Pair of Eights
+4709	 Pair of Eights
+4710	 Pair of Eights
+4711	 Pair of Eights
+4712	 Pair of Eights
+4713	 Pair of Eights
+4714	 Pair of Eights
+4715	 Pair of Eights
+4716	 Pair of Eights
+4717	 Pair of Eights
+4718	 Pair of Eights
+4719	 Pair of Eights
+4720	 Pair of Eights
+4721	 Pair of Eights
+4722	 Pair of Eights
+4723	 Pair of Eights
+4724	 Pair of Eights
+4725	 Pair of Eights
+4726	 Pair of Eights
+4727	 Pair of Eights
+4728	 Pair of Eights
+4729	 Pair of Eights
+4730	 Pair of Eights
+4731	 Pair of Eights
+4732	 Pair of Eights
+4733	 Pair of Eights
+4734	 Pair of Eights
+4735	 Pair of Eights
+4736	 Pair of Eights
+4737	 Pair of Eights
+4738	 Pair of Eights
+4739	 Pair of Eights
+4740	 Pair of Eights
+4741	 Pair of Eights
+4742	 Pair of Eights
+4743	 Pair of Eights
+4744	 Pair of Eights
+4745	 Pair of Eights
+4746	 Pair of Eights
+4747	 Pair of Eights
+4748	 Pair of Eights
+4749	 Pair of Eights
+4750	 Pair of Eights
+4751	 Pair of Eights
+4752	 Pair of Eights
+4753	 Pair of Eights
+4754	 Pair of Eights
+4755	 Pair of Eights
+4756	 Pair of Eights
+4757	 Pair of Eights
+4758	 Pair of Eights
+4759	 Pair of Eights
+4760	 Pair of Eights
+4761	 Pair of Eights
+4762	 Pair of Eights
+4763	 Pair of Eights
+4764	 Pair of Eights
+4765	 Pair of Eights
+4766	 Pair of Eights
+4767	 Pair of Eights
+4768	 Pair of Eights
+4769	 Pair of Eights
+4770	 Pair of Eights
+4771	 Pair of Eights
+4772	 Pair of Eights
+4773	 Pair of Eights
+4774	 Pair of Eights
+4775	 Pair of Eights
+4776	 Pair of Eights
+4777	 Pair of Eights
+4778	 Pair of Eights
+4779	 Pair of Eights
+4780	 Pair of Eights
+4781	 Pair of Eights
+4782	 Pair of Eights
+4783	 Pair of Eights
+4784	 Pair of Eights
+4785	 Pair of Eights
+4786	 Pair of Eights
+4787	 Pair of Eights
+4788	 Pair of Eights
+4789	 Pair of Eights
+4790	 Pair of Eights
+4791	 Pair of Eights
+4792	 Pair of Eights
+4793	 Pair of Eights
+4794	 Pair of Eights
+4795	 Pair of Eights
+4796	 Pair of Eights
+4797	 Pair of Eights
+4798	 Pair of Eights
+4799	 Pair of Eights
+4800	 Pair of Eights
+4801	 Pair of Eights
+4802	 Pair of Eights
+4803	 Pair of Eights
+4804	 Pair of Eights
+4805	 Pair of Eights
+4806	 Pair of Eights
+4807	 Pair of Eights
+4808	 Pair of Eights
+4809	 Pair of Eights
+4810	 Pair of Eights
+4811	 Pair of Eights
+4812	 Pair of Eights
+4813	 Pair of Eights
+4814	 Pair of Eights
+4815	 Pair of Eights
+4816	 Pair of Eights
+4817	 Pair of Eights
+4818	 Pair of Eights
+4819	 Pair of Eights
+4820	 Pair of Eights
+4821	 Pair of Eights
+4822	 Pair of Eights
+4823	 Pair of Eights
+4824	 Pair of Eights
+4825	 Pair of Eights
+4826	 Pair of Eights
+4827	 Pair of Eights
+4828	 Pair of Eights
+4829	 Pair of Eights
+4830	 Pair of Eights
+4831	 Pair of Eights
+4832	 Pair of Eights
+4833	 Pair of Eights
+4834	 Pair of Eights
+4835	 Pair of Eights
+4836	 Pair of Eights
+4837	 Pair of Eights
+4838	 Pair of Eights
+4839	 Pair of Eights
+4840	 Pair of Eights
+4841	 Pair of Eights
+4842	 Pair of Eights
+4843	 Pair of Eights
+4844	 Pair of Eights
+4845	 Pair of Eights
+4846	 Pair of Eights
+4847	 Pair of Eights
+4848	 Pair of Eights
+4849	 Pair of Eights
+4850	 Pair of Eights
+4851	 Pair of Eights
+4852	 Pair of Eights
+4853	 Pair of Eights
+4854	 Pair of Eights
+4855	 Pair of Eights
+4856	 Pair of Eights
+4857	 Pair of Eights
+4858	 Pair of Eights
+4859	 Pair of Eights
+4860	 Pair of Eights
+4861	 Pair of Eights
+4862	 Pair of Eights
+4863	 Pair of Eights
+4864	 Pair of Eights
+4865	 Pair of Eights
+4866	 Pair of Sevens
+4867	 Pair of Sevens
+4868	 Pair of Sevens
+4869	 Pair of Sevens
+4870	 Pair of Sevens
+4871	 Pair of Sevens
+4872	 Pair of Sevens
+4873	 Pair of Sevens
+4874	 Pair of Sevens
+4875	 Pair of Sevens
+4876	 Pair of Sevens
+4877	 Pair of Sevens
+4878	 Pair of Sevens
+4879	 Pair of Sevens
+4880	 Pair of Sevens
+4881	 Pair of Sevens
+4882	 Pair of Sevens
+4883	 Pair of Sevens
+4884	 Pair of Sevens
+4885	 Pair of Sevens
+4886	 Pair of Sevens
+4887	 Pair of Sevens
+4888	 Pair of Sevens
+4889	 Pair of Sevens
+4890	 Pair of Sevens
+4891	 Pair of Sevens
+4892	 Pair of Sevens
+4893	 Pair of Sevens
+4894	 Pair of Sevens
+4895	 Pair of Sevens
+4896	 Pair of Sevens
+4897	 Pair of Sevens
+4898	 Pair of Sevens
+4899	 Pair of Sevens
+4900	 Pair of Sevens
+4901	 Pair of Sevens
+4902	 Pair of Sevens
+4903	 Pair of Sevens
+4904	 Pair of Sevens
+4905	 Pair of Sevens
+4906	 Pair of Sevens
+4907	 Pair of Sevens
+4908	 Pair of Sevens
+4909	 Pair of Sevens
+4910	 Pair of Sevens
+4911	 Pair of Sevens
+4912	 Pair of Sevens
+4913	 Pair of Sevens
+4914	 Pair of Sevens
+4915	 Pair of Sevens
+4916	 Pair of Sevens
+4917	 Pair of Sevens
+4918	 Pair of Sevens
+4919	 Pair of Sevens
+4920	 Pair of Sevens
+4921	 Pair of Sevens
+4922	 Pair of Sevens
+4923	 Pair of Sevens
+4924	 Pair of Sevens
+4925	 Pair of Sevens
+4926	 Pair of Sevens
+4927	 Pair of Sevens
+4928	 Pair of Sevens
+4929	 Pair of Sevens
+4930	 Pair of Sevens
+4931	 Pair of Sevens
+4932	 Pair of Sevens
+4933	 Pair of Sevens
+4934	 Pair of Sevens
+4935	 Pair of Sevens
+4936	 Pair of Sevens
+4937	 Pair of Sevens
+4938	 Pair of Sevens
+4939	 Pair of Sevens
+4940	 Pair of Sevens
+4941	 Pair of Sevens
+4942	 Pair of Sevens
+4943	 Pair of Sevens
+4944	 Pair of Sevens
+4945	 Pair of Sevens
+4946	 Pair of Sevens
+4947	 Pair of Sevens
+4948	 Pair of Sevens
+4949	 Pair of Sevens
+4950	 Pair of Sevens
+4951	 Pair of Sevens
+4952	 Pair of Sevens
+4953	 Pair of Sevens
+4954	 Pair of Sevens
+4955	 Pair of Sevens
+4956	 Pair of Sevens
+4957	 Pair of Sevens
+4958	 Pair of Sevens
+4959	 Pair of Sevens
+4960	 Pair of Sevens
+4961	 Pair of Sevens
+4962	 Pair of Sevens
+4963	 Pair of Sevens
+4964	 Pair of Sevens
+4965	 Pair of Sevens
+4966	 Pair of Sevens
+4967	 Pair of Sevens
+4968	 Pair of Sevens
+4969	 Pair of Sevens
+4970	 Pair of Sevens
+4971	 Pair of Sevens
+4972	 Pair of Sevens
+4973	 Pair of Sevens
+4974	 Pair of Sevens
+4975	 Pair of Sevens
+4976	 Pair of Sevens
+4977	 Pair of Sevens
+4978	 Pair of Sevens
+4979	 Pair of Sevens
+4980	 Pair of Sevens
+4981	 Pair of Sevens
+4982	 Pair of Sevens
+4983	 Pair of Sevens
+4984	 Pair of Sevens
+4985	 Pair of Sevens
+4986	 Pair of Sevens
+4987	 Pair of Sevens
+4988	 Pair of Sevens
+4989	 Pair of Sevens
+4990	 Pair of Sevens
+4991	 Pair of Sevens
+4992	 Pair of Sevens
+4993	 Pair of Sevens
+4994	 Pair of Sevens
+4995	 Pair of Sevens
+4996	 Pair of Sevens
+4997	 Pair of Sevens
+4998	 Pair of Sevens
+4999	 Pair of Sevens
+5000	 Pair of Sevens
+5001	 Pair of Sevens
+5002	 Pair of Sevens
+5003	 Pair of Sevens
+5004	 Pair of Sevens
+5005	 Pair of Sevens
+5006	 Pair of Sevens
+5007	 Pair of Sevens
+5008	 Pair of Sevens
+5009	 Pair of Sevens
+5010	 Pair of Sevens
+5011	 Pair of Sevens
+5012	 Pair of Sevens
+5013	 Pair of Sevens
+5014	 Pair of Sevens
+5015	 Pair of Sevens
+5016	 Pair of Sevens
+5017	 Pair of Sevens
+5018	 Pair of Sevens
+5019	 Pair of Sevens
+5020	 Pair of Sevens
+5021	 Pair of Sevens
+5022	 Pair of Sevens
+5023	 Pair of Sevens
+5024	 Pair of Sevens
+5025	 Pair of Sevens
+5026	 Pair of Sevens
+5027	 Pair of Sevens
+5028	 Pair of Sevens
+5029	 Pair of Sevens
+5030	 Pair of Sevens
+5031	 Pair of Sevens
+5032	 Pair of Sevens
+5033	 Pair of Sevens
+5034	 Pair of Sevens
+5035	 Pair of Sevens
+5036	 Pair of Sevens
+5037	 Pair of Sevens
+5038	 Pair of Sevens
+5039	 Pair of Sevens
+5040	 Pair of Sevens
+5041	 Pair of Sevens
+5042	 Pair of Sevens
+5043	 Pair of Sevens
+5044	 Pair of Sevens
+5045	 Pair of Sevens
+5046	 Pair of Sevens
+5047	 Pair of Sevens
+5048	 Pair of Sevens
+5049	 Pair of Sevens
+5050	 Pair of Sevens
+5051	 Pair of Sevens
+5052	 Pair of Sevens
+5053	 Pair of Sevens
+5054	 Pair of Sevens
+5055	 Pair of Sevens
+5056	 Pair of Sevens
+5057	 Pair of Sevens
+5058	 Pair of Sevens
+5059	 Pair of Sevens
+5060	 Pair of Sevens
+5061	 Pair of Sevens
+5062	 Pair of Sevens
+5063	 Pair of Sevens
+5064	 Pair of Sevens
+5065	 Pair of Sevens
+5066	 Pair of Sevens
+5067	 Pair of Sevens
+5068	 Pair of Sevens
+5069	 Pair of Sevens
+5070	 Pair of Sevens
+5071	 Pair of Sevens
+5072	 Pair of Sevens
+5073	 Pair of Sevens
+5074	 Pair of Sevens
+5075	 Pair of Sevens
+5076	 Pair of Sevens
+5077	 Pair of Sevens
+5078	 Pair of Sevens
+5079	 Pair of Sevens
+5080	 Pair of Sevens
+5081	 Pair of Sevens
+5082	 Pair of Sevens
+5083	 Pair of Sevens
+5084	 Pair of Sevens
+5085	 Pair of Sevens
+5086	 Pair of Sixes
+5087	 Pair of Sixes
+5088	 Pair of Sixes
+5089	 Pair of Sixes
+5090	 Pair of Sixes
+5091	 Pair of Sixes
+5092	 Pair of Sixes
+5093	 Pair of Sixes
+5094	 Pair of Sixes
+5095	 Pair of Sixes
+5096	 Pair of Sixes
+5097	 Pair of Sixes
+5098	 Pair of Sixes
+5099	 Pair of Sixes
+5100	 Pair of Sixes
+5101	 Pair of Sixes
+5102	 Pair of Sixes
+5103	 Pair of Sixes
+5104	 Pair of Sixes
+5105	 Pair of Sixes
+5106	 Pair of Sixes
+5107	 Pair of Sixes
+5108	 Pair of Sixes
+5109	 Pair of Sixes
+5110	 Pair of Sixes
+5111	 Pair of Sixes
+5112	 Pair of Sixes
+5113	 Pair of Sixes
+5114	 Pair of Sixes
+5115	 Pair of Sixes
+5116	 Pair of Sixes
+5117	 Pair of Sixes
+5118	 Pair of Sixes
+5119	 Pair of Sixes
+5120	 Pair of Sixes
+5121	 Pair of Sixes
+5122	 Pair of Sixes
+5123	 Pair of Sixes
+5124	 Pair of Sixes
+5125	 Pair of Sixes
+5126	 Pair of Sixes
+5127	 Pair of Sixes
+5128	 Pair of Sixes
+5129	 Pair of Sixes
+5130	 Pair of Sixes
+5131	 Pair of Sixes
+5132	 Pair of Sixes
+5133	 Pair of Sixes
+5134	 Pair of Sixes
+5135	 Pair of Sixes
+5136	 Pair of Sixes
+5137	 Pair of Sixes
+5138	 Pair of Sixes
+5139	 Pair of Sixes
+5140	 Pair of Sixes
+5141	 Pair of Sixes
+5142	 Pair of Sixes
+5143	 Pair of Sixes
+5144	 Pair of Sixes
+5145	 Pair of Sixes
+5146	 Pair of Sixes
+5147	 Pair of Sixes
+5148	 Pair of Sixes
+5149	 Pair of Sixes
+5150	 Pair of Sixes
+5151	 Pair of Sixes
+5152	 Pair of Sixes
+5153	 Pair of Sixes
+5154	 Pair of Sixes
+5155	 Pair of Sixes
+5156	 Pair of Sixes
+5157	 Pair of Sixes
+5158	 Pair of Sixes
+5159	 Pair of Sixes
+5160	 Pair of Sixes
+5161	 Pair of Sixes
+5162	 Pair of Sixes
+5163	 Pair of Sixes
+5164	 Pair of Sixes
+5165	 Pair of Sixes
+5166	 Pair of Sixes
+5167	 Pair of Sixes
+5168	 Pair of Sixes
+5169	 Pair of Sixes
+5170	 Pair of Sixes
+5171	 Pair of Sixes
+5172	 Pair of Sixes
+5173	 Pair of Sixes
+5174	 Pair of Sixes
+5175	 Pair of Sixes
+5176	 Pair of Sixes
+5177	 Pair of Sixes
+5178	 Pair of Sixes
+5179	 Pair of Sixes
+5180	 Pair of Sixes
+5181	 Pair of Sixes
+5182	 Pair of Sixes
+5183	 Pair of Sixes
+5184	 Pair of Sixes
+5185	 Pair of Sixes
+5186	 Pair of Sixes
+5187	 Pair of Sixes
+5188	 Pair of Sixes
+5189	 Pair of Sixes
+5190	 Pair of Sixes
+5191	 Pair of Sixes
+5192	 Pair of Sixes
+5193	 Pair of Sixes
+5194	 Pair of Sixes
+5195	 Pair of Sixes
+5196	 Pair of Sixes
+5197	 Pair of Sixes
+5198	 Pair of Sixes
+5199	 Pair of Sixes
+5200	 Pair of Sixes
+5201	 Pair of Sixes
+5202	 Pair of Sixes
+5203	 Pair of Sixes
+5204	 Pair of Sixes
+5205	 Pair of Sixes
+5206	 Pair of Sixes
+5207	 Pair of Sixes
+5208	 Pair of Sixes
+5209	 Pair of Sixes
+5210	 Pair of Sixes
+5211	 Pair of Sixes
+5212	 Pair of Sixes
+5213	 Pair of Sixes
+5214	 Pair of Sixes
+5215	 Pair of Sixes
+5216	 Pair of Sixes
+5217	 Pair of Sixes
+5218	 Pair of Sixes
+5219	 Pair of Sixes
+5220	 Pair of Sixes
+5221	 Pair of Sixes
+5222	 Pair of Sixes
+5223	 Pair of Sixes
+5224	 Pair of Sixes
+5225	 Pair of Sixes
+5226	 Pair of Sixes
+5227	 Pair of Sixes
+5228	 Pair of Sixes
+5229	 Pair of Sixes
+5230	 Pair of Sixes
+5231	 Pair of Sixes
+5232	 Pair of Sixes
+5233	 Pair of Sixes
+5234	 Pair of Sixes
+5235	 Pair of Sixes
+5236	 Pair of Sixes
+5237	 Pair of Sixes
+5238	 Pair of Sixes
+5239	 Pair of Sixes
+5240	 Pair of Sixes
+5241	 Pair of Sixes
+5242	 Pair of Sixes
+5243	 Pair of Sixes
+5244	 Pair of Sixes
+5245	 Pair of Sixes
+5246	 Pair of Sixes
+5247	 Pair of Sixes
+5248	 Pair of Sixes
+5249	 Pair of Sixes
+5250	 Pair of Sixes
+5251	 Pair of Sixes
+5252	 Pair of Sixes
+5253	 Pair of Sixes
+5254	 Pair of Sixes
+5255	 Pair of Sixes
+5256	 Pair of Sixes
+5257	 Pair of Sixes
+5258	 Pair of Sixes
+5259	 Pair of Sixes
+5260	 Pair of Sixes
+5261	 Pair of Sixes
+5262	 Pair of Sixes
+5263	 Pair of Sixes
+5264	 Pair of Sixes
+5265	 Pair of Sixes
+5266	 Pair of Sixes
+5267	 Pair of Sixes
+5268	 Pair of Sixes
+5269	 Pair of Sixes
+5270	 Pair of Sixes
+5271	 Pair of Sixes
+5272	 Pair of Sixes
+5273	 Pair of Sixes
+5274	 Pair of Sixes
+5275	 Pair of Sixes
+5276	 Pair of Sixes
+5277	 Pair of Sixes
+5278	 Pair of Sixes
+5279	 Pair of Sixes
+5280	 Pair of Sixes
+5281	 Pair of Sixes
+5282	 Pair of Sixes
+5283	 Pair of Sixes
+5284	 Pair of Sixes
+5285	 Pair of Sixes
+5286	 Pair of Sixes
+5287	 Pair of Sixes
+5288	 Pair of Sixes
+5289	 Pair of Sixes
+5290	 Pair of Sixes
+5291	 Pair of Sixes
+5292	 Pair of Sixes
+5293	 Pair of Sixes
+5294	 Pair of Sixes
+5295	 Pair of Sixes
+5296	 Pair of Sixes
+5297	 Pair of Sixes
+5298	 Pair of Sixes
+5299	 Pair of Sixes
+5300	 Pair of Sixes
+5301	 Pair of Sixes
+5302	 Pair of Sixes
+5303	 Pair of Sixes
+5304	 Pair of Sixes
+5305	 Pair of Sixes
+5306	 Pair of Fives
+5307	 Pair of Fives
+5308	 Pair of Fives
+5309	 Pair of Fives
+5310	 Pair of Fives
+5311	 Pair of Fives
+5312	 Pair of Fives
+5313	 Pair of Fives
+5314	 Pair of Fives
+5315	 Pair of Fives
+5316	 Pair of Fives
+5317	 Pair of Fives
+5318	 Pair of Fives
+5319	 Pair of Fives
+5320	 Pair of Fives
+5321	 Pair of Fives
+5322	 Pair of Fives
+5323	 Pair of Fives
+5324	 Pair of Fives
+5325	 Pair of Fives
+5326	 Pair of Fives
+5327	 Pair of Fives
+5328	 Pair of Fives
+5329	 Pair of Fives
+5330	 Pair of Fives
+5331	 Pair of Fives
+5332	 Pair of Fives
+5333	 Pair of Fives
+5334	 Pair of Fives
+5335	 Pair of Fives
+5336	 Pair of Fives
+5337	 Pair of Fives
+5338	 Pair of Fives
+5339	 Pair of Fives
+5340	 Pair of Fives
+5341	 Pair of Fives
+5342	 Pair of Fives
+5343	 Pair of Fives
+5344	 Pair of Fives
+5345	 Pair of Fives
+5346	 Pair of Fives
+5347	 Pair of Fives
+5348	 Pair of Fives
+5349	 Pair of Fives
+5350	 Pair of Fives
+5351	 Pair of Fives
+5352	 Pair of Fives
+5353	 Pair of Fives
+5354	 Pair of Fives
+5355	 Pair of Fives
+5356	 Pair of Fives
+5357	 Pair of Fives
+5358	 Pair of Fives
+5359	 Pair of Fives
+5360	 Pair of Fives
+5361	 Pair of Fives
+5362	 Pair of Fives
+5363	 Pair of Fives
+5364	 Pair of Fives
+5365	 Pair of Fives
+5366	 Pair of Fives
+5367	 Pair of Fives
+5368	 Pair of Fives
+5369	 Pair of Fives
+5370	 Pair of Fives
+5371	 Pair of Fives
+5372	 Pair of Fives
+5373	 Pair of Fives
+5374	 Pair of Fives
+5375	 Pair of Fives
+5376	 Pair of Fives
+5377	 Pair of Fives
+5378	 Pair of Fives
+5379	 Pair of Fives
+5380	 Pair of Fives
+5381	 Pair of Fives
+5382	 Pair of Fives
+5383	 Pair of Fives
+5384	 Pair of Fives
+5385	 Pair of Fives
+5386	 Pair of Fives
+5387	 Pair of Fives
+5388	 Pair of Fives
+5389	 Pair of Fives
+5390	 Pair of Fives
+5391	 Pair of Fives
+5392	 Pair of Fives
+5393	 Pair of Fives
+5394	 Pair of Fives
+5395	 Pair of Fives
+5396	 Pair of Fives
+5397	 Pair of Fives
+5398	 Pair of Fives
+5399	 Pair of Fives
+5400	 Pair of Fives
+5401	 Pair of Fives
+5402	 Pair of Fives
+5403	 Pair of Fives
+5404	 Pair of Fives
+5405	 Pair of Fives
+5406	 Pair of Fives
+5407	 Pair of Fives
+5408	 Pair of Fives
+5409	 Pair of Fives
+5410	 Pair of Fives
+5411	 Pair of Fives
+5412	 Pair of Fives
+5413	 Pair of Fives
+5414	 Pair of Fives
+5415	 Pair of Fives
+5416	 Pair of Fives
+5417	 Pair of Fives
+5418	 Pair of Fives
+5419	 Pair of Fives
+5420	 Pair of Fives
+5421	 Pair of Fives
+5422	 Pair of Fives
+5423	 Pair of Fives
+5424	 Pair of Fives
+5425	 Pair of Fives
+5426	 Pair of Fives
+5427	 Pair of Fives
+5428	 Pair of Fives
+5429	 Pair of Fives
+5430	 Pair of Fives
+5431	 Pair of Fives
+5432	 Pair of Fives
+5433	 Pair of Fives
+5434	 Pair of Fives
+5435	 Pair of Fives
+5436	 Pair of Fives
+5437	 Pair of Fives
+5438	 Pair of Fives
+5439	 Pair of Fives
+5440	 Pair of Fives
+5441	 Pair of Fives
+5442	 Pair of Fives
+5443	 Pair of Fives
+5444	 Pair of Fives
+5445	 Pair of Fives
+5446	 Pair of Fives
+5447	 Pair of Fives
+5448	 Pair of Fives
+5449	 Pair of Fives
+5450	 Pair of Fives
+5451	 Pair of Fives
+5452	 Pair of Fives
+5453	 Pair of Fives
+5454	 Pair of Fives
+5455	 Pair of Fives
+5456	 Pair of Fives
+5457	 Pair of Fives
+5458	 Pair of Fives
+5459	 Pair of Fives
+5460	 Pair of Fives
+5461	 Pair of Fives
+5462	 Pair of Fives
+5463	 Pair of Fives
+5464	 Pair of Fives
+5465	 Pair of Fives
+5466	 Pair of Fives
+5467	 Pair of Fives
+5468	 Pair of Fives
+5469	 Pair of Fives
+5470	 Pair of Fives
+5471	 Pair of Fives
+5472	 Pair of Fives
+5473	 Pair of Fives
+5474	 Pair of Fives
+5475	 Pair of Fives
+5476	 Pair of Fives
+5477	 Pair of Fives
+5478	 Pair of Fives
+5479	 Pair of Fives
+5480	 Pair of Fives
+5481	 Pair of Fives
+5482	 Pair of Fives
+5483	 Pair of Fives
+5484	 Pair of Fives
+5485	 Pair of Fives
+5486	 Pair of Fives
+5487	 Pair of Fives
+5488	 Pair of Fives
+5489	 Pair of Fives
+5490	 Pair of Fives
+5491	 Pair of Fives
+5492	 Pair of Fives
+5493	 Pair of Fives
+5494	 Pair of Fives
+5495	 Pair of Fives
+5496	 Pair of Fives
+5497	 Pair of Fives
+5498	 Pair of Fives
+5499	 Pair of Fives
+5500	 Pair of Fives
+5501	 Pair of Fives
+5502	 Pair of Fives
+5503	 Pair of Fives
+5504	 Pair of Fives
+5505	 Pair of Fives
+5506	 Pair of Fives
+5507	 Pair of Fives
+5508	 Pair of Fives
+5509	 Pair of Fives
+5510	 Pair of Fives
+5511	 Pair of Fives
+5512	 Pair of Fives
+5513	 Pair of Fives
+5514	 Pair of Fives
+5515	 Pair of Fives
+5516	 Pair of Fives
+5517	 Pair of Fives
+5518	 Pair of Fives
+5519	 Pair of Fives
+5520	 Pair of Fives
+5521	 Pair of Fives
+5522	 Pair of Fives
+5523	 Pair of Fives
+5524	 Pair of Fives
+5525	 Pair of Fives
+5526	 Pair of Fours
+5527	 Pair of Fours
+5528	 Pair of Fours
+5529	 Pair of Fours
+5530	 Pair of Fours
+5531	 Pair of Fours
+5532	 Pair of Fours
+5533	 Pair of Fours
+5534	 Pair of Fours
+5535	 Pair of Fours
+5536	 Pair of Fours
+5537	 Pair of Fours
+5538	 Pair of Fours
+5539	 Pair of Fours
+5540	 Pair of Fours
+5541	 Pair of Fours
+5542	 Pair of Fours
+5543	 Pair of Fours
+5544	 Pair of Fours
+5545	 Pair of Fours
+5546	 Pair of Fours
+5547	 Pair of Fours
+5548	 Pair of Fours
+5549	 Pair of Fours
+5550	 Pair of Fours
+5551	 Pair of Fours
+5552	 Pair of Fours
+5553	 Pair of Fours
+5554	 Pair of Fours
+5555	 Pair of Fours
+5556	 Pair of Fours
+5557	 Pair of Fours
+5558	 Pair of Fours
+5559	 Pair of Fours
+5560	 Pair of Fours
+5561	 Pair of Fours
+5562	 Pair of Fours
+5563	 Pair of Fours
+5564	 Pair of Fours
+5565	 Pair of Fours
+5566	 Pair of Fours
+5567	 Pair of Fours
+5568	 Pair of Fours
+5569	 Pair of Fours
+5570	 Pair of Fours
+5571	 Pair of Fours
+5572	 Pair of Fours
+5573	 Pair of Fours
+5574	 Pair of Fours
+5575	 Pair of Fours
+5576	 Pair of Fours
+5577	 Pair of Fours
+5578	 Pair of Fours
+5579	 Pair of Fours
+5580	 Pair of Fours
+5581	 Pair of Fours
+5582	 Pair of Fours
+5583	 Pair of Fours
+5584	 Pair of Fours
+5585	 Pair of Fours
+5586	 Pair of Fours
+5587	 Pair of Fours
+5588	 Pair of Fours
+5589	 Pair of Fours
+5590	 Pair of Fours
+5591	 Pair of Fours
+5592	 Pair of Fours
+5593	 Pair of Fours
+5594	 Pair of Fours
+5595	 Pair of Fours
+5596	 Pair of Fours
+5597	 Pair of Fours
+5598	 Pair of Fours
+5599	 Pair of Fours
+5600	 Pair of Fours
+5601	 Pair of Fours
+5602	 Pair of Fours
+5603	 Pair of Fours
+5604	 Pair of Fours
+5605	 Pair of Fours
+5606	 Pair of Fours
+5607	 Pair of Fours
+5608	 Pair of Fours
+5609	 Pair of Fours
+5610	 Pair of Fours
+5611	 Pair of Fours
+5612	 Pair of Fours
+5613	 Pair of Fours
+5614	 Pair of Fours
+5615	 Pair of Fours
+5616	 Pair of Fours
+5617	 Pair of Fours
+5618	 Pair of Fours
+5619	 Pair of Fours
+5620	 Pair of Fours
+5621	 Pair of Fours
+5622	 Pair of Fours
+5623	 Pair of Fours
+5624	 Pair of Fours
+5625	 Pair of Fours
+5626	 Pair of Fours
+5627	 Pair of Fours
+5628	 Pair of Fours
+5629	 Pair of Fours
+5630	 Pair of Fours
+5631	 Pair of Fours
+5632	 Pair of Fours
+5633	 Pair of Fours
+5634	 Pair of Fours
+5635	 Pair of Fours
+5636	 Pair of Fours
+5637	 Pair of Fours
+5638	 Pair of Fours
+5639	 Pair of Fours
+5640	 Pair of Fours
+5641	 Pair of Fours
+5642	 Pair of Fours
+5643	 Pair of Fours
+5644	 Pair of Fours
+5645	 Pair of Fours
+5646	 Pair of Fours
+5647	 Pair of Fours
+5648	 Pair of Fours
+5649	 Pair of Fours
+5650	 Pair of Fours
+5651	 Pair of Fours
+5652	 Pair of Fours
+5653	 Pair of Fours
+5654	 Pair of Fours
+5655	 Pair of Fours
+5656	 Pair of Fours
+5657	 Pair of Fours
+5658	 Pair of Fours
+5659	 Pair of Fours
+5660	 Pair of Fours
+5661	 Pair of Fours
+5662	 Pair of Fours
+5663	 Pair of Fours
+5664	 Pair of Fours
+5665	 Pair of Fours
+5666	 Pair of Fours
+5667	 Pair of Fours
+5668	 Pair of Fours
+5669	 Pair of Fours
+5670	 Pair of Fours
+5671	 Pair of Fours
+5672	 Pair of Fours
+5673	 Pair of Fours
+5674	 Pair of Fours
+5675	 Pair of Fours
+5676	 Pair of Fours
+5677	 Pair of Fours
+5678	 Pair of Fours
+5679	 Pair of Fours
+5680	 Pair of Fours
+5681	 Pair of Fours
+5682	 Pair of Fours
+5683	 Pair of Fours
+5684	 Pair of Fours
+5685	 Pair of Fours
+5686	 Pair of Fours
+5687	 Pair of Fours
+5688	 Pair of Fours
+5689	 Pair of Fours
+5690	 Pair of Fours
+5691	 Pair of Fours
+5692	 Pair of Fours
+5693	 Pair of Fours
+5694	 Pair of Fours
+5695	 Pair of Fours
+5696	 Pair of Fours
+5697	 Pair of Fours
+5698	 Pair of Fours
+5699	 Pair of Fours
+5700	 Pair of Fours
+5701	 Pair of Fours
+5702	 Pair of Fours
+5703	 Pair of Fours
+5704	 Pair of Fours
+5705	 Pair of Fours
+5706	 Pair of Fours
+5707	 Pair of Fours
+5708	 Pair of Fours
+5709	 Pair of Fours
+5710	 Pair of Fours
+5711	 Pair of Fours
+5712	 Pair of Fours
+5713	 Pair of Fours
+5714	 Pair of Fours
+5715	 Pair of Fours
+5716	 Pair of Fours
+5717	 Pair of Fours
+5718	 Pair of Fours
+5719	 Pair of Fours
+5720	 Pair of Fours
+5721	 Pair of Fours
+5722	 Pair of Fours
+5723	 Pair of Fours
+5724	 Pair of Fours
+5725	 Pair of Fours
+5726	 Pair of Fours
+5727	 Pair of Fours
+5728	 Pair of Fours
+5729	 Pair of Fours
+5730	 Pair of Fours
+5731	 Pair of Fours
+5732	 Pair of Fours
+5733	 Pair of Fours
+5734	 Pair of Fours
+5735	 Pair of Fours
+5736	 Pair of Fours
+5737	 Pair of Fours
+5738	 Pair of Fours
+5739	 Pair of Fours
+5740	 Pair of Fours
+5741	 Pair of Fours
+5742	 Pair of Fours
+5743	 Pair of Fours
+5744	 Pair of Fours
+5745	 Pair of Fours
+5746	 Pair of Threes
+5747	 Pair of Threes
+5748	 Pair of Threes
+5749	 Pair of Threes
+5750	 Pair of Threes
+5751	 Pair of Threes
+5752	 Pair of Threes
+5753	 Pair of Threes
+5754	 Pair of Threes
+5755	 Pair of Threes
+5756	 Pair of Threes
+5757	 Pair of Threes
+5758	 Pair of Threes
+5759	 Pair of Threes
+5760	 Pair of Threes
+5761	 Pair of Threes
+5762	 Pair of Threes
+5763	 Pair of Threes
+5764	 Pair of Threes
+5765	 Pair of Threes
+5766	 Pair of Threes
+5767	 Pair of Threes
+5768	 Pair of Threes
+5769	 Pair of Threes
+5770	 Pair of Threes
+5771	 Pair of Threes
+5772	 Pair of Threes
+5773	 Pair of Threes
+5774	 Pair of Threes
+5775	 Pair of Threes
+5776	 Pair of Threes
+5777	 Pair of Threes
+5778	 Pair of Threes
+5779	 Pair of Threes
+5780	 Pair of Threes
+5781	 Pair of Threes
+5782	 Pair of Threes
+5783	 Pair of Threes
+5784	 Pair of Threes
+5785	 Pair of Threes
+5786	 Pair of Threes
+5787	 Pair of Threes
+5788	 Pair of Threes
+5789	 Pair of Threes
+5790	 Pair of Threes
+5791	 Pair of Threes
+5792	 Pair of Threes
+5793	 Pair of Threes
+5794	 Pair of Threes
+5795	 Pair of Threes
+5796	 Pair of Threes
+5797	 Pair of Threes
+5798	 Pair of Threes
+5799	 Pair of Threes
+5800	 Pair of Threes
+5801	 Pair of Threes
+5802	 Pair of Threes
+5803	 Pair of Threes
+5804	 Pair of Threes
+5805	 Pair of Threes
+5806	 Pair of Threes
+5807	 Pair of Threes
+5808	 Pair of Threes
+5809	 Pair of Threes
+5810	 Pair of Threes
+5811	 Pair of Threes
+5812	 Pair of Threes
+5813	 Pair of Threes
+5814	 Pair of Threes
+5815	 Pair of Threes
+5816	 Pair of Threes
+5817	 Pair of Threes
+5818	 Pair of Threes
+5819	 Pair of Threes
+5820	 Pair of Threes
+5821	 Pair of Threes
+5822	 Pair of Threes
+5823	 Pair of Threes
+5824	 Pair of Threes
+5825	 Pair of Threes
+5826	 Pair of Threes
+5827	 Pair of Threes
+5828	 Pair of Threes
+5829	 Pair of Threes
+5830	 Pair of Threes
+5831	 Pair of Threes
+5832	 Pair of Threes
+5833	 Pair of Threes
+5834	 Pair of Threes
+5835	 Pair of Threes
+5836	 Pair of Threes
+5837	 Pair of Threes
+5838	 Pair of Threes
+5839	 Pair of Threes
+5840	 Pair of Threes
+5841	 Pair of Threes
+5842	 Pair of Threes
+5843	 Pair of Threes
+5844	 Pair of Threes
+5845	 Pair of Threes
+5846	 Pair of Threes
+5847	 Pair of Threes
+5848	 Pair of Threes
+5849	 Pair of Threes
+5850	 Pair of Threes
+5851	 Pair of Threes
+5852	 Pair of Threes
+5853	 Pair of Threes
+5854	 Pair of Threes
+5855	 Pair of Threes
+5856	 Pair of Threes
+5857	 Pair of Threes
+5858	 Pair of Threes
+5859	 Pair of Threes
+5860	 Pair of Threes
+5861	 Pair of Threes
+5862	 Pair of Threes
+5863	 Pair of Threes
+5864	 Pair of Threes
+5865	 Pair of Threes
+5866	 Pair of Threes
+5867	 Pair of Threes
+5868	 Pair of Threes
+5869	 Pair of Threes
+5870	 Pair of Threes
+5871	 Pair of Threes
+5872	 Pair of Threes
+5873	 Pair of Threes
+5874	 Pair of Threes
+5875	 Pair of Threes
+5876	 Pair of Threes
+5877	 Pair of Threes
+5878	 Pair of Threes
+5879	 Pair of Threes
+5880	 Pair of Threes
+5881	 Pair of Threes
+5882	 Pair of Threes
+5883	 Pair of Threes
+5884	 Pair of Threes
+5885	 Pair of Threes
+5886	 Pair of Threes
+5887	 Pair of Threes
+5888	 Pair of Threes
+5889	 Pair of Threes
+5890	 Pair of Threes
+5891	 Pair of Threes
+5892	 Pair of Threes
+5893	 Pair of Threes
+5894	 Pair of Threes
+5895	 Pair of Threes
+5896	 Pair of Threes
+5897	 Pair of Threes
+5898	 Pair of Threes
+5899	 Pair of Threes
+5900	 Pair of Threes
+5901	 Pair of Threes
+5902	 Pair of Threes
+5903	 Pair of Threes
+5904	 Pair of Threes
+5905	 Pair of Threes
+5906	 Pair of Threes
+5907	 Pair of Threes
+5908	 Pair of Threes
+5909	 Pair of Threes
+5910	 Pair of Threes
+5911	 Pair of Threes
+5912	 Pair of Threes
+5913	 Pair of Threes
+5914	 Pair of Threes
+5915	 Pair of Threes
+5916	 Pair of Threes
+5917	 Pair of Threes
+5918	 Pair of Threes
+5919	 Pair of Threes
+5920	 Pair of Threes
+5921	 Pair of Threes
+5922	 Pair of Threes
+5923	 Pair of Threes
+5924	 Pair of Threes
+5925	 Pair of Threes
+5926	 Pair of Threes
+5927	 Pair of Threes
+5928	 Pair of Threes
+5929	 Pair of Threes
+5930	 Pair of Threes
+5931	 Pair of Threes
+5932	 Pair of Threes
+5933	 Pair of Threes
+5934	 Pair of Threes
+5935	 Pair of Threes
+5936	 Pair of Threes
+5937	 Pair of Threes
+5938	 Pair of Threes
+5939	 Pair of Threes
+5940	 Pair of Threes
+5941	 Pair of Threes
+5942	 Pair of Threes
+5943	 Pair of Threes
+5944	 Pair of Threes
+5945	 Pair of Threes
+5946	 Pair of Threes
+5947	 Pair of Threes
+5948	 Pair of Threes
+5949	 Pair of Threes
+5950	 Pair of Threes
+5951	 Pair of Threes
+5952	 Pair of Threes
+5953	 Pair of Threes
+5954	 Pair of Threes
+5955	 Pair of Threes
+5956	 Pair of Threes
+5957	 Pair of Threes
+5958	 Pair of Threes
+5959	 Pair of Threes
+5960	 Pair of Threes
+5961	 Pair of Threes
+5962	 Pair of Threes
+5963	 Pair of Threes
+5964	 Pair of Threes
+5965	 Pair of Threes
+5966	 Pair of Twos
+5967	 Pair of Twos
+5968	 Pair of Twos
+5969	 Pair of Twos
+5970	 Pair of Twos
+5971	 Pair of Twos
+5972	 Pair of Twos
+5973	 Pair of Twos
+5974	 Pair of Twos
+5975	 Pair of Twos
+5976	 Pair of Twos
+5977	 Pair of Twos
+5978	 Pair of Twos
+5979	 Pair of Twos
+5980	 Pair of Twos
+5981	 Pair of Twos
+5982	 Pair of Twos
+5983	 Pair of Twos
+5984	 Pair of Twos
+5985	 Pair of Twos
+5986	 Pair of Twos
+5987	 Pair of Twos
+5988	 Pair of Twos
+5989	 Pair of Twos
+5990	 Pair of Twos
+5991	 Pair of Twos
+5992	 Pair of Twos
+5993	 Pair of Twos
+5994	 Pair of Twos
+5995	 Pair of Twos
+5996	 Pair of Twos
+5997	 Pair of Twos
+5998	 Pair of Twos
+5999	 Pair of Twos
+6000	 Pair of Twos
+6001	 Pair of Twos
+6002	 Pair of Twos
+6003	 Pair of Twos
+6004	 Pair of Twos
+6005	 Pair of Twos
+6006	 Pair of Twos
+6007	 Pair of Twos
+6008	 Pair of Twos
+6009	 Pair of Twos
+6010	 Pair of Twos
+6011	 Pair of Twos
+6012	 Pair of Twos
+6013	 Pair of Twos
+6014	 Pair of Twos
+6015	 Pair of Twos
+6016	 Pair of Twos
+6017	 Pair of Twos
+6018	 Pair of Twos
+6019	 Pair of Twos
+6020	 Pair of Twos
+6021	 Pair of Twos
+6022	 Pair of Twos
+6023	 Pair of Twos
+6024	 Pair of Twos
+6025	 Pair of Twos
+6026	 Pair of Twos
+6027	 Pair of Twos
+6028	 Pair of Twos
+6029	 Pair of Twos
+6030	 Pair of Twos
+6031	 Pair of Twos
+6032	 Pair of Twos
+6033	 Pair of Twos
+6034	 Pair of Twos
+6035	 Pair of Twos
+6036	 Pair of Twos
+6037	 Pair of Twos
+6038	 Pair of Twos
+6039	 Pair of Twos
+6040	 Pair of Twos
+6041	 Pair of Twos
+6042	 Pair of Twos
+6043	 Pair of Twos
+6044	 Pair of Twos
+6045	 Pair of Twos
+6046	 Pair of Twos
+6047	 Pair of Twos
+6048	 Pair of Twos
+6049	 Pair of Twos
+6050	 Pair of Twos
+6051	 Pair of Twos
+6052	 Pair of Twos
+6053	 Pair of Twos
+6054	 Pair of Twos
+6055	 Pair of Twos
+6056	 Pair of Twos
+6057	 Pair of Twos
+6058	 Pair of Twos
+6059	 Pair of Twos
+6060	 Pair of Twos
+6061	 Pair of Twos
+6062	 Pair of Twos
+6063	 Pair of Twos
+6064	 Pair of Twos
+6065	 Pair of Twos
+6066	 Pair of Twos
+6067	 Pair of Twos
+6068	 Pair of Twos
+6069	 Pair of Twos
+6070	 Pair of Twos
+6071	 Pair of Twos
+6072	 Pair of Twos
+6073	 Pair of Twos
+6074	 Pair of Twos
+6075	 Pair of Twos
+6076	 Pair of Twos
+6077	 Pair of Twos
+6078	 Pair of Twos
+6079	 Pair of Twos
+6080	 Pair of Twos
+6081	 Pair of Twos
+6082	 Pair of Twos
+6083	 Pair of Twos
+6084	 Pair of Twos
+6085	 Pair of Twos
+6086	 Pair of Twos
+6087	 Pair of Twos
+6088	 Pair of Twos
+6089	 Pair of Twos
+6090	 Pair of Twos
+6091	 Pair of Twos
+6092	 Pair of Twos
+6093	 Pair of Twos
+6094	 Pair of Twos
+6095	 Pair of Twos
+6096	 Pair of Twos
+6097	 Pair of Twos
+6098	 Pair of Twos
+6099	 Pair of Twos
+6100	 Pair of Twos
+6101	 Pair of Twos
+6102	 Pair of Twos
+6103	 Pair of Twos
+6104	 Pair of Twos
+6105	 Pair of Twos
+6106	 Pair of Twos
+6107	 Pair of Twos
+6108	 Pair of Twos
+6109	 Pair of Twos
+6110	 Pair of Twos
+6111	 Pair of Twos
+6112	 Pair of Twos
+6113	 Pair of Twos
+6114	 Pair of Twos
+6115	 Pair of Twos
+6116	 Pair of Twos
+6117	 Pair of Twos
+6118	 Pair of Twos
+6119	 Pair of Twos
+6120	 Pair of Twos
+6121	 Pair of Twos
+6122	 Pair of Twos
+6123	 Pair of Twos
+6124	 Pair of Twos
+6125	 Pair of Twos
+6126	 Pair of Twos
+6127	 Pair of Twos
+6128	 Pair of Twos
+6129	 Pair of Twos
+6130	 Pair of Twos
+6131	 Pair of Twos
+6132	 Pair of Twos
+6133	 Pair of Twos
+6134	 Pair of Twos
+6135	 Pair of Twos
+6136	 Pair of Twos
+6137	 Pair of Twos
+6138	 Pair of Twos
+6139	 Pair of Twos
+6140	 Pair of Twos
+6141	 Pair of Twos
+6142	 Pair of Twos
+6143	 Pair of Twos
+6144	 Pair of Twos
+6145	 Pair of Twos
+6146	 Pair of Twos
+6147	 Pair of Twos
+6148	 Pair of Twos
+6149	 Pair of Twos
+6150	 Pair of Twos
+6151	 Pair of Twos
+6152	 Pair of Twos
+6153	 Pair of Twos
+6154	 Pair of Twos
+6155	 Pair of Twos
+6156	 Pair of Twos
+6157	 Pair of Twos
+6158	 Pair of Twos
+6159	 Pair of Twos
+6160	 Pair of Twos
+6161	 Pair of Twos
+6162	 Pair of Twos
+6163	 Pair of Twos
+6164	 Pair of Twos
+6165	 Pair of Twos
+6166	 Pair of Twos
+6167	 Pair of Twos
+6168	 Pair of Twos
+6169	 Pair of Twos
+6170	 Pair of Twos
+6171	 Pair of Twos
+6172	 Pair of Twos
+6173	 Pair of Twos
+6174	 Pair of Twos
+6175	 Pair of Twos
+6176	 Pair of Twos
+6177	 Pair of Twos
+6178	 Pair of Twos
+6179	 Pair of Twos
+6180	 Pair of Twos
+6181	 Pair of Twos
+6182	 Pair of Twos
+6183	 Pair of Twos
+6184	 Pair of Twos
+6185	 Pair of Twos
+6186	 Ace-High
+6187	 Ace-High
+6188	 Ace-High
+6189	 Ace-High
+6190	 Ace-High
+6191	 Ace-High
+6192	 Ace-High
+6193	 Ace-High
+6194	 Ace-High
+6195	 Ace-High
+6196	 Ace-High
+6197	 Ace-High
+6198	 Ace-High
+6199	 Ace-High
+6200	 Ace-High
+6201	 Ace-High
+6202	 Ace-High
+6203	 Ace-High
+6204	 Ace-High
+6205	 Ace-High
+6206	 Ace-High
+6207	 Ace-High
+6208	 Ace-High
+6209	 Ace-High
+6210	 Ace-High
+6211	 Ace-High
+6212	 Ace-High
+6213	 Ace-High
+6214	 Ace-High
+6215	 Ace-High
+6216	 Ace-High
+6217	 Ace-High
+6218	 Ace-High
+6219	 Ace-High
+6220	 Ace-High
+6221	 Ace-High
+6222	 Ace-High
+6223	 Ace-High
+6224	 Ace-High
+6225	 Ace-High
+6226	 Ace-High
+6227	 Ace-High
+6228	 Ace-High
+6229	 Ace-High
+6230	 Ace-High
+6231	 Ace-High
+6232	 Ace-High
+6233	 Ace-High
+6234	 Ace-High
+6235	 Ace-High
+6236	 Ace-High
+6237	 Ace-High
+6238	 Ace-High
+6239	 Ace-High
+6240	 Ace-High
+6241	 Ace-High
+6242	 Ace-High
+6243	 Ace-High
+6244	 Ace-High
+6245	 Ace-High
+6246	 Ace-High
+6247	 Ace-High
+6248	 Ace-High
+6249	 Ace-High
+6250	 Ace-High
+6251	 Ace-High
+6252	 Ace-High
+6253	 Ace-High
+6254	 Ace-High
+6255	 Ace-High
+6256	 Ace-High
+6257	 Ace-High
+6258	 Ace-High
+6259	 Ace-High
+6260	 Ace-High
+6261	 Ace-High
+6262	 Ace-High
+6263	 Ace-High
+6264	 Ace-High
+6265	 Ace-High
+6266	 Ace-High
+6267	 Ace-High
+6268	 Ace-High
+6269	 Ace-High
+6270	 Ace-High
+6271	 Ace-High
+6272	 Ace-High
+6273	 Ace-High
+6274	 Ace-High
+6275	 Ace-High
+6276	 Ace-High
+6277	 Ace-High
+6278	 Ace-High
+6279	 Ace-High
+6280	 Ace-High
+6281	 Ace-High
+6282	 Ace-High
+6283	 Ace-High
+6284	 Ace-High
+6285	 Ace-High
+6286	 Ace-High
+6287	 Ace-High
+6288	 Ace-High
+6289	 Ace-High
+6290	 Ace-High
+6291	 Ace-High
+6292	 Ace-High
+6293	 Ace-High
+6294	 Ace-High
+6295	 Ace-High
+6296	 Ace-High
+6297	 Ace-High
+6298	 Ace-High
+6299	 Ace-High
+6300	 Ace-High
+6301	 Ace-High
+6302	 Ace-High
+6303	 Ace-High
+6304	 Ace-High
+6305	 Ace-High
+6306	 Ace-High
+6307	 Ace-High
+6308	 Ace-High
+6309	 Ace-High
+6310	 Ace-High
+6311	 Ace-High
+6312	 Ace-High
+6313	 Ace-High
+6314	 Ace-High
+6315	 Ace-High
+6316	 Ace-High
+6317	 Ace-High
+6318	 Ace-High
+6319	 Ace-High
+6320	 Ace-High
+6321	 Ace-High
+6322	 Ace-High
+6323	 Ace-High
+6324	 Ace-High
+6325	 Ace-High
+6326	 Ace-High
+6327	 Ace-High
+6328	 Ace-High
+6329	 Ace-High
+6330	 Ace-High
+6331	 Ace-High
+6332	 Ace-High
+6333	 Ace-High
+6334	 Ace-High
+6335	 Ace-High
+6336	 Ace-High
+6337	 Ace-High
+6338	 Ace-High
+6339	 Ace-High
+6340	 Ace-High
+6341	 Ace-High
+6342	 Ace-High
+6343	 Ace-High
+6344	 Ace-High
+6345	 Ace-High
+6346	 Ace-High
+6347	 Ace-High
+6348	 Ace-High
+6349	 Ace-High
+6350	 Ace-High
+6351	 Ace-High
+6352	 Ace-High
+6353	 Ace-High
+6354	 Ace-High
+6355	 Ace-High
+6356	 Ace-High
+6357	 Ace-High
+6358	 Ace-High
+6359	 Ace-High
+6360	 Ace-High
+6361	 Ace-High
+6362	 Ace-High
+6363	 Ace-High
+6364	 Ace-High
+6365	 Ace-High
+6366	 Ace-High
+6367	 Ace-High
+6368	 Ace-High
+6369	 Ace-High
+6370	 Ace-High
+6371	 Ace-High
+6372	 Ace-High
+6373	 Ace-High
+6374	 Ace-High
+6375	 Ace-High
+6376	 Ace-High
+6377	 Ace-High
+6378	 Ace-High
+6379	 Ace-High
+6380	 Ace-High
+6381	 Ace-High
+6382	 Ace-High
+6383	 Ace-High
+6384	 Ace-High
+6385	 Ace-High
+6386	 Ace-High
+6387	 Ace-High
+6388	 Ace-High
+6389	 Ace-High
+6390	 Ace-High
+6391	 Ace-High
+6392	 Ace-High
+6393	 Ace-High
+6394	 Ace-High
+6395	 Ace-High
+6396	 Ace-High
+6397	 Ace-High
+6398	 Ace-High
+6399	 Ace-High
+6400	 Ace-High
+6401	 Ace-High
+6402	 Ace-High
+6403	 Ace-High
+6404	 Ace-High
+6405	 Ace-High
+6406	 Ace-High
+6407	 Ace-High
+6408	 Ace-High
+6409	 Ace-High
+6410	 Ace-High
+6411	 Ace-High
+6412	 Ace-High
+6413	 Ace-High
+6414	 Ace-High
+6415	 Ace-High
+6416	 Ace-High
+6417	 Ace-High
+6418	 Ace-High
+6419	 Ace-High
+6420	 Ace-High
+6421	 Ace-High
+6422	 Ace-High
+6423	 Ace-High
+6424	 Ace-High
+6425	 Ace-High
+6426	 Ace-High
+6427	 Ace-High
+6428	 Ace-High
+6429	 Ace-High
+6430	 Ace-High
+6431	 Ace-High
+6432	 Ace-High
+6433	 Ace-High
+6434	 Ace-High
+6435	 Ace-High
+6436	 Ace-High
+6437	 Ace-High
+6438	 Ace-High
+6439	 Ace-High
+6440	 Ace-High
+6441	 Ace-High
+6442	 Ace-High
+6443	 Ace-High
+6444	 Ace-High
+6445	 Ace-High
+6446	 Ace-High
+6447	 Ace-High
+6448	 Ace-High
+6449	 Ace-High
+6450	 Ace-High
+6451	 Ace-High
+6452	 Ace-High
+6453	 Ace-High
+6454	 Ace-High
+6455	 Ace-High
+6456	 Ace-High
+6457	 Ace-High
+6458	 Ace-High
+6459	 Ace-High
+6460	 Ace-High
+6461	 Ace-High
+6462	 Ace-High
+6463	 Ace-High
+6464	 Ace-High
+6465	 Ace-High
+6466	 Ace-High
+6467	 Ace-High
+6468	 Ace-High
+6469	 Ace-High
+6470	 Ace-High
+6471	 Ace-High
+6472	 Ace-High
+6473	 Ace-High
+6474	 Ace-High
+6475	 Ace-High
+6476	 Ace-High
+6477	 Ace-High
+6478	 Ace-High
+6479	 Ace-High
+6480	 Ace-High
+6481	 Ace-High
+6482	 Ace-High
+6483	 Ace-High
+6484	 Ace-High
+6485	 Ace-High
+6486	 Ace-High
+6487	 Ace-High
+6488	 Ace-High
+6489	 Ace-High
+6490	 Ace-High
+6491	 Ace-High
+6492	 Ace-High
+6493	 Ace-High
+6494	 Ace-High
+6495	 Ace-High
+6496	 Ace-High
+6497	 Ace-High
+6498	 Ace-High
+6499	 Ace-High
+6500	 Ace-High
+6501	 Ace-High
+6502	 Ace-High
+6503	 Ace-High
+6504	 Ace-High
+6505	 Ace-High
+6506	 Ace-High
+6507	 Ace-High
+6508	 Ace-High
+6509	 Ace-High
+6510	 Ace-High
+6511	 Ace-High
+6512	 Ace-High
+6513	 Ace-High
+6514	 Ace-High
+6515	 Ace-High
+6516	 Ace-High
+6517	 Ace-High
+6518	 Ace-High
+6519	 Ace-High
+6520	 Ace-High
+6521	 Ace-High
+6522	 Ace-High
+6523	 Ace-High
+6524	 Ace-High
+6525	 Ace-High
+6526	 Ace-High
+6527	 Ace-High
+6528	 Ace-High
+6529	 Ace-High
+6530	 Ace-High
+6531	 Ace-High
+6532	 Ace-High
+6533	 Ace-High
+6534	 Ace-High
+6535	 Ace-High
+6536	 Ace-High
+6537	 Ace-High
+6538	 Ace-High
+6539	 Ace-High
+6540	 Ace-High
+6541	 Ace-High
+6542	 Ace-High
+6543	 Ace-High
+6544	 Ace-High
+6545	 Ace-High
+6546	 Ace-High
+6547	 Ace-High
+6548	 Ace-High
+6549	 Ace-High
+6550	 Ace-High
+6551	 Ace-High
+6552	 Ace-High
+6553	 Ace-High
+6554	 Ace-High
+6555	 Ace-High
+6556	 Ace-High
+6557	 Ace-High
+6558	 Ace-High
+6559	 Ace-High
+6560	 Ace-High
+6561	 Ace-High
+6562	 Ace-High
+6563	 Ace-High
+6564	 Ace-High
+6565	 Ace-High
+6566	 Ace-High
+6567	 Ace-High
+6568	 Ace-High
+6569	 Ace-High
+6570	 Ace-High
+6571	 Ace-High
+6572	 Ace-High
+6573	 Ace-High
+6574	 Ace-High
+6575	 Ace-High
+6576	 Ace-High
+6577	 Ace-High
+6578	 Ace-High
+6579	 Ace-High
+6580	 Ace-High
+6581	 Ace-High
+6582	 Ace-High
+6583	 Ace-High
+6584	 Ace-High
+6585	 Ace-High
+6586	 Ace-High
+6587	 Ace-High
+6588	 Ace-High
+6589	 Ace-High
+6590	 Ace-High
+6591	 Ace-High
+6592	 Ace-High
+6593	 Ace-High
+6594	 Ace-High
+6595	 Ace-High
+6596	 Ace-High
+6597	 Ace-High
+6598	 Ace-High
+6599	 Ace-High
+6600	 Ace-High
+6601	 Ace-High
+6602	 Ace-High
+6603	 Ace-High
+6604	 Ace-High
+6605	 Ace-High
+6606	 Ace-High
+6607	 Ace-High
+6608	 Ace-High
+6609	 Ace-High
+6610	 Ace-High
+6611	 Ace-High
+6612	 Ace-High
+6613	 Ace-High
+6614	 Ace-High
+6615	 Ace-High
+6616	 Ace-High
+6617	 Ace-High
+6618	 Ace-High
+6619	 Ace-High
+6620	 Ace-High
+6621	 Ace-High
+6622	 Ace-High
+6623	 Ace-High
+6624	 Ace-High
+6625	 Ace-High
+6626	 Ace-High
+6627	 Ace-High
+6628	 Ace-High
+6629	 Ace-High
+6630	 Ace-High
+6631	 Ace-High
+6632	 Ace-High
+6633	 Ace-High
+6634	 Ace-High
+6635	 Ace-High
+6636	 Ace-High
+6637	 Ace-High
+6638	 Ace-High
+6639	 Ace-High
+6640	 Ace-High
+6641	 Ace-High
+6642	 Ace-High
+6643	 Ace-High
+6644	 Ace-High
+6645	 Ace-High
+6646	 Ace-High
+6647	 Ace-High
+6648	 Ace-High
+6649	 Ace-High
+6650	 Ace-High
+6651	 Ace-High
+6652	 Ace-High
+6653	 Ace-High
+6654	 Ace-High
+6655	 Ace-High
+6656	 Ace-High
+6657	 Ace-High
+6658	 Ace-High
+6659	 Ace-High
+6660	 Ace-High
+6661	 Ace-High
+6662	 Ace-High
+6663	 Ace-High
+6664	 Ace-High
+6665	 Ace-High
+6666	 Ace-High
+6667	 Ace-High
+6668	 Ace-High
+6669	 Ace-High
+6670	 Ace-High
+6671	 Ace-High
+6672	 Ace-High
+6673	 Ace-High
+6674	 Ace-High
+6675	 Ace-High
+6676	 Ace-High
+6677	 Ace-High
+6678	 Ace-High
+6679	 King-High
+6680	 King-High
+6681	 King-High
+6682	 King-High
+6683	 King-High
+6684	 King-High
+6685	 King-High
+6686	 King-High
+6687	 King-High
+6688	 King-High
+6689	 King-High
+6690	 King-High
+6691	 King-High
+6692	 King-High
+6693	 King-High
+6694	 King-High
+6695	 King-High
+6696	 King-High
+6697	 King-High
+6698	 King-High
+6699	 King-High
+6700	 King-High
+6701	 King-High
+6702	 King-High
+6703	 King-High
+6704	 King-High
+6705	 King-High
+6706	 King-High
+6707	 King-High
+6708	 King-High
+6709	 King-High
+6710	 King-High
+6711	 King-High
+6712	 King-High
+6713	 King-High
+6714	 King-High
+6715	 King-High
+6716	 King-High
+6717	 King-High
+6718	 King-High
+6719	 King-High
+6720	 King-High
+6721	 King-High
+6722	 King-High
+6723	 King-High
+6724	 King-High
+6725	 King-High
+6726	 King-High
+6727	 King-High
+6728	 King-High
+6729	 King-High
+6730	 King-High
+6731	 King-High
+6732	 King-High
+6733	 King-High
+6734	 King-High
+6735	 King-High
+6736	 King-High
+6737	 King-High
+6738	 King-High
+6739	 King-High
+6740	 King-High
+6741	 King-High
+6742	 King-High
+6743	 King-High
+6744	 King-High
+6745	 King-High
+6746	 King-High
+6747	 King-High
+6748	 King-High
+6749	 King-High
+6750	 King-High
+6751	 King-High
+6752	 King-High
+6753	 King-High
+6754	 King-High
+6755	 King-High
+6756	 King-High
+6757	 King-High
+6758	 King-High
+6759	 King-High
+6760	 King-High
+6761	 King-High
+6762	 King-High
+6763	 King-High
+6764	 King-High
+6765	 King-High
+6766	 King-High
+6767	 King-High
+6768	 King-High
+6769	 King-High
+6770	 King-High
+6771	 King-High
+6772	 King-High
+6773	 King-High
+6774	 King-High
+6775	 King-High
+6776	 King-High
+6777	 King-High
+6778	 King-High
+6779	 King-High
+6780	 King-High
+6781	 King-High
+6782	 King-High
+6783	 King-High
+6784	 King-High
+6785	 King-High
+6786	 King-High
+6787	 King-High
+6788	 King-High
+6789	 King-High
+6790	 King-High
+6791	 King-High
+6792	 King-High
+6793	 King-High
+6794	 King-High
+6795	 King-High
+6796	 King-High
+6797	 King-High
+6798	 King-High
+6799	 King-High
+6800	 King-High
+6801	 King-High
+6802	 King-High
+6803	 King-High
+6804	 King-High
+6805	 King-High
+6806	 King-High
+6807	 King-High
+6808	 King-High
+6809	 King-High
+6810	 King-High
+6811	 King-High
+6812	 King-High
+6813	 King-High
+6814	 King-High
+6815	 King-High
+6816	 King-High
+6817	 King-High
+6818	 King-High
+6819	 King-High
+6820	 King-High
+6821	 King-High
+6822	 King-High
+6823	 King-High
+6824	 King-High
+6825	 King-High
+6826	 King-High
+6827	 King-High
+6828	 King-High
+6829	 King-High
+6830	 King-High
+6831	 King-High
+6832	 King-High
+6833	 King-High
+6834	 King-High
+6835	 King-High
+6836	 King-High
+6837	 King-High
+6838	 King-High
+6839	 King-High
+6840	 King-High
+6841	 King-High
+6842	 King-High
+6843	 King-High
+6844	 King-High
+6845	 King-High
+6846	 King-High
+6847	 King-High
+6848	 King-High
+6849	 King-High
+6850	 King-High
+6851	 King-High
+6852	 King-High
+6853	 King-High
+6854	 King-High
+6855	 King-High
+6856	 King-High
+6857	 King-High
+6858	 King-High
+6859	 King-High
+6860	 King-High
+6861	 King-High
+6862	 King-High
+6863	 King-High
+6864	 King-High
+6865	 King-High
+6866	 King-High
+6867	 King-High
+6868	 King-High
+6869	 King-High
+6870	 King-High
+6871	 King-High
+6872	 King-High
+6873	 King-High
+6874	 King-High
+6875	 King-High
+6876	 King-High
+6877	 King-High
+6878	 King-High
+6879	 King-High
+6880	 King-High
+6881	 King-High
+6882	 King-High
+6883	 King-High
+6884	 King-High
+6885	 King-High
+6886	 King-High
+6887	 King-High
+6888	 King-High
+6889	 King-High
+6890	 King-High
+6891	 King-High
+6892	 King-High
+6893	 King-High
+6894	 King-High
+6895	 King-High
+6896	 King-High
+6897	 King-High
+6898	 King-High
+6899	 King-High
+6900	 King-High
+6901	 King-High
+6902	 King-High
+6903	 King-High
+6904	 King-High
+6905	 King-High
+6906	 King-High
+6907	 King-High
+6908	 King-High
+6909	 King-High
+6910	 King-High
+6911	 King-High
+6912	 King-High
+6913	 King-High
+6914	 King-High
+6915	 King-High
+6916	 King-High
+6917	 King-High
+6918	 King-High
+6919	 King-High
+6920	 King-High
+6921	 King-High
+6922	 King-High
+6923	 King-High
+6924	 King-High
+6925	 King-High
+6926	 King-High
+6927	 King-High
+6928	 King-High
+6929	 King-High
+6930	 King-High
+6931	 King-High
+6932	 King-High
+6933	 King-High
+6934	 King-High
+6935	 King-High
+6936	 King-High
+6937	 King-High
+6938	 King-High
+6939	 King-High
+6940	 King-High
+6941	 King-High
+6942	 King-High
+6943	 King-High
+6944	 King-High
+6945	 King-High
+6946	 King-High
+6947	 King-High
+6948	 King-High
+6949	 King-High
+6950	 King-High
+6951	 King-High
+6952	 King-High
+6953	 King-High
+6954	 King-High
+6955	 King-High
+6956	 King-High
+6957	 King-High
+6958	 King-High
+6959	 King-High
+6960	 King-High
+6961	 King-High
+6962	 King-High
+6963	 King-High
+6964	 King-High
+6965	 King-High
+6966	 King-High
+6967	 King-High
+6968	 King-High
+6969	 King-High
+6970	 King-High
+6971	 King-High
+6972	 King-High
+6973	 King-High
+6974	 King-High
+6975	 King-High
+6976	 King-High
+6977	 King-High
+6978	 King-High
+6979	 King-High
+6980	 King-High
+6981	 King-High
+6982	 King-High
+6983	 King-High
+6984	 King-High
+6985	 King-High
+6986	 King-High
+6987	 King-High
+6988	 King-High
+6989	 King-High
+6990	 King-High
+6991	 King-High
+6992	 King-High
+6993	 King-High
+6994	 King-High
+6995	 King-High
+6996	 King-High
+6997	 King-High
+6998	 King-High
+6999	 King-High
+7000	 King-High
+7001	 King-High
+7002	 King-High
+7003	 King-High
+7004	 King-High
+7005	 King-High
+7006	 King-High
+7007	 King-High
+7008	 Queen-High
+7009	 Queen-High
+7010	 Queen-High
+7011	 Queen-High
+7012	 Queen-High
+7013	 Queen-High
+7014	 Queen-High
+7015	 Queen-High
+7016	 Queen-High
+7017	 Queen-High
+7018	 Queen-High
+7019	 Queen-High
+7020	 Queen-High
+7021	 Queen-High
+7022	 Queen-High
+7023	 Queen-High
+7024	 Queen-High
+7025	 Queen-High
+7026	 Queen-High
+7027	 Queen-High
+7028	 Queen-High
+7029	 Queen-High
+7030	 Queen-High
+7031	 Queen-High
+7032	 Queen-High
+7033	 Queen-High
+7034	 Queen-High
+7035	 Queen-High
+7036	 Queen-High
+7037	 Queen-High
+7038	 Queen-High
+7039	 Queen-High
+7040	 Queen-High
+7041	 Queen-High
+7042	 Queen-High
+7043	 Queen-High
+7044	 Queen-High
+7045	 Queen-High
+7046	 Queen-High
+7047	 Queen-High
+7048	 Queen-High
+7049	 Queen-High
+7050	 Queen-High
+7051	 Queen-High
+7052	 Queen-High
+7053	 Queen-High
+7054	 Queen-High
+7055	 Queen-High
+7056	 Queen-High
+7057	 Queen-High
+7058	 Queen-High
+7059	 Queen-High
+7060	 Queen-High
+7061	 Queen-High
+7062	 Queen-High
+7063	 Queen-High
+7064	 Queen-High
+7065	 Queen-High
+7066	 Queen-High
+7067	 Queen-High
+7068	 Queen-High
+7069	 Queen-High
+7070	 Queen-High
+7071	 Queen-High
+7072	 Queen-High
+7073	 Queen-High
+7074	 Queen-High
+7075	 Queen-High
+7076	 Queen-High
+7077	 Queen-High
+7078	 Queen-High
+7079	 Queen-High
+7080	 Queen-High
+7081	 Queen-High
+7082	 Queen-High
+7083	 Queen-High
+7084	 Queen-High
+7085	 Queen-High
+7086	 Queen-High
+7087	 Queen-High
+7088	 Queen-High
+7089	 Queen-High
+7090	 Queen-High
+7091	 Queen-High
+7092	 Queen-High
+7093	 Queen-High
+7094	 Queen-High
+7095	 Queen-High
+7096	 Queen-High
+7097	 Queen-High
+7098	 Queen-High
+7099	 Queen-High
+7100	 Queen-High
+7101	 Queen-High
+7102	 Queen-High
+7103	 Queen-High
+7104	 Queen-High
+7105	 Queen-High
+7106	 Queen-High
+7107	 Queen-High
+7108	 Queen-High
+7109	 Queen-High
+7110	 Queen-High
+7111	 Queen-High
+7112	 Queen-High
+7113	 Queen-High
+7114	 Queen-High
+7115	 Queen-High
+7116	 Queen-High
+7117	 Queen-High
+7118	 Queen-High
+7119	 Queen-High
+7120	 Queen-High
+7121	 Queen-High
+7122	 Queen-High
+7123	 Queen-High
+7124	 Queen-High
+7125	 Queen-High
+7126	 Queen-High
+7127	 Queen-High
+7128	 Queen-High
+7129	 Queen-High
+7130	 Queen-High
+7131	 Queen-High
+7132	 Queen-High
+7133	 Queen-High
+7134	 Queen-High
+7135	 Queen-High
+7136	 Queen-High
+7137	 Queen-High
+7138	 Queen-High
+7139	 Queen-High
+7140	 Queen-High
+7141	 Queen-High
+7142	 Queen-High
+7143	 Queen-High
+7144	 Queen-High
+7145	 Queen-High
+7146	 Queen-High
+7147	 Queen-High
+7148	 Queen-High
+7149	 Queen-High
+7150	 Queen-High
+7151	 Queen-High
+7152	 Queen-High
+7153	 Queen-High
+7154	 Queen-High
+7155	 Queen-High
+7156	 Queen-High
+7157	 Queen-High
+7158	 Queen-High
+7159	 Queen-High
+7160	 Queen-High
+7161	 Queen-High
+7162	 Queen-High
+7163	 Queen-High
+7164	 Queen-High
+7165	 Queen-High
+7166	 Queen-High
+7167	 Queen-High
+7168	 Queen-High
+7169	 Queen-High
+7170	 Queen-High
+7171	 Queen-High
+7172	 Queen-High
+7173	 Queen-High
+7174	 Queen-High
+7175	 Queen-High
+7176	 Queen-High
+7177	 Queen-High
+7178	 Queen-High
+7179	 Queen-High
+7180	 Queen-High
+7181	 Queen-High
+7182	 Queen-High
+7183	 Queen-High
+7184	 Queen-High
+7185	 Queen-High
+7186	 Queen-High
+7187	 Queen-High
+7188	 Queen-High
+7189	 Queen-High
+7190	 Queen-High
+7191	 Queen-High
+7192	 Queen-High
+7193	 Queen-High
+7194	 Queen-High
+7195	 Queen-High
+7196	 Queen-High
+7197	 Queen-High
+7198	 Queen-High
+7199	 Queen-High
+7200	 Queen-High
+7201	 Queen-High
+7202	 Queen-High
+7203	 Queen-High
+7204	 Queen-High
+7205	 Queen-High
+7206	 Queen-High
+7207	 Queen-High
+7208	 Queen-High
+7209	 Queen-High
+7210	 Queen-High
+7211	 Queen-High
+7212	 Queen-High
+7213	 Queen-High
+7214	 Queen-High
+7215	 Queen-High
+7216	 Queen-High
+7217	 Jack-High
+7218	 Jack-High
+7219	 Jack-High
+7220	 Jack-High
+7221	 Jack-High
+7222	 Jack-High
+7223	 Jack-High
+7224	 Jack-High
+7225	 Jack-High
+7226	 Jack-High
+7227	 Jack-High
+7228	 Jack-High
+7229	 Jack-High
+7230	 Jack-High
+7231	 Jack-High
+7232	 Jack-High
+7233	 Jack-High
+7234	 Jack-High
+7235	 Jack-High
+7236	 Jack-High
+7237	 Jack-High
+7238	 Jack-High
+7239	 Jack-High
+7240	 Jack-High
+7241	 Jack-High
+7242	 Jack-High
+7243	 Jack-High
+7244	 Jack-High
+7245	 Jack-High
+7246	 Jack-High
+7247	 Jack-High
+7248	 Jack-High
+7249	 Jack-High
+7250	 Jack-High
+7251	 Jack-High
+7252	 Jack-High
+7253	 Jack-High
+7254	 Jack-High
+7255	 Jack-High
+7256	 Jack-High
+7257	 Jack-High
+7258	 Jack-High
+7259	 Jack-High
+7260	 Jack-High
+7261	 Jack-High
+7262	 Jack-High
+7263	 Jack-High
+7264	 Jack-High
+7265	 Jack-High
+7266	 Jack-High
+7267	 Jack-High
+7268	 Jack-High
+7269	 Jack-High
+7270	 Jack-High
+7271	 Jack-High
+7272	 Jack-High
+7273	 Jack-High
+7274	 Jack-High
+7275	 Jack-High
+7276	 Jack-High
+7277	 Jack-High
+7278	 Jack-High
+7279	 Jack-High
+7280	 Jack-High
+7281	 Jack-High
+7282	 Jack-High
+7283	 Jack-High
+7284	 Jack-High
+7285	 Jack-High
+7286	 Jack-High
+7287	 Jack-High
+7288	 Jack-High
+7289	 Jack-High
+7290	 Jack-High
+7291	 Jack-High
+7292	 Jack-High
+7293	 Jack-High
+7294	 Jack-High
+7295	 Jack-High
+7296	 Jack-High
+7297	 Jack-High
+7298	 Jack-High
+7299	 Jack-High
+7300	 Jack-High
+7301	 Jack-High
+7302	 Jack-High
+7303	 Jack-High
+7304	 Jack-High
+7305	 Jack-High
+7306	 Jack-High
+7307	 Jack-High
+7308	 Jack-High
+7309	 Jack-High
+7310	 Jack-High
+7311	 Jack-High
+7312	 Jack-High
+7313	 Jack-High
+7314	 Jack-High
+7315	 Jack-High
+7316	 Jack-High
+7317	 Jack-High
+7318	 Jack-High
+7319	 Jack-High
+7320	 Jack-High
+7321	 Jack-High
+7322	 Jack-High
+7323	 Jack-High
+7324	 Jack-High
+7325	 Jack-High
+7326	 Jack-High
+7327	 Jack-High
+7328	 Jack-High
+7329	 Jack-High
+7330	 Jack-High
+7331	 Jack-High
+7332	 Jack-High
+7333	 Jack-High
+7334	 Jack-High
+7335	 Jack-High
+7336	 Jack-High
+7337	 Jack-High
+7338	 Jack-High
+7339	 Jack-High
+7340	 Jack-High
+7341	 Jack-High
+7342	 Ten-High
+7343	 Ten-High
+7344	 Ten-High
+7345	 Ten-High
+7346	 Ten-High
+7347	 Ten-High
+7348	 Ten-High
+7349	 Ten-High
+7350	 Ten-High
+7351	 Ten-High
+7352	 Ten-High
+7353	 Ten-High
+7354	 Ten-High
+7355	 Ten-High
+7356	 Ten-High
+7357	 Ten-High
+7358	 Ten-High
+7359	 Ten-High
+7360	 Ten-High
+7361	 Ten-High
+7362	 Ten-High
+7363	 Ten-High
+7364	 Ten-High
+7365	 Ten-High
+7366	 Ten-High
+7367	 Ten-High
+7368	 Ten-High
+7369	 Ten-High
+7370	 Ten-High
+7371	 Ten-High
+7372	 Ten-High
+7373	 Ten-High
+7374	 Ten-High
+7375	 Ten-High
+7376	 Ten-High
+7377	 Ten-High
+7378	 Ten-High
+7379	 Ten-High
+7380	 Ten-High
+7381	 Ten-High
+7382	 Ten-High
+7383	 Ten-High
+7384	 Ten-High
+7385	 Ten-High
+7386	 Ten-High
+7387	 Ten-High
+7388	 Ten-High
+7389	 Ten-High
+7390	 Ten-High
+7391	 Ten-High
+7392	 Ten-High
+7393	 Ten-High
+7394	 Ten-High
+7395	 Ten-High
+7396	 Ten-High
+7397	 Ten-High
+7398	 Ten-High
+7399	 Ten-High
+7400	 Ten-High
+7401	 Ten-High
+7402	 Ten-High
+7403	 Ten-High
+7404	 Ten-High
+7405	 Ten-High
+7406	 Ten-High
+7407	 Ten-High
+7408	 Ten-High
+7409	 Ten-High
+7410	 Ten-High
+7411	 Nine-High
+7412	 Nine-High
+7413	 Nine-High
+7414	 Nine-High
+7415	 Nine-High
+7416	 Nine-High
+7417	 Nine-High
+7418	 Nine-High
+7419	 Nine-High
+7420	 Nine-High
+7421	 Nine-High
+7422	 Nine-High
+7423	 Nine-High
+7424	 Nine-High
+7425	 Nine-High
+7426	 Nine-High
+7427	 Nine-High
+7428	 Nine-High
+7429	 Nine-High
+7430	 Nine-High
+7431	 Nine-High
+7432	 Nine-High
+7433	 Nine-High
+7434	 Nine-High
+7435	 Nine-High
+7436	 Nine-High
+7437	 Nine-High
+7438	 Nine-High
+7439	 Nine-High
+7440	 Nine-High
+7441	 Nine-High
+7442	 Nine-High
+7443	 Nine-High
+7444	 Nine-High
+7445	 Eight-High
+7446	 Eight-High
+7447	 Eight-High
+7448	 Eight-High
+7449	 Eight-High
+7450	 Eight-High
+7451	 Eight-High
+7452	 Eight-High
+7453	 Eight-High
+7454	 Eight-High
+7455	 Eight-High
+7456	 Eight-High
+7457	 Eight-High
+7458	 Eight-High
+7459	 Seven-High
+7460	 Seven-High
+7461	 Seven-High
+7462	 Seven-High
