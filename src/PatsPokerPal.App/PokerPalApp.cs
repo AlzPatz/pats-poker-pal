@@ -54,9 +54,20 @@ public sealed class PokerPalApp : IApplication
     private bool _shotRequested;
     private volatile bool _shotDone;
 
-    public PokerPalApp(CaptureSettings settings)
+    private readonly string _placementPath;
+    private readonly bool _persists;
+    private OpenPlan? _plan;
+    private (int Width, int Height) _minSize = (WindowLayout.MinWidth, WindowLayout.MinHeight);
+    private PixelRect? _normalRect;
+    private bool _maximised;
+
+    /// <param name="settings">The capture / check settings.</param>
+    /// <param name="placementPath">Where the window placement is kept; defaults to <see cref="WindowPlacement.DefaultPath"/>.</param>
+    public PokerPalApp(CaptureSettings settings, string? placementPath = null)
     {
         _settings = settings;
+        _placementPath = placementPath ?? WindowPlacement.DefaultPath();
+        _persists = PersistsPlacement(settings);
         _metrics = FontSet.Load(AssetPaths.FontFolder);
         _atlas = CardAtlas.Load(AssetPaths.CardsJson);
         _builder = new SceneBuilder(_metrics);
@@ -79,33 +90,44 @@ public sealed class PokerPalApp : IApplication
 
     public ViewModel ViewModel { get; private set; }
 
+    /// <summary>
+    /// Whether the window placement file is read at startup and written at shutdown: only for the live app, never
+    /// in check mode (forced window size or a shot dir) or when capturing a mock state.
+    /// </summary>
+    internal static bool PersistsPlacement(CaptureSettings settings) => !settings.IsCheckMode && settings.State is null;
+
     public StartupConfig Configure()
     {
-        int width, height;
         if (_settings.WindowWidth is int w && _settings.WindowHeight is int h)
         {
-            (width, height) = (w, h);
-        }
-        else if (_settings.IsCheckMode)
-        {
-            (width, height) = (WindowLayout.VirtualWidth, WindowLayout.VirtualHeight);
-        }
-        else
-        {
-            var usable = SdlWindow.UsableBounds();
-            (width, height) = usable is { } u
-                ? WindowLayout.DefaultSize(u.Width, u.Height)
-                : (WindowLayout.VirtualWidth, WindowLayout.VirtualHeight);
+            return BuildConfig(w, h);
         }
 
-        return BuildConfig(width, height);
+        if (_settings.IsCheckMode)
+        {
+            return BuildConfig(WindowLayout.VirtualWidth, WindowLayout.VirtualHeight);
+        }
+
+        var bounds = SdlWindow.AllUsableBounds();
+        var saved = _persists ? WindowPlacement.Load(_placementPath) : null;
+        var plan = WindowPlacement.Plan(saved, bounds);
+        _plan = plan;
+        if (plan.DisplayIndex < bounds.Count)
+        {
+            var u = bounds[plan.DisplayIndex];
+            _minSize = WindowLayout.MinSize(u.Width, u.Height);
+        }
+
+        return BuildConfig(plan.Width, plan.Height, plan.DisplayIndex);
     }
 
-    /// <summary>The startup config for a window size (pure, so tests can check it).</summary>
-    public static StartupConfig BuildConfig(int width, int height) => new()
+    /// <summary>The startup config for a window size, centred on a display (pure, so tests can check it).</summary>
+    public static StartupConfig BuildConfig(int width, int height, int displayIndex = 0) => new()
     {
         WindowTitle = WindowTitle,
         WindowIsResizable = true,
+        WindowPositionX = SdlWindow.Centred(displayIndex),
+        WindowPositionY = SdlWindow.Centred(displayIndex),
 
         // ushort converts implicitly to both int and uint, whichever the property is.
         WindowWidth = (ushort)Math.Clamp(width, 1, ushort.MaxValue),
@@ -229,11 +251,22 @@ public sealed class PokerPalApp : IApplication
         }
 
         bool shift = input.IsKeyCurrentlyPressed(KeyCode.ShiftLeft) || input.IsKeyCurrentlyPressed(KeyCode.ShiftRight);
-        foreach (var e in KeyMap.Events(input.KeysPressedThisFrame(), shift))
+        var pressed = input.KeysPressedThisFrame();
+        foreach (var e in KeyMap.Events(pressed, shift))
         {
             vm = e.Key is InputKey key
                 ? InputController.Key(vm, key, now)
                 : InputController.Type(vm, e.Char!.Value, now);
+        }
+
+        // Window keys: F11 / Alt+Enter toggle borderless fullscreen, Esc leaves it.
+        bool alt = input.IsKeyCurrentlyPressed(KeyCode.AltLeft) || input.IsKeyCurrentlyPressed(KeyCode.AltRight);
+        foreach (var cmd in KeyMap.WindowCommands(pressed, alt))
+        {
+            if (FullscreenPolicy.Target(yak.Display.DisplayState, cmd) is { } displayTarget)
+            {
+                yak.Display.SetDisplayState(displayTarget);
+            }
         }
 
         foreach (var step in _script.At(_ticks))
@@ -282,12 +315,6 @@ public sealed class PokerPalApp : IApplication
 
     public void PreDrawing(IServices yak, float timeSinceLastDrawSeconds, float timeSinceLastUpdateSeconds)
     {
-        if (!_minimumSizeTried && !_settings.IsCheckMode)
-        {
-            _minimumSizeTried = true;
-            SdlWindow.TrySetMinimumSize(WindowLayout.MinWidth, WindowLayout.MinHeight);
-        }
-
         int w = Math.Max(1, Convert.ToInt32(yak.Display.WindowResolutionWidth));
         int h = Math.Max(1, Convert.ToInt32(yak.Display.WindowResolutionHeight));
         if (_resizePending || w != _width || h != _height)
@@ -296,6 +323,44 @@ public sealed class PokerPalApp : IApplication
             _width = w;
             _height = h;
             CreateFrameTargets(yak);
+        }
+
+        if (!_minimumSizeTried && !_settings.IsCheckMode)
+        {
+            // One shot: the minimum for the display the window opened on, then the saved position (set here, not
+            // in the startup config, so it doesn't drift by the title bar each run), then maximise.
+            _minimumSizeTried = true;
+            SdlWindow.TrySetMinimumSize(_minSize.Width, _minSize.Height);
+            if (_plan is { } p)
+            {
+                if (p.RestorePosition is { } pos)
+                {
+                    yak.Display.WindowPositionX = pos.X;
+                    yak.Display.WindowPositionY = pos.Y;
+                    _normalRect = new PixelRect(pos.X, pos.Y, p.Width, p.Height);
+                }
+
+                _maximised = p.Maximise;
+                if (p.Maximise)
+                {
+                    yak.Display.SetDisplayState(DisplayState.Maximised);
+                }
+            }
+        }
+        else if (_persists)
+        {
+            // Track the last normal-state rect and the maximised flag; fullscreen leaves both as they were.
+            var st = yak.Display.DisplayState;
+            if (st == DisplayState.Normal)
+            {
+                _normalRect = new PixelRect(
+                    Convert.ToInt32(yak.Display.WindowPositionX), Convert.ToInt32(yak.Display.WindowPositionY), w, h);
+            }
+
+            if (st == DisplayState.Normal || st == DisplayState.Maximised)
+            {
+                _maximised = st == DisplayState.Maximised;
+            }
         }
     }
 
@@ -355,6 +420,12 @@ public sealed class PokerPalApp : IApplication
 
     public void Shutdown()
     {
+        if (_persists && _normalRect is { } r)
+        {
+            // Save never throws; a failed write just means the next run opens centred.
+            WindowPlacement.Save(_placementPath, new WindowPlacement(r.X, r.Y, r.Width, r.Height, _maximised));
+        }
+
         _host?.Dispose();
     }
 }

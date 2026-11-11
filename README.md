@@ -13,7 +13,10 @@ hand-category odds by the river. It is a modern rewrite of a 2009 WinForms app (
 
 ## Using the app
 
-The window opens at about 85% of the screen (16:10) and can be resized freely.
+The window opens centred at about 85% of the screen (16:10) and can be resized freely. F11 or Alt+Enter toggles
+borderless fullscreen and Esc leaves it. Size, position and maximised state are remembered in `window.json` under
+the user's application-data folder (`~/.config/PatsPokerPal/` on Linux, `%APPDATA%\PatsPokerPal\` on Windows); check
+mode neither reads nor writes it. On small screens the minimum size shrinks to fit the screen.
 
 Click a slot to select it, then click a deck card to place it there; the selection moves on to the next empty slot
 (You 1, You 2, Known 1, Known 2 if the known hand is on, Flop 1–3, Turn, River, wrapping). Clicking a used deck card

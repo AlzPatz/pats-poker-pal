@@ -50,7 +50,6 @@ public class WindowLayoutTests
     [InlineData(2560, 1440, 1870, 1169)] // h: 0.85 × 1376 = 1169.6 → 1169, w = 1870.4 → 1870
     [InlineData(3840, 1080, 1380, 863)] // ultrawide: height bound
     [InlineData(1440, 900, 1152, 720)] // 0.85 × 836 = 710.6 < 720, clamped to the minimum
-    [InlineData(1366, 768, 1152, 720)] // smaller than the minimum
     [InlineData(1280, 800, 1152, 720)] // smaller than the minimum
     [InlineData(0, 0, 1280, 800)] // unknown → default
     public void DefaultSize_is_the_largest_16x10_size_in_85_percent_of_the_screen(int uw, int uh, int w, int h)
@@ -80,10 +79,36 @@ public class WindowLayoutTests
     }
 
     [Theory]
-    [InlineData(1024, 768)]
-    [InlineData(800, 600)]
-    public void DefaultSize_on_a_screen_smaller_than_the_minimum_is_the_minimum(int uw, int uh)
+    [InlineData(1366, 768, 1152, 688)]
+    [InlineData(1024, 768, 1024, 688)]
+    [InlineData(800, 600, 800, 520)]
+    public void DefaultSize_on_a_screen_smaller_than_the_minimum_is_the_minimum_that_fits(int uw, int uh, int w, int h)
     {
-        Assert.Equal((WindowLayout.MinWidth, WindowLayout.MinHeight), WindowLayout.DefaultSize(uw, uh));
+        Assert.Equal(WindowLayout.MinSize(uw, uh), WindowLayout.DefaultSize(uw, uh));
+        Assert.Equal((w, h), WindowLayout.DefaultSize(uw, uh));
+    }
+
+    [Theory]
+    [InlineData(3456, 2096, 1152, 720)]
+    [InlineData(1366, 728, 1152, 648)]
+    [InlineData(1024, 700, 1024, 620)]
+    [InlineData(0, 0, 1, 1)]
+    public void MinSize_shrinks_to_fit_small_screens(int uw, int uh, int w, int h)
+    {
+        Assert.Equal((w, h), WindowLayout.MinSize(uw, uh));
+    }
+
+    [Fact]
+    public void Allowances_are_64_for_the_default_and_80_for_the_minimum()
+    {
+        Assert.Equal(64, WindowLayout.TitleBarAllowance);
+        Assert.Equal(80, WindowLayout.MinTitleBarAllowance);
+    }
+
+    [Fact]
+    public void DefaultSize_on_a_1366x728_laptop_fits_below_the_title_bar()
+    {
+        var (w, h) = WindowLayout.DefaultSize(1366, 728);
+        Assert.True(w <= 1366 && h <= 648, $"{w}×{h} does not fit inside 1366×648");
     }
 }

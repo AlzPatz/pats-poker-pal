@@ -91,6 +91,24 @@ public class KeyMapTests
     }
 
     [Fact]
+    public void F11_alt_enter_and_escape_are_window_commands()
+    {
+        var toggle = new[] { WindowCommand.ToggleFullscreen };
+        Assert.Equal(toggle, KeyMap.WindowCommands([KeyCode.F11], alt: false));
+        Assert.Equal(toggle, KeyMap.WindowCommands([KeyCode.Enter], alt: true));
+        Assert.Equal(toggle, KeyMap.WindowCommands([KeyCode.KeypadEnter], alt: true));
+        Assert.Empty(KeyMap.WindowCommands([KeyCode.Enter], alt: false));
+        Assert.Equal(new[] { WindowCommand.LeaveFullscreen }, KeyMap.WindowCommands([KeyCode.Escape], alt: false));
+        Assert.Empty(KeyMap.WindowCommands([KeyCode.A], alt: false));
+    }
+
+    [Fact]
+    public void Window_keys_are_not_card_input()
+    {
+        Assert.Empty(KeyMap.Events([KeyCode.F11, KeyCode.Escape, KeyCode.Enter], false));
+    }
+
+    [Fact]
     public void Typed_key_events_drive_the_controller_end_to_end()
     {
         // "1", "0", "H" then Space through the same path the app uses: 10♥ placed, the Space is the separator.

@@ -117,6 +117,53 @@ public class ProjectFilesTests
             .Where(l => l.Length > 0 && !l.StartsWith("//", StringComparison.Ordinal) && !l.StartsWith("using ", StringComparison.Ordinal))
             .ToArray();
         Assert.Equal("Directory.SetCurrentDirectory(AppContext.BaseDirectory);", lines[0]);
+        Assert.Equal("SdlWindow.PreferPerMonitorDpi();", lines[1]);
+    }
+
+    [Fact]
+    public void Startup_config_centres_the_window_on_the_chosen_display()
+    {
+        StartupConfig config = PokerPalApp.BuildConfig(1280, 800);
+        Assert.Equal(0x2FFF0000, Convert.ToInt32(config.WindowPositionX));
+        Assert.Equal(0x2FFF0000, Convert.ToInt32(config.WindowPositionY));
+
+        StartupConfig second = PokerPalApp.BuildConfig(1280, 800, 2);
+        Assert.Equal(0x2FFF0002, Convert.ToInt32(second.WindowPositionX));
+        Assert.Equal(0x2FFF0002, Convert.ToInt32(second.WindowPositionY));
+        Assert.Equal(0x2FFF0000, SdlWindow.CentredOnDisplay);
+    }
+
+    [Fact]
+    public void Only_the_live_app_reads_or_writes_the_window_placement()
+    {
+        Assert.True(PokerPalApp.PersistsPlacement(CaptureSettings.FromEnvironment(_ => null)));
+        Assert.False(PokerPalApp.PersistsPlacement(
+            CaptureSettings.FromEnvironment(k => k == CaptureSettings.WindowKey ? "1152x720" : null)));
+        Assert.False(PokerPalApp.PersistsPlacement(
+            CaptureSettings.FromEnvironment(k => k == CaptureSettings.ShotDirKey ? Path.GetTempPath() : null)));
+        Assert.False(PokerPalApp.PersistsPlacement(
+            CaptureSettings.FromEnvironment(k => k == CaptureSettings.StateKey ? "c" : null)));
+    }
+
+    [Fact]
+    public void Only_SdlWindow_names_Silk_SDL()
+    {
+        var files = AppSources()
+            .Where(f => File.ReadAllText(f).Contains("Silk.NET.SDL", StringComparison.Ordinal))
+            .Select(f => Path.GetFileName(f))
+            .ToArray();
+        Assert.Equal("SdlWindow.cs", string.Join("|", files));
+    }
+
+    [Fact]
+    public void Exclusive_fullscreen_is_only_read_by_the_fullscreen_policy_and_never_set()
+    {
+        var mention = new Regex(@"DisplayState\.FullScreen\b");
+        var files = AppSources().Where(f => mention.IsMatch(File.ReadAllText(f))).Select(f => Path.GetFileName(f)).ToArray();
+        Assert.Equal("FullscreenPolicy.cs", string.Join("|", files));
+
+        var set = new Regex(@"SetDisplayState\s*\(\s*DisplayState\.FullScreen\b");
+        Assert.Empty(AppSources().Where(f => set.IsMatch(File.ReadAllText(f))));
     }
 
     [Fact]

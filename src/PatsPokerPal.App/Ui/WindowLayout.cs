@@ -41,6 +41,16 @@ public static class WindowLayout
     /// <summary>Room left for the title bar and panels when picking the default size (playbook §5).</summary>
     public const int TitleBarAllowance = 64;
 
+    /// <summary>Room left for the title bar when the minimum size shrinks to fit a small screen.</summary>
+    public const int MinTitleBarAllowance = 80;
+
+    /// <summary>
+    /// The minimum window size on a display with these usable bounds: 1152×720, shrunk to the usable width and to
+    /// the usable height less <see cref="MinTitleBarAllowance"/> on small screens, each at least 1.
+    /// </summary>
+    public static (int Width, int Height) MinSize(int usableWidth, int usableHeight) =>
+        (Math.Max(1, Math.Min(MinWidth, usableWidth)), Math.Max(1, Math.Min(MinHeight, usableHeight - MinTitleBarAllowance)));
+
     public static WindowFit Fit(int width, int height)
     {
         float s = MathF.Min(width / (float)VirtualWidth, height / (float)VirtualHeight);
@@ -52,7 +62,7 @@ public static class WindowLayout
 
     /// <summary>
     /// The largest 16:10 size that fits <see cref="ScreenFraction"/> of the usable width and of the usable height
-    /// less the title bar allowance, rounded down, never below the 1152×720 minimum. It depends only on the bounds
+    /// less the title bar allowance, rounded down, never below the minimum that fits the screen (<see cref="MinSize"/>). It depends only on the bounds
     /// (no DPI query), so a HiDPI panel reported in physical pixels opens big. Unknown or bad bounds give 1280×800.
     /// </summary>
     public static (int Width, int Height) DefaultSize(int usableWidth, int usableHeight)
@@ -71,7 +81,7 @@ public static class WindowLayout
         int w = h * VirtualWidth / VirtualHeight;
         if (w < MinWidth || h < MinHeight)
         {
-            return (MinWidth, MinHeight);
+            return MinSize(usableWidth, usableHeight);
         }
 
         return (w, h);

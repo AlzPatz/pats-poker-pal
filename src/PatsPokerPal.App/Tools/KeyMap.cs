@@ -48,6 +48,32 @@ public static class KeyMap
         return events;
     }
 
+    /// <summary>
+    /// The window commands for this update's pressed keys, in order: F11 or Alt+Enter (main or keypad) toggles
+    /// fullscreen, Esc leaves it; other keys give nothing.
+    /// </summary>
+    public static IReadOnlyList<WindowCommand> WindowCommands(IEnumerable<KeyCode> pressed, bool alt)
+    {
+        var commands = new List<WindowCommand>();
+        foreach (var code in pressed)
+        {
+            if (code == KeyCode.F11)
+            {
+                commands.Add(WindowCommand.ToggleFullscreen);
+            }
+            else if (alt && (code == KeyCode.Enter || code == KeyCode.KeypadEnter))
+            {
+                commands.Add(WindowCommand.ToggleFullscreen);
+            }
+            else if (code == KeyCode.Escape)
+            {
+                commands.Add(WindowCommand.LeaveFullscreen);
+            }
+        }
+
+        return commands;
+    }
+
     /// <summary>One key code to its event, or null when the key does nothing.</summary>
     public static KeyEvent? Map(KeyCode code, bool shift)
     {

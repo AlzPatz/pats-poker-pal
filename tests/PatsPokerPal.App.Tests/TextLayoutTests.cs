@@ -178,6 +178,21 @@ public class TextLayoutTests
     }
 
     [Fact]
+    public void Every_theme_text_style_has_a_baked_size_up_to_scale_3()
+    {
+        var styles = typeof(Theme).GetFields(System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static)
+            .Where(f => f.FieldType == typeof(TextStyle))
+            .Select(f => (f.Name, Style: (TextStyle)f.GetValue(null)!))
+            .ToList();
+        Assert.NotEmpty(styles);
+        foreach (var (name, style) in styles)
+        {
+            int baked = RepoPaths.LoadedFonts[style.Family].PickBaked(3 * style.Size);
+            Assert.True(baked >= 3 * style.Size, $"{name} ({style.Family} {style.Size}) at 3× picks {baked}");
+        }
+    }
+
+    [Fact]
     public void Sans_fonts_carry_kerning_pairs()
     {
         var sans = RepoPaths.LoadedFonts[FontNames.Sans400].At(13);
