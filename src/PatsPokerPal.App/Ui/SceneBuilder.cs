@@ -15,6 +15,7 @@ public sealed class SceneBuilder
 
     private readonly FontSet _fonts;
     private List<DrawOp> _ops = [];
+    private List<HitRegion> _hits = [];
     private float _opacity = 1f;
 
     public SceneBuilder(FontSet fonts)
@@ -22,17 +23,23 @@ public sealed class SceneBuilder
         _fonts = fonts;
     }
 
-    public IReadOnlyList<DrawOp> Build(ViewModel vm)
+    public IReadOnlyList<DrawOp> Build(ViewModel vm) => BuildScene(vm).Ops;
+
+    /// <summary>The frame's draw ops plus the hit regions of every widget that takes input, in draw order.</summary>
+    public Scene BuildScene(ViewModel vm)
     {
         _ops = [];
+        _hits = [];
         _opacity = 1f;
         Rect(new RectF(0, 0, WindowLayout.VirtualWidth, WindowLayout.VirtualHeight), Theme.Bg);
         TopBar(vm);
         DealPanel(vm);
         DeckPanel(vm);
         OddsPanel(vm);
-        return _ops;
+        return new Scene(_ops, _hits);
     }
+
+    private void Hit(HitKind kind, RectF r, int index = 0) => _hits.Add(new HitRegion(new HitTarget(kind, index), r));
 
     // =====================================================================================================
     // top bar
@@ -87,7 +94,12 @@ public sealed class SceneBuilder
 
         float buttonW = ButtonWidth(label, kbd, 14);
         float bx = bar.W - Layout.TopBarPaddingX - buttonW;
-        Button(new RectF(bx, cy - 18, buttonW, 36), label, kbd, kind, disabled);
+        var runRect = new RectF(bx, cy - 18, buttonW, 36);
+        Button(runRect, label, kbd, kind, disabled);
+        if (!disabled)
+        {
+            Hit(HitKind.RunStop, runRect);
+        }
 
         // Status dot + text.
         float statusTextW = Measure(Theme.Body13, vm.StatusText);
@@ -141,23 +153,29 @@ public sealed class SceneBuilder
         var knownColour = vm.KnownOn ? (vm.WithPartner ? Theme.Partner : Theme.Known) : Theme.BorderStrong;
         GroupLabel(kx, vm.IsPartnerMode ? "Partner" : "Known hand", knownColour);
         float knownRight = vm.KnownOn ? Layout.KnownGroupRightOn : Layout.KnownGroupRightOff;
-        Switch(new RectF(knownRight - Layout.SwitchWidth, Layout.GroupLabelY + 1, Layout.SwitchWidth, Layout.SwitchHeight),
-            vm.KnownOn, knownColour);
+        var switchRect = new RectF(knownRight - Layout.SwitchWidth, Layout.GroupLabelY + 1, Layout.SwitchWidth, Layout.SwitchHeight);
+        Switch(switchRect, vm.KnownOn, knownColour);
+        Hit(HitKind.KnownSwitch, switchRect);
         if (vm.KnownOn)
         {
             Slot(vm, ViewModel.Known1, off: false);
             Slot(vm, ViewModel.Known2, off: false);
             Segment(Layout.Slots[ViewModel.Known1].Y, "Against you", "heads-up", !vm.WithPartner, Theme.Known);
+            Hit(HitKind.Against, SegmentRect(Layout.Slots[ViewModel.Known1].Y));
             Segment(Layout.Slots[ViewModel.Known1].Y + Layout.SegmentHeight + Layout.SegmentGap, "With you",
                 "partner · team", vm.WithPartner, Theme.Partner);
+            Hit(HitKind.With, SegmentRect(Layout.Slots[ViewModel.Known1].Y + Layout.SegmentHeight + Layout.SegmentGap));
         }
         else
         {
+            // Off slots take no input (design notes: "off: no input"); the button over them turns the hand on.
             Slot(vm, ViewModel.Known1, off: true);
             Slot(vm, ViewModel.Known2, off: true);
             const string add = "+ Known hand";
             float w = ButtonWidth(add, null, 14);
-            Button(new RectF(kx + 24, Layout.Slots[ViewModel.Known1].CentreY - 18, w, 36), add, null, ButtonKind.Default, false);
+            var addRect = new RectF(kx + 24, Layout.Slots[ViewModel.Known1].CentreY - 18, w, 36);
+            Button(addRect, add, null, ButtonKind.Default, false);
+            Hit(HitKind.AddKnown, addRect);
         }
 
         float sepX = knownRight + 20;
@@ -180,9 +198,21 @@ public sealed class SceneBuilder
             Rect(new RectF(plus.CentreX - 5, plus.CentreY - 0.75f, 10, 1.5f), Theme.Text);
             Rect(new RectF(plus.CentreX - 0.75f, plus.CentreY - 5, 1.5f, 10), Theme.Text);
 
+            // The stepper and pips take input only when enabled (disabled at 40% in heads-up).
+            if (!vm.HeadsUp)
+            {
+                Hit(HitKind.OpponentMinus, minus);
+                Hit(HitKind.OpponentPlus, plus);
+            }
+
             for (int i = 0; i < 9; i++)
             {
                 var pip = new RectF(ox + i * Layout.PipPitch, Layout.PipY, Layout.PipSize, Layout.PipSize);
+                if (!vm.HeadsUp)
+                {
+                    Hit(HitKind.Pip, pip, i + 1);
+                }
+
                 if (i < vm.ShownOpponents)
                 {
                     RRect(pip, Layout.PipSize / 2f, Theme.Opp);
@@ -215,11 +245,13 @@ public sealed class SceneBuilder
 
         // Clear buttons and the warn line.
         float clearCardW = ButtonWidth("Clear card", "Bksp", 10);
-        Button(new RectF(Layout.LeftInnerRight - clearCardW, Layout.ClearCardY, clearCardW, Layout.GhostButtonHeight),
-            "Clear card", "Bksp", ButtonKind.Ghost, false);
+        var clearCard = new RectF(Layout.LeftInnerRight - clearCardW, Layout.ClearCardY, clearCardW, Layout.GhostButtonHeight);
+        Button(clearCard, "Clear card", "Bksp", ButtonKind.Ghost, false);
+        Hit(HitKind.ClearCard, clearCard);
         float clearAllW = ButtonWidth("Clear all", "Shift Bksp", 10);
-        Button(new RectF(Layout.LeftInnerRight - clearAllW, Layout.ClearAllY, clearAllW, Layout.GhostButtonHeight),
-            "Clear all", "Shift Bksp", ButtonKind.Ghost, false);
+        var clearAll = new RectF(Layout.LeftInnerRight - clearAllW, Layout.ClearAllY, clearAllW, Layout.GhostButtonHeight);
+        Button(clearAll, "Clear all", "Shift Bksp", ButtonKind.Ghost, false);
+        Hit(HitKind.ClearAll, clearAll);
 
         string? gate = vm.Gate();
         if (gate is not null && vm.AnyCard)
@@ -298,9 +330,11 @@ public sealed class SceneBuilder
         RRect(new RectF(knobX, r.Y + 2, 14, 14), 7, on ? Theme.White : Theme.Text2);
     }
 
+    private static RectF SegmentRect(float y) => new(Layout.SegmentX, y, Layout.SegmentWidth, Layout.SegmentHeight);
+
     private void Segment(float y, string title, string sub, bool on, Rgba colour)
     {
-        var r = new RectF(Layout.SegmentX, y, Layout.SegmentWidth, Layout.SegmentHeight);
+        var r = SegmentRect(y);
         Bordered(r, 8, on ? colour.WithAlpha(Theme.SegmentOnAlpha) : Theme.Surface2, on ? colour : Theme.Border);
         Text(Theme.Button13Line16, title, r.X + 11, r.Y + 7, Theme.Text);
         Text(Theme.Medium12, sub, r.X + 11, r.Y + 23, Theme.Text2);
@@ -313,6 +347,11 @@ public sealed class SceneBuilder
         var card = vm.Slots[index];
         bool selected = vm.SelectedSlot == index && !off;
         bool hover = vm.HoverSlot == index && !off;
+        if (!off)
+        {
+            Hit(HitKind.Slot, r, index);
+        }
+
         WithOpacity(off ? Theme.OffAlpha : 1f, () =>
         {
             if (card is null)
@@ -334,6 +373,7 @@ public sealed class SceneBuilder
                 if (hover)
                 {
                     var x = new RectF(r.Right - 12, r.Y - 8, 20, 20);
+                    Hit(HitKind.SlotClear, x, index);
                     RRect(x, 10, Theme.BorderStrong);
                     RRect(x.Inflate(-1), 9, Theme.Surface3);
                     Text(Theme.Caption12Tight, "✕", x.CentreX, x.CentreY - 8, Theme.Text2, Align.Centre);
@@ -369,20 +409,45 @@ public sealed class SceneBuilder
         Text(Theme.Caps, "Deck", Layout.LeftInnerX + 15, cy - 8, Theme.Text);
         Text(Theme.Caps, "Opponent range", Layout.LeftInnerX + 3 + 24 + deckW + 2 + 12, cy - 8, Theme.Text3);
 
-        // Typed-entry field with its placeholder ('›' is not baked; '>' stands in).
+        // Typed-entry field ('›' is not baked; '>' stands in): placeholder when idle, the typed buffer with a caret
+        // and an accent border while typing, and a red border with the message inline for a rejected card
+        // (design notes, "Card entry").
         float ex = Layout.LeftInnerX + tabsW + 12;
-        Bordered(new RectF(ex, y, Layout.LeftInnerRight - ex, Layout.DeckHeadHeight), 8, Theme.Surface2, Theme.BorderStrong);
+        var entry = new RectF(ex, y, Layout.LeftInnerRight - ex, Layout.DeckHeadHeight);
+        var entryBorder = vm.EntryError is not null ? Theme.Error
+            : vm.TypedBuffer.Length > 0 ? Theme.You
+            : Theme.BorderStrong;
+        Bordered(entry, 8, Theme.Surface2, entryBorder);
         Text(Theme.Entry, ">", ex + 13, cy - 10, Theme.Text3);
-        string slotName = vm.SelectedSlot >= 0 ? ViewModel.SlotNames[vm.SelectedSlot] : "the next slot";
-        Text(Theme.Entry, $"Type cards into {slotName}…  e.g.  As Kd  10h  qc", ex + 13 + Measure(Theme.Entry, ">") + 8,
-            cy - 10, Theme.Text3);
+        float tx = ex + 13 + Measure(Theme.Entry, ">") + 8;
+        if (vm.EntryError is not null || vm.TypedBuffer.Length > 0)
+        {
+            Text(Theme.Entry, vm.TypedBuffer, tx, cy - 10, Theme.Text);
+            float bufferW = vm.TypedBuffer.Length > 0 ? Measure(Theme.Entry, vm.TypedBuffer) : 0;
+            if (vm.EntryError is not null)
+            {
+                Text(Theme.Entry, vm.EntryError, tx + bufferW + (bufferW > 0 ? 12 : 0), cy - 10, Theme.ErrorText);
+            }
+            else
+            {
+                Rect(new RectF(tx + bufferW + 1, cy - 8, 1, 16), Theme.You); // caret
+            }
+        }
+        else
+        {
+            string slotName = vm.SelectedSlot >= 0 ? ViewModel.SlotNames[vm.SelectedSlot] : "the next slot";
+            Text(Theme.Entry, $"Type cards into {slotName}…  e.g.  As Kd  10h  qc", tx, cy - 10, Theme.Text3);
+        }
 
-        // 13×4 deck: rows ♠ ♥ ♦ ♣, columns A → 2.
+        // 13×4 deck: rows ♠ ♥ ♦ ♣, columns A → 2. Every cell is clickable (a used card selects its slot).
         for (int row = 0; row < 4; row++)
         {
             for (int column = 0; column < 13; column++)
             {
-                DeckCell(vm, new Card(Card.MaxRank - column, DeckRows[row]), Layout.DeckCell(row, column));
+                var card = new Card(Card.MaxRank - column, DeckRows[row]);
+                var cell = Layout.DeckCell(row, column);
+                Hit(HitKind.DeckCard, cell, card.Index);
+                DeckCell(vm, card, cell);
             }
         }
     }

@@ -20,7 +20,10 @@ public sealed record CaptureSettings
     /// <summary>Forced window size "WxH", e.g. 1152x720.</summary>
     public const string WindowKey = "PPP_WINDOW";
 
-    public static readonly string[] AllKeys = [StateKey, ShotDirKey, ShotExitKey, WindowKey];
+    /// <summary>Scripted input for the live app, "t:click=x/y,t:move=x/y,t:key=As" (see <see cref="Tools.InputScript"/>).</summary>
+    public const string InputScriptKey = "PPP_INPUT_SCRIPT";
+
+    public static readonly string[] AllKeys = [StateKey, ShotDirKey, ShotExitKey, WindowKey, InputScriptKey];
 
     /// <summary>The state letter (a–f), or null for the default view (state a's deal).</summary>
     public char? State { get; init; }
@@ -33,7 +36,12 @@ public sealed record CaptureSettings
 
     public int? WindowHeight { get; init; }
 
-    /// <summary>Any PPP_SHOT_* or PPP_WINDOW key is set: the window size is fixed and SDL tweaks are skipped.</summary>
+    /// <summary>The raw input script, or null when unset or blank (only the live app, PPP_STATE unset, uses it).</summary>
+    public string? InputScript { get; init; }
+
+    /// <summary>
+    /// Any PPP_SHOT_*, PPP_WINDOW or PPP_INPUT_SCRIPT key is set: the window size is fixed and SDL tweaks are skipped.
+    /// </summary>
     public bool IsCheckMode { get; init; }
 
     /// <summary>The state the app shows ('a' when none is given).</summary>
@@ -49,6 +57,7 @@ public sealed record CaptureSettings
         string? dir = get(ShotDirKey);
         string? exit = get(ShotExitKey);
         string? window = get(WindowKey);
+        string? script = get(InputScriptKey);
         var size = ParseWindow(window);
         return new CaptureSettings
         {
@@ -57,7 +66,9 @@ public sealed record CaptureSettings
             ShotExit = exit == "1",
             WindowWidth = size?.Width,
             WindowHeight = size?.Height,
-            IsCheckMode = !string.IsNullOrEmpty(dir) || !string.IsNullOrEmpty(exit) || !string.IsNullOrEmpty(window),
+            InputScript = string.IsNullOrWhiteSpace(script) ? null : script,
+            IsCheckMode = !string.IsNullOrEmpty(dir) || !string.IsNullOrEmpty(exit) || !string.IsNullOrEmpty(window)
+                || !string.IsNullOrEmpty(script),
         };
     }
 

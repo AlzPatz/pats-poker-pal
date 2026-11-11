@@ -8,6 +8,23 @@ public readonly record struct WindowFit(float Scale, float OffsetX, float Offset
 
     /// <summary>Virtual y (1280×800 space) to window pixels, y down.</summary>
     public float Y(float vy) => vy * Scale + OffsetY;
+
+    /// <summary>
+    /// Window pixels (origin top-left) back to the 1280×800 virtual space. False for points in the bands or
+    /// outside the window's virtual frame, so pointer input there is ignored.
+    /// </summary>
+    public bool TryToVirtual(float px, float py, out float vx, out float vy)
+    {
+        if (Scale <= 0 || float.IsNaN(px) || float.IsNaN(py))
+        {
+            vx = vy = 0;
+            return false;
+        }
+
+        vx = (px - OffsetX) / Scale;
+        vy = (py - OffsetY) / Scale;
+        return vx >= 0 && vx < WindowLayout.VirtualWidth && vy >= 0 && vy < WindowLayout.VirtualHeight;
+    }
 }
 
 /// <summary>

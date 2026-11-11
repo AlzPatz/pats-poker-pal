@@ -109,4 +109,24 @@ public class CaptureSettingsTests
     {
         Assert.False(From(("PPP_STATE", "b")).IsCheckMode);
     }
+
+    [Fact]
+    public void The_input_script_is_the_fifth_key_and_turns_on_check_mode()
+    {
+        Assert.Equal("PPP_INPUT_SCRIPT", CaptureSettings.InputScriptKey);
+        Assert.Equal("PPP_STATE|PPP_SHOT_DIR|PPP_SHOT_EXIT|PPP_WINDOW|PPP_INPUT_SCRIPT", string.Join("|", CaptureSettings.AllKeys));
+
+        var s = From(("PPP_INPUT_SCRIPT", "30:click=61/558,60:key=As"));
+        Assert.Equal("30:click=61/558,60:key=As", s.InputScript);
+        Assert.True(s.IsCheckMode);
+        Assert.Null(s.State);
+        Assert.False(s.WantsShot);
+    }
+
+    [Fact]
+    public void No_input_script_by_default_and_blank_is_none()
+    {
+        Assert.Null(From().InputScript);
+        Assert.Null(From(("PPP_INPUT_SCRIPT", "  ")).InputScript);
+    }
 }

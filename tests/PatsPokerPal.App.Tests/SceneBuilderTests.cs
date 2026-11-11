@@ -191,6 +191,43 @@ public class SceneBuilderTests
     }
 
     [Fact]
+    public void Idle_entry_shows_the_placeholder_with_a_plain_border()
+    {
+        var ops = Build(MockStates.Deal('f'));
+        Assert.Contains(ops.OfType<TextOp>(), t => t.Text.StartsWith("Type cards into Flop 3", StringComparison.Ordinal) && t.Colour == Theme.Text3);
+        Assert.DoesNotContain(ops.OfType<OutlineOp>(), o => o.Colour == Theme.Error);
+    }
+
+    [Fact]
+    public void Entry_with_a_typed_buffer_shows_the_text_a_caret_and_an_accent_border()
+    {
+        var ops = Build(MockStates.Deal('b') with { TypedBuffer = "10" });
+        var text = Assert.Single(ops.OfType<TextOp>(), t => t.Text == "10" && t.Style == Theme.Entry);
+        Assert.Equal(Theme.Text, text.Colour);
+        Assert.DoesNotContain(ops.OfType<TextOp>(), t => t.Text.StartsWith("Type cards into", StringComparison.Ordinal));
+
+        // The entry border: a 1 px ring, 36 tall, at the deck head row, in the accent colour.
+        Assert.Contains(ops.OfType<OutlineOp>(), o => o.Colour == Theme.You && Near(o.Rect.Y, Layout.DeckHeadY)
+            && Near(o.Rect.H, Layout.DeckHeadHeight) && Near(o.Thickness, 1) && Near(o.Rect.Right, Layout.LeftInnerRight));
+
+        // The caret: a 1 px accent bar just after the text.
+        Assert.Contains(ops.OfType<RectOp>(), r => r.Colour == Theme.You && Near(r.Rect.W, 1) && r.Rect.X > text.X
+            && r.Rect.Y > Layout.DeckHeadY && r.Rect.Bottom < Layout.DeckHeadY + Layout.DeckHeadHeight);
+    }
+
+    [Fact]
+    public void Entry_with_an_error_shows_the_message_in_error_text_with_a_red_border()
+    {
+        var ops = Build(MockStates.Deal('b') with { EntryError = "A♠ is already in use", EntryErrorUntil = 2 });
+        var message = Assert.Single(ops.OfType<TextOp>(), t => t.Text == "A♠ is already in use");
+        Assert.Equal(Theme.ErrorText, message.Colour);
+        Assert.Equal(Theme.Entry, message.Style);
+        var border = Assert.Single(ops.OfType<OutlineOp>(), o => o.Colour == Theme.Error);
+        Assert.True(Near(border.Rect.Y, Layout.DeckHeadY) && Near(border.Rect.H, Layout.DeckHeadHeight) && Near(border.Rect.Right, Layout.LeftInnerRight));
+        Assert.DoesNotContain(ops.OfType<TextOp>(), t => t.Text.StartsWith("Type cards into", StringComparison.Ordinal));
+    }
+
+    [Fact]
     public void Most_likely_cell_is_bold_in_the_column_colour_on_a_12_percent_pill()
     {
         var ops = Build(BuiltStates.Get('c'));

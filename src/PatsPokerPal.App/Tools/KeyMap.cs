@@ -1,0 +1,102 @@
+using PatsPokerPal.App.Ui;
+using Yak2D;
+
+namespace PatsPokerPal.App.Tools;
+
+/// <summary>One key event for the input rules: a key, or a typed character (exactly one is set).</summary>
+public readonly record struct KeyEvent(InputKey? Key, char? Char);
+
+/// <summary>
+/// Yak2D key codes to input events (design notes, "Keys"): Space, Bksp (Shift+Bksp clears all), ← →, + and −
+/// (main row and keypad), and the characters a card can be typed with: A K Q J T, the suits S H D C and the
+/// digits (main row and keypad). Suit glyphs can't come from key codes; they are accepted by the controller and the
+/// input script. Comparisons are plain <c>==</c> because some key codes are aliases of the same value
+/// (e.g. KeypadSubtract / KeypadMinus).
+/// </summary>
+public static class KeyMap
+{
+    private static readonly KeyCode[] MainDigits =
+    [
+        KeyCode.Number0, KeyCode.Number1, KeyCode.Number2, KeyCode.Number3, KeyCode.Number4,
+        KeyCode.Number5, KeyCode.Number6, KeyCode.Number7, KeyCode.Number8, KeyCode.Number9,
+    ];
+
+    private static readonly KeyCode[] KeypadDigits =
+    [
+        KeyCode.Keypad0, KeyCode.Keypad1, KeyCode.Keypad2, KeyCode.Keypad3, KeyCode.Keypad4,
+        KeyCode.Keypad5, KeyCode.Keypad6, KeyCode.Keypad7, KeyCode.Keypad8, KeyCode.Keypad9,
+    ];
+
+    private static readonly (KeyCode Code, char Char)[] Letters =
+    [
+        (KeyCode.A, 'A'), (KeyCode.K, 'K'), (KeyCode.Q, 'Q'), (KeyCode.J, 'J'), (KeyCode.T, 'T'),
+        (KeyCode.S, 'S'), (KeyCode.H, 'H'), (KeyCode.D, 'D'), (KeyCode.C, 'C'),
+    ];
+
+    /// <summary>The events for this update's pressed keys, in order; unmapped keys are skipped.</summary>
+    public static IReadOnlyList<KeyEvent> Events(IEnumerable<KeyCode> pressed, bool shift)
+    {
+        var events = new List<KeyEvent>();
+        foreach (var code in pressed)
+        {
+            if (Map(code, shift) is { } e)
+            {
+                events.Add(e);
+            }
+        }
+
+        return events;
+    }
+
+    /// <summary>One key code to its event, or null when the key does nothing.</summary>
+    public static KeyEvent? Map(KeyCode code, bool shift)
+    {
+        if (code == KeyCode.Space)
+        {
+            return new KeyEvent(InputKey.Space, null);
+        }
+
+        if (code == KeyCode.BackSpace)
+        {
+            return new KeyEvent(shift ? InputKey.ShiftBackspace : InputKey.Backspace, null);
+        }
+
+        if (code == KeyCode.Left)
+        {
+            return new KeyEvent(InputKey.Left, null);
+        }
+
+        if (code == KeyCode.Right)
+        {
+            return new KeyEvent(InputKey.Right, null);
+        }
+
+        if (code == KeyCode.Plus || code == KeyCode.KeypadAdd || code == KeyCode.KeypadPlus)
+        {
+            return new KeyEvent(InputKey.Plus, null);
+        }
+
+        if (code == KeyCode.Minus || code == KeyCode.KeypadSubtract || code == KeyCode.KeypadMinus)
+        {
+            return new KeyEvent(InputKey.Minus, null);
+        }
+
+        for (int i = 0; i < 10; i++)
+        {
+            if (code == MainDigits[i] || code == KeypadDigits[i])
+            {
+                return new KeyEvent(null, (char)('0' + i));
+            }
+        }
+
+        foreach (var (letter, ch) in Letters)
+        {
+            if (code == letter)
+            {
+                return new KeyEvent(null, ch);
+            }
+        }
+
+        return null;
+    }
+}

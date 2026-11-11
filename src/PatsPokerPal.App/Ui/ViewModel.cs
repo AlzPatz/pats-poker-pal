@@ -60,7 +60,7 @@ public sealed record ViewModel
     /// <summary>The selected slot (the "next card" ring), or −1.</summary>
     public int SelectedSlot { get; init; } = -1;
 
-    /// <summary>The slot under the pointer, or −1 (draw-time state only; no input in this ticket).</summary>
+    /// <summary>The slot under the pointer, or −1 (draw-time state only).</summary>
     public int HoverSlot { get; init; } = -1;
 
     /// <summary>The deck card under the pointer (draw-time state only).</summary>
@@ -70,7 +70,44 @@ public sealed record ViewModel
 
     public OddsSnapshot? Odds { get; init; }
 
+    // ---- typed card entry (InputController) ----
+
+    /// <summary>The partly typed card, e.g. "1", "10" or "K" (upper-cased); empty when nothing is pending.</summary>
+    public string TypedBuffer { get; init; } = "";
+
+    /// <summary>The inline message for a rejected typed card ("K♦ is already in use"), or null.</summary>
+    public string? EntryError { get; init; }
+
+    /// <summary>When <see cref="EntryError"/> stops showing, in fixed-step seconds (ticks / 60).</summary>
+    public double EntryErrorUntil { get; init; }
+
+    /// <summary>
+    /// A typed card was just placed, so the next Space is the separator of "As Kd" rather than Run/Stop.
+    /// </summary>
+    public bool EntrySeparatorPending { get; init; }
+
     // ---- derived ----
+
+    /// <summary>
+    /// Everything the engine run depends on (the nine slots, the known-hand switch, partner mode and opponents):
+    /// the engine host restarts the run whenever this changes.
+    /// </summary>
+    public string DealKey
+    {
+        get
+        {
+            var parts = new string[SlotCount + 3];
+            for (int i = 0; i < SlotCount; i++)
+            {
+                parts[i] = Slots[i]?.ToString() ?? "-";
+            }
+
+            parts[SlotCount] = KnownOn ? "K" : "k";
+            parts[SlotCount + 1] = WithPartner ? "W" : "w";
+            parts[SlotCount + 2] = Opponents.ToString(CultureInfo.InvariantCulture);
+            return string.Join(' ', parts);
+        }
+    }
     public bool HeadsUp => KnownOn && !WithPartner;
 
     public bool IsPartnerMode => KnownOn && WithPartner;
