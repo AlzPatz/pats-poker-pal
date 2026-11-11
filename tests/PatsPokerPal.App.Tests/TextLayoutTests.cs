@@ -136,11 +136,11 @@ public class TextLayoutTests
     }
 
     [Theory]
-    [InlineData("pp_sans400", 12)]
-    [InlineData("pp_sans600", 18)]
-    [InlineData("pp_sans700", 8)]
-    [InlineData("pp_mono500", 12)]
-    [InlineData("pp_mono600", 17)]
+    [InlineData("pp_sans400", 18)]
+    [InlineData("pp_sans600", 27)]
+    [InlineData("pp_sans700", 13)]
+    [InlineData("pp_mono500", 21)]
+    [InlineData("pp_mono600", 30)]
     public void Fnt_parser_loads_every_baked_size_of_each_family(string family, int sizes)
     {
         var f = FontFamily.Load(RepoPaths.Fonts, family);

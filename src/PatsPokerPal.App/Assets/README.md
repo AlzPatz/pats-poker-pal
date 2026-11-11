@@ -13,17 +13,17 @@ Assets/
 
 ## Fonts
 
-All fonts use AngelCode BMFont text format, the only format Yak2D 1.2.3 reads (`Yak2D.Font/SubFontGenerator.cs`). Each page is white RGBA with coverage in alpha, so `DrawString`'s colour tints it. Each glyph has a 1 px transparent border and offsets that allow for it (`padding=1,1,1,1`). Every subfont has a single page, between 128×128 and 1024×512.
+All fonts use AngelCode BMFont text format, the only format Yak2D 1.2.3 reads (`Yak2D.Font/SubFontGenerator.cs`). Each page is white RGBA with coverage in alpha, so `DrawString`'s colour tints it. Each glyph has a 1 px transparent border and offsets that allow for it (`padding=1,1,1,1`). Every subfont has a single page, between 128×128 and 1024×1024. Scales up to ×3 cover the laptop's default window (scale 2.16), maximised (2.53) and fullscreen (2.7) without upscaling text.
 
-| LoadFont name | face | weight | style-guide / mock sizes | baked sizes (×1, ×1.5, ×2, rounded half up) |
+| LoadFont name | face | weight | style-guide / mock sizes | baked sizes (×1, ×1.5, ×2, ×2.5, ×3, rounded half up) |
 |---|---|---|---|---|
-| `pp_sans400` | Noto Sans | 400 | 11 12 13 14 | 11 12 13 14 17 18 20 21 22 24 26 28 |
-| `pp_sans600` | Noto Sans | 600 | 11 12 13 14 16 18 20 | 11 12 13 14 16 17 18 20 21 22 24 26 27 28 30 32 36 40 |
-| `pp_sans700` | Noto Sans | 700 | 12 18 26 | 12 18 24 26 27 36 39 52 |
-| `pp_mono500` | Noto Sans Mono | 500 | 11 12 13 14 | 11 12 13 14 17 18 20 21 22 24 26 28 |
-| `pp_mono600` | Noto Sans Mono | 600 | 12 13 14 22 28 40 | 12 13 14 18 20 21 22 24 26 28 33 40 42 44 56 60 80 |
+| `pp_sans400` | Noto Sans | 400 | 11 12 13 14 | 11 12 13 14 17 18 20 21 22 24 26 28 30 33 35 36 39 42 |
+| `pp_sans600` | Noto Sans | 600 | 11 12 13 14 16 18 20 | 11 12 13 14 16 17 18 20 21 22 24 26 27 28 30 32 33 35 36 39 40 42 45 48 50 54 60 |
+| `pp_sans700` | Noto Sans | 700 | 12 18 26 | 12 18 24 26 27 30 36 39 45 52 54 65 78 |
+| `pp_mono500` | Noto Sans Mono | 500 | 10 11 12 13 14 | 10 11 12 13 14 15 17 18 20 21 22 24 25 26 28 30 33 35 36 39 42 |
+| `pp_mono600` | Noto Sans Mono | 600 | 10 12 13 14 22 28 40 | 10 12 13 14 15 18 20 21 22 24 25 26 28 30 33 35 36 39 40 42 44 55 56 60 66 70 80 84 100 120 |
 
-The size lists are the style guide's Type table plus what the mock's CSS actually uses. The extras are Sans 600 12 (the made-hand line's bold), Mono 500 11 (`kbd` chips) and Sans 600 18 (the stepper's − / +, 500 in the mock). The mock also uses Sans 500 at 12/13 (segmented buttons, the state switcher), which has no family of its own here: draw it with `pp_sans600`, or ask for a `pp_sans500` bake.
+The size lists are the style guide's Type table plus what the mock's CSS actually uses. The extras are Sans 600 12 (the made-hand line's bold), Mono 500 11 (`kbd` chips), Mono 500/600 10 (the range grid's cells) and Sans 600 18 (the stepper's − / +, 500 in the mock). The mock also uses Sans 500 at 12/13 (segmented buttons, the state switcher), which has no family of its own here: draw it with `pp_sans600`, or ask for a `pp_sans500` bake.
 
 **Characters (110 per subfont):** ASCII 32–126 plus `± · … — ▲ ✕ ■ ▶ ▸ × → ♠ ♥ ♦ ♣` (`▸ ×` added in bc5b694; `make_fonts.py` takes any of these from Symbols 2 only when the main font lacks it).
 - Sans takes `▲ ✕ ■ ▶ → ♠ ♥ ♦ ♣` from Noto Sans Symbols 2.

@@ -20,10 +20,10 @@ FAMILIES = {
     "pp_sans600": (SANS, 600, [11, 12, 13, 14, 16, 18, 20]),
     # caps 11, made hand 12, buttons/body 13-14, app name 16, headline 20; 18 for the mock's 500-weight stepper -/+
     "pp_sans700": (SANS, 700, [12, 18, 26]),                # mini-card rank 12, deck rank 18, slot rank 26
-    "pp_mono500": (MONO, 500, [11, 12, 13, 14]),            # kbd chips 11, legend 12, table/±margin 13, entry 14
-    "pp_mono600": (MONO, 600, [12, 13, 14, 22, 28, 40]),    # table numbers 600, secondary eq 22, opp count 28, headline 40
+    "pp_mono500": (MONO, 500, [10, 11, 12, 13, 14]),            # kbd chips 11, legend 12, table/±margin 13, entry 14
+    "pp_mono600": (MONO, 600, [10, 12, 13, 14, 22, 28, 40]),    # table numbers 600, secondary eq 22, opp count 28, headline 40
 }
-SCALES = [1, 1.5, 2]
+SCALES = [1, 1.5, 2, 2.5, 3]
 
 EXTRA = "±·…—▲✕■▶▸×→♠♥♦♣"
 CHARS = [chr(c) for c in range(32, 127)] + list(EXTRA)
