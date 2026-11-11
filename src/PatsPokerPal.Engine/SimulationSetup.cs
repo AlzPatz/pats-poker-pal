@@ -45,7 +45,17 @@ public sealed class SimulationSetup
     /// <summary>Board cards: 0, 3, 4 or 5.</summary>
     public Card[] Board { get; init; } = [];
 
+    /// <summary>The range every random opponent plays (null = any two). Never applies to the known hands.</summary>
+    public Range? OpponentRange { get; init; }
+
+    /// <summary>Share of random-opponent hands dealt as any two cards instead of from the range, 0..100.</summary>
+    public int BluffPercent { get; init; }
+
     public bool HasSecondHand => SecondHole.Length > 0;
+
+    /// <summary>True when random opponents are dealt from a range narrower than any two.
+    /// False with no random opponents (heads-up, no-opponent), whatever the range.</summary>
+    public bool HasOpponentRange => RandomOpponents > 0 && OpponentRange is { IsAnyTwo: false };
 
     public SimulationMode Mode =>
         HasSecondHand
@@ -81,6 +91,16 @@ public sealed class SimulationSetup
         if (RandomOpponents < 0 || RandomOpponents > MaxRandomOpponents)
         {
             return "Random opponents must be between 0 and 9.";
+        }
+
+        if (BluffPercent < 0 || BluffPercent > 100)
+        {
+            return "Bluffing must be between 0 and 100 percent.";
+        }
+
+        if (OpponentRange is { IsEmpty: true })
+        {
+            return "The opponent range is empty.";
         }
 
         Span<bool> seen = stackalloc bool[52];

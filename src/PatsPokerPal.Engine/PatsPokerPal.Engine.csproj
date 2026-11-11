@@ -10,4 +10,8 @@
     <InternalsVisibleTo Include="PatsPokerPal.Engine.Tests" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="Data/preflop-order.tsv" LogicalName="PatsPokerPal.Engine.Data.preflop-order.tsv" />
+  </ItemGroup>
+
 </Project>
