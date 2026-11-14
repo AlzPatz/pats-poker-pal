@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Yak2D;
 
 namespace PatsPokerPal.App.Ui;
 
@@ -78,6 +79,23 @@ public sealed record WindowPlacement(int X, int Y, int Width, int Height, bool M
 
         var (defW, defH) = WindowLayout.DefaultSize(first.Width, first.Height);
         return new OpenPlan(defW, defH, 0, null, saved.Maximised);
+    }
+
+    /// <summary>
+    /// The position to put the window back at after a display-state change, or null for none. Leaving fullscreen
+    /// (borderless or exclusive) into a normal window returns the last normal rect's position, because the platform
+    /// restores it as the frame top while the display reports the client top, so the window would land a title bar
+    /// lower each time. Every other change, or no rect known, returns null.
+    /// </summary>
+    public static (int X, int Y)? AfterStateChange(DisplayState previous, DisplayState current, PixelRect? normalRect)
+    {
+        bool leftFullscreen = FullscreenPolicy.IsFullscreen(previous);
+        if (leftFullscreen && current == DisplayState.Normal && normalRect is { } r)
+        {
+            return (r.X, r.Y);
+        }
+
+        return null;
     }
 
     /// <summary>The saved placement, or null when the file is missing, unreadable, not JSON or has no positive size. Never throws.</summary>

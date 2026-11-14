@@ -60,6 +60,7 @@ public sealed class PokerPalApp : IApplication
     private (int Width, int Height) _minSize = (WindowLayout.MinWidth, WindowLayout.MinHeight);
     private PixelRect? _normalRect;
     private bool _maximised;
+    private DisplayState _previousState = DisplayState.Normal;
 
     /// <param name="settings">The capture / check settings.</param>
     /// <param name="placementPath">Where the window placement is kept; defaults to <see cref="WindowPlacement.DefaultPath"/>.</param>
@@ -330,6 +331,7 @@ public sealed class PokerPalApp : IApplication
             // One shot: the minimum for the display the window opened on, then the saved position (set here, not
             // in the startup config, so it doesn't drift by the title bar each run), then maximise.
             _minimumSizeTried = true;
+            _previousState = yak.Display.DisplayState;
             SdlWindow.TrySetMinimumSize(_minSize.Width, _minSize.Height);
             if (_plan is { } p)
             {
@@ -347,17 +349,26 @@ public sealed class PokerPalApp : IApplication
                 }
             }
         }
-        else if (_persists)
+        else if (!_settings.IsCheckMode)
         {
-            // Track the last normal-state rect and the maximised flag; fullscreen leaves both as they were.
+            // Leaving fullscreen into a normal window: put it back at the last normal position (the platform would
+            // restore it a title bar lower), and don't record the live position on that frame.
             var st = yak.Display.DisplayState;
-            if (st == DisplayState.Normal)
+            var restoreAt = WindowPlacement.AfterStateChange(_previousState, st, _normalRect);
+            _previousState = st;
+            if (restoreAt is { } at)
             {
+                yak.Display.WindowPositionX = at.X;
+                yak.Display.WindowPositionY = at.Y;
+            }
+            else if (_persists && st == DisplayState.Normal)
+            {
+                // Track the last normal-state rect and the maximised flag; fullscreen leaves both as they were.
                 _normalRect = new PixelRect(
                     Convert.ToInt32(yak.Display.WindowPositionX), Convert.ToInt32(yak.Display.WindowPositionY), w, h);
             }
 
-            if (st == DisplayState.Normal || st == DisplayState.Maximised)
+            if (_persists && (st == DisplayState.Normal || st == DisplayState.Maximised))
             {
                 _maximised = st == DisplayState.Maximised;
             }

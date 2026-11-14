@@ -1,4 +1,5 @@
 using PatsPokerPal.App.Ui;
+using Yak2D;
 
 namespace PatsPokerPal.App.Tests;
 
@@ -6,6 +7,38 @@ namespace PatsPokerPal.App.Tests;
 public class WindowPlacementTests
 {
     private static readonly PixelRect Laptop = new(0, 64, 3456, 2096);
+    private static readonly PixelRect NormalRect = new(346, 290, 2764, 1728);
+
+    [Fact]
+    public void Leaving_borderless_fullscreen_into_normal_restores_the_normal_position()
+    {
+        Assert.Equal<(int X, int Y)?>((346, 290), WindowPlacement.AfterStateChange(DisplayState.BorderlessFullScreen, DisplayState.Normal, NormalRect));
+    }
+
+    [Fact]
+    public void Leaving_exclusive_fullscreen_into_normal_restores_the_normal_position()
+    {
+        Assert.Equal<(int X, int Y)?>((346, 290), WindowPlacement.AfterStateChange(DisplayState.FullScreen, DisplayState.Normal, NormalRect));
+    }
+
+    [Fact]
+    public void Leaving_fullscreen_into_maximised_restores_nothing()
+    {
+        Assert.Null(WindowPlacement.AfterStateChange(DisplayState.BorderlessFullScreen, DisplayState.Maximised, NormalRect));
+    }
+
+    [Fact]
+    public void Staying_normal_restores_nothing()
+    {
+        Assert.Null(WindowPlacement.AfterStateChange(DisplayState.Normal, DisplayState.Normal, NormalRect));
+    }
+
+    [Fact]
+    public void No_normal_rect_restores_nothing()
+    {
+        Assert.Null(WindowPlacement.AfterStateChange(DisplayState.BorderlessFullScreen, DisplayState.Normal, null));
+        Assert.Null(WindowPlacement.AfterStateChange(DisplayState.FullScreen, DisplayState.Normal, null));
+    }
 
     [Fact]
     public void Nothing_saved_opens_at_the_default_size_centred_on_display_0()
