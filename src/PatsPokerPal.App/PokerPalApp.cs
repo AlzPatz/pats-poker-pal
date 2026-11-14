@@ -61,6 +61,7 @@ public sealed class PokerPalApp : IApplication
     private PixelRect? _normalRect;
     private bool _maximised;
     private DisplayState _previousState = DisplayState.Normal;
+    private int _settleFrames;
 
     /// <param name="settings">The capture / check settings.</param>
     /// <param name="placementPath">Where the window placement is kept; defaults to <see cref="WindowPlacement.DefaultPath"/>.</param>
@@ -352,14 +353,38 @@ public sealed class PokerPalApp : IApplication
         else if (!_settings.IsCheckMode)
         {
             // Leaving fullscreen into a normal window: put it back at the last normal position (the platform would
-            // restore it a title bar lower), and don't record the live position on that frame.
+            // restore it a title bar lower), then hold its position and size there for a settle period because the
+            // window manager can move or resize it again a few frames later. Don't record the live rect meanwhile.
             var st = yak.Display.DisplayState;
             var restoreAt = WindowPlacement.AfterStateChange(_previousState, st, _normalRect);
             _previousState = st;
+            if (st != DisplayState.Normal)
+            {
+                _settleFrames = 0;
+            }
+
             if (restoreAt is { } at)
             {
                 yak.Display.WindowPositionX = at.X;
                 yak.Display.WindowPositionY = at.Y;
+                _settleFrames = WindowPlacement.SettleFrames;
+            }
+            else if (_settleFrames > 0 && _normalRect is { } target)
+            {
+                _settleFrames--;
+                var live = new PixelRect(
+                    Convert.ToInt32(yak.Display.WindowPositionX), Convert.ToInt32(yak.Display.WindowPositionY), w, h);
+                var (setPosition, setSize) = WindowPlacement.SettleStep(live, target);
+                if (setPosition)
+                {
+                    yak.Display.WindowPositionX = target.X;
+                    yak.Display.WindowPositionY = target.Y;
+                }
+
+                if (setSize)
+                {
+                    yak.Display.SetWindowResolution((uint)target.Width, (uint)target.Height);
+                }
             }
             else if (_persists && st == DisplayState.Normal)
             {

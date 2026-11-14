@@ -41,6 +41,36 @@ public class WindowPlacementTests
     }
 
     [Fact]
+    public void Settle_lasts_60_frames()
+    {
+        Assert.Equal(60, WindowPlacement.SettleFrames);
+    }
+
+    [Fact]
+    public void Settle_step_sets_nothing_when_the_window_is_at_the_normal_rect()
+    {
+        Assert.Equal((false, false), WindowPlacement.SettleStep(NormalRect, NormalRect));
+    }
+
+    [Fact]
+    public void Settle_step_sets_the_position_when_only_y_differs()
+    {
+        Assert.Equal((true, false), WindowPlacement.SettleStep(NormalRect with { Y = 364 }, NormalRect));
+    }
+
+    [Fact]
+    public void Settle_step_sets_the_size_when_only_height_differs()
+    {
+        Assert.Equal((false, true), WindowPlacement.SettleStep(NormalRect with { Height = 1802 }, NormalRect));
+    }
+
+    [Fact]
+    public void Settle_step_sets_both_when_position_and_size_differ()
+    {
+        Assert.Equal((true, true), WindowPlacement.SettleStep(NormalRect with { Y = 138, Height = 1802 }, NormalRect));
+    }
+
+    [Fact]
     public void Nothing_saved_opens_at_the_default_size_centred_on_display_0()
     {
         var plan = WindowPlacement.Plan(null, [Laptop]);

@@ -98,6 +98,16 @@ public sealed record WindowPlacement(int X, int Y, int Width, int Height, bool M
         return null;
     }
 
+    /// <summary>
+    /// Frames to keep putting the window back at the normal rect after leaving fullscreen. The window manager can
+    /// move or resize it again 1–14 frames after the state flips (live probe, 2026-11-14), so one reset loses.
+    /// </summary>
+    public const int SettleFrames = 60;
+
+    /// <summary>During the settle after leaving fullscreen: whether the live window's position and size differ from the target.</summary>
+    public static (bool SetPosition, bool SetSize) SettleStep(PixelRect live, PixelRect target) =>
+        (live.X != target.X || live.Y != target.Y, live.Width != target.Width || live.Height != target.Height);
+
     /// <summary>The saved placement, or null when the file is missing, unreadable, not JSON or has no positive size. Never throws.</summary>
     public static WindowPlacement? Load(string path)
     {
