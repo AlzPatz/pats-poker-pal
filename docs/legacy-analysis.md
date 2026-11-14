@@ -2,6 +2,8 @@
 
 Source: `legacy/PatsPokerPalLite/PatsPokerPalLite/` (read-only). Paths below are relative to that folder. .NET Framework 3.5 WinForms (`PatsPokerPalLite.csproj:13`). `Program.cs` runs `frmPPP`. The Suit Shoot launch (`Application.Run(new frmSuitShoot())`) is commented out there.
 
+> **Line numbers** below refer to the original 2009 files. The copy in `legacy/` has the Suit Shoot hooks removed (see `legacy/README.md`), so in `frmPPP.cs` lines after 26 sit 5 lower and lines after 3158 sit 26 lower; `frmPPP.Designer.cs`, `Program.cs` and the `.csproj` shift likewise. The Suit Shoot files cited here (frmSuitShoot.*, HighScoreTable.cs, FlashingTextDisplay.cs) are not in this repo.
+
 **Scope (per operator):** the UI is being redesigned from scratch. Only the poker logic carries over, so §1 lists features (requirements), not layout.
 
 **How this was checked:** I ported `PokerHandRanker`'s table build to Python and compared it with an independent poker comparator over all 7,462 rank classes, then checked every one of HandNamer's 7,462 strings. The scripts are in `docs/legacy-tools/` beside this file (`ranker.py`, `check_order.py`, `check_names.py`, `bugs.py`). The engine bugs in §4 come from reading the code and were confirmed with concrete hands run through that port.
