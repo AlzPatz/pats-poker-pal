@@ -16,6 +16,7 @@ public enum HitKind
     Pip,
     RunStop,
     ClearCard,
+    ClearBoard,
     ClearAll,
     RangePreset,
     RangeTab,

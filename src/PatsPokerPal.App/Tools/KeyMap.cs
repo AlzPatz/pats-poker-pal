@@ -7,7 +7,8 @@ namespace PatsPokerPal.App.Tools;
 public readonly record struct KeyEvent(InputKey? Key, char? Char);
 
 /// <summary>
-/// Yak2D key codes to input events (design notes, "Keys"): Space, Bksp (Shift+Bksp clears all), ← →, + and −
+/// Yak2D key codes to input events (design notes, "Keys"): Space, Bksp (Ctrl+Bksp clears the board, Shift+Bksp
+/// clears all), ← →, + and −
 /// (main row and keypad), and the characters a card can be typed with: A K Q J T, the suits S H D C and the
 /// digits (main row and keypad). Suit glyphs can't come from key codes; they are accepted by the controller and the
 /// input script. Comparisons are plain <c>==</c> because some key codes are aliases of the same value
@@ -34,12 +35,12 @@ public static class KeyMap
     ];
 
     /// <summary>The events for this update's pressed keys, in order; unmapped keys are skipped.</summary>
-    public static IReadOnlyList<KeyEvent> Events(IEnumerable<KeyCode> pressed, bool shift)
+    public static IReadOnlyList<KeyEvent> Events(IEnumerable<KeyCode> pressed, bool shift, bool ctrl = false)
     {
         var events = new List<KeyEvent>();
         foreach (var code in pressed)
         {
-            if (Map(code, shift) is { } e)
+            if (Map(code, shift, ctrl) is { } e)
             {
                 events.Add(e);
             }
@@ -74,8 +75,11 @@ public static class KeyMap
         return commands;
     }
 
-    /// <summary>One key code to its event, or null when the key does nothing.</summary>
-    public static KeyEvent? Map(KeyCode code, bool shift)
+    /// <summary>
+    /// One key code to its event, or null when the key does nothing. Bksp with Shift is Clear all (Shift wins, so
+    /// Ctrl+Shift+Bksp is Shift+Bksp), with Ctrl Clear board, else Clear card.
+    /// </summary>
+    public static KeyEvent? Map(KeyCode code, bool shift, bool ctrl = false)
     {
         if (code == KeyCode.Space)
         {
@@ -84,7 +88,8 @@ public static class KeyMap
 
         if (code == KeyCode.BackSpace)
         {
-            return new KeyEvent(shift ? InputKey.ShiftBackspace : InputKey.Backspace, null);
+            var key = shift ? InputKey.ShiftBackspace : ctrl ? InputKey.CtrlBackspace : InputKey.Backspace;
+            return new KeyEvent(key, null);
         }
 
         if (code == KeyCode.Left)

@@ -21,6 +21,17 @@ public class KeyMapTests
     }
 
     [Fact]
+    public void Ctrl_Bksp_clears_the_board_and_Ctrl_Shift_Bksp_counts_as_Shift_Bksp()
+    {
+        Assert.Equal(new KeyEvent(InputKey.CtrlBackspace, null), KeyMap.Map(KeyCode.BackSpace, shift: false, ctrl: true));
+        Assert.Equal(new KeyEvent(InputKey.ShiftBackspace, null), KeyMap.Map(KeyCode.BackSpace, shift: true, ctrl: true));
+        Assert.Equal(new KeyEvent(InputKey.Backspace, null), KeyMap.Map(KeyCode.BackSpace, shift: false, ctrl: false));
+        Assert.Equal(new KeyEvent(InputKey.Space, null), KeyMap.Map(KeyCode.Space, shift: false, ctrl: true));
+        Assert.Equal(new[] { new KeyEvent(InputKey.CtrlBackspace, null) }, KeyMap.Events([KeyCode.BackSpace], shift: false, ctrl: true));
+        Assert.Null(KeyMap.Map(KeyCode.ControlLeft, false, true));
+    }
+
+    [Fact]
     public void Plus_and_minus_come_from_the_main_row_and_the_keypad()
     {
         foreach (var code in new[] { KeyCode.Plus, KeyCode.KeypadAdd, KeyCode.KeypadPlus })

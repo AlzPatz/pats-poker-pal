@@ -13,6 +13,15 @@ public enum PointerDrag
     Slider,
 }
 
+/// <summary>The left panel's clear buttons (Card, Board, All), for their hover and held looks; None for none.</summary>
+public enum ClearButton
+{
+    None,
+    Card,
+    Board,
+    All,
+}
+
 public enum RunState
 {
     Running,
@@ -112,6 +121,12 @@ public sealed record ViewModel
 
     /// <summary>What the held left button is doing (set by a click, cleared on release).</summary>
     public PointerDrag Drag { get; init; }
+
+    /// <summary>The enabled clear button under the pointer, or None (draw-time state only: its look and the dim preview).</summary>
+    public ClearButton HoverClear { get; init; }
+
+    /// <summary>The clear button the left button went down on (set by a click, cleared on release; draw-time state only).</summary>
+    public ClearButton PressedClear { get; init; }
 
     /// <summary>How the presets are built (the editor's Odds | Feel switch); Odds is the default.</summary>
     public PresetStyle PresetStyle { get; init; } = PresetStyle.Odds;

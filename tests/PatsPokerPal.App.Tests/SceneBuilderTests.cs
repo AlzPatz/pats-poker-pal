@@ -478,6 +478,146 @@ public class SceneBuilderTests
         Assert.Equal(Layout.FooterColumnWidth + Layout.FooterGap, Layout.FooterColumnX(1) - Layout.FooterColumnX(0), 3);
     }
 
+    // =====================================================================================================
+    // clear buttons (clear-mock shape.md)
+    // =====================================================================================================
+
+    private static readonly RectF[] ClearRects =
+        [new(480, 298, 84, 36), new(568, 298, 84, 36), new(656, 298, 84, 36)];
+
+    private static readonly string[] ClearLabels = ["Card", "Board", "All"];
+
+    private static readonly string[] ClearHints = ["Bksp", "Ctrl Bksp", "Shift Bksp"];
+
+    private static bool Inside(RectF outer, RectF inner) =>
+        inner.X >= outer.X && inner.Y >= outer.Y && inner.Right <= outer.Right && inner.Bottom <= outer.Bottom;
+
+    [Fact]
+    public void Clear_label_buttons_and_hints_replace_the_ghost_buttons()
+    {
+        var ops = Build(BuiltStates.Get('b'));
+        var texts = ops.OfType<TextOp>().ToList();
+
+        var caps = Assert.Single(texts, t => t.Text == "Clear");
+        Assert.Equal(Theme.Caps, caps.Style);
+        Assert.Equal(480f, caps.X);
+        Assert.Equal(274f, caps.Y);
+        Assert.Equal(Theme.Text3, caps.Colour);
+
+        for (int i = 0; i < 3; i++)
+        {
+            var r = ClearRects[i];
+            var label = Assert.Single(texts, t => t.Text == ClearLabels[i] && t.Style == Theme.Button13);
+            Assert.True(label.X > r.X && label.X < r.Right, $"{ClearLabels[i]} label is outside its button");
+            Assert.Equal(r.CentreY - 10, label.Y);
+
+            var hint = Assert.Single(texts, t => t.Text == ClearHints[i] && t.Style == Theme.Kbd);
+            Assert.Equal(Align.Centre, hint.Align);
+            Assert.Equal(r.CentreX, hint.X);
+            Assert.Equal(338f, hint.Y);
+
+            // The pictogram is drawn shapes only: Text2 outlines inside the button, and no other text op there.
+            int outlines = ops.OfType<OutlineOp>().Count(o => Inside(r.Inflate(-1), o.Rect) && o.Colour.WithAlpha(1) == Theme.Text2.WithAlpha(1));
+            Assert.Equal(i switch { 0 => 1, 1 => 3, _ => 5 }, outlines);
+            Assert.Equal(label, Assert.Single(texts, t => t.Y >= r.Y && t.Y < r.Bottom && t.X >= r.X && t.X < r.Right));
+        }
+
+        foreach (string s in ClearLabels.Concat(ClearHints).Append("Clear"))
+        {
+            Assert.All(s, ch => Assert.InRange(ch, ' ', '~'));
+        }
+
+        Assert.DoesNotContain(texts, t => t.Text is "Clear card" or "Clear all");
+    }
+
+    [Fact]
+    public void Clear_buttons_use_default_chrome_with_hover_and_held_looks()
+    {
+        var c = MockStates.Deal('c'); // all three enabled
+        var rest = Build(c);
+        foreach (var r in ClearRects)
+        {
+            Assert.Contains(rest.OfType<RoundedRectOp>(), o => Same(o.Rect, r.Inflate(-1)) && o.Colour == Theme.Surface2 && Near(o.Radius, 7));
+            Assert.Contains(rest.OfType<OutlineOp>(), o => Same(o.Rect, r) && o.Colour == Theme.BorderStrong && Near(o.Radius, 8) && Near(o.Thickness, 1));
+        }
+
+        var hover = Build(c with { HoverClear = ClearButton.Board });
+        Assert.Contains(hover.OfType<RoundedRectOp>(), o => Same(o.Rect, ClearRects[1].Inflate(-1)) && o.Colour == Theme.Surface3);
+        Assert.Contains(hover.OfType<RoundedRectOp>(), o => Same(o.Rect, ClearRects[0].Inflate(-1)) && o.Colour == Theme.Surface2);
+
+        // Held over: Surface fill under a 1 px Bg line, the label 1 px lower.
+        var held = Build(c with { HoverClear = ClearButton.Card, PressedClear = ClearButton.Card });
+        var inner = ClearRects[0].Inflate(-1);
+        Assert.Contains(held.OfType<RoundedRectOp>(), o => Same(o.Rect, inner) && o.Colour == Theme.Bg);
+        Assert.Contains(held.OfType<RoundedRectOp>(), o => Same(o.Rect, new RectF(inner.X, inner.Y + 1, inner.W, inner.H - 1)) && o.Colour == Theme.Surface);
+        Assert.Equal(ClearRects[0].CentreY - 9, Assert.Single(held.OfType<TextOp>(), t => t.Text == "Card").Y);
+
+        // Held but the pointer moved off: the rest look.
+        var off = Build(c with { PressedClear = ClearButton.Card });
+        Assert.Contains(off.OfType<RoundedRectOp>(), o => Same(o.Rect, inner) && o.Colour == Theme.Surface2);
+    }
+
+    [Fact]
+    public void Disabled_clear_buttons_and_hints_draw_at_40_percent_with_no_hover_look()
+    {
+        var a = MockStates.Deal('a'); // no card: all three disabled
+        var ops = Build(a with { HoverClear = ClearButton.All, PressedClear = ClearButton.All });
+        for (int i = 0; i < 3; i++)
+        {
+            var fill = Assert.Single(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, ClearRects[i].Inflate(-1)));
+            Assert.Equal(Theme.Surface2.WithAlpha(0), fill.Colour.WithAlpha(0));
+            Assert.Equal(0.40f, fill.Colour.A, 4);
+            Assert.Equal(0.40f, Assert.Single(ops.OfType<TextOp>(), t => t.Text == ClearHints[i]).Colour.A, 4);
+            Assert.Equal(0.40f, Assert.Single(ops.OfType<TextOp>(), t => t.Text == ClearLabels[i]).Colour.A, 4);
+        }
+
+        // State b: Board alone is disabled.
+        var b = Build(MockStates.Deal('b'));
+        Assert.Equal(1f, Assert.Single(b.OfType<TextOp>(), t => t.Text == "Card").Colour.A, 4);
+        Assert.Equal(0.40f, Assert.Single(b.OfType<TextOp>(), t => t.Text == "Ctrl Bksp").Colour.A, 4);
+    }
+
+    [Fact]
+    public void Hovering_an_enabled_clear_button_dims_exactly_the_cards_it_would_clear()
+    {
+        var c = MockStates.Deal('c'); // You Kh 9c, full board, nothing selected
+        float SlotAlpha(IReadOnlyList<DrawOp> ops, int slot) =>
+            Assert.Single(ops.OfType<SpriteOp>(), s => s.Key == CardAtlas.Slot(c.Slots[slot]!.Value)).Tint.A;
+        float DropAlpha(IReadOnlyList<DrawOp> ops, int slot) =>
+            Assert.Single(ops.OfType<RoundedRectOp>(), o => Same(o.Rect, Layout.Slots[slot].Offset(0, 2))).Colour.A;
+
+        var board = Build(c with { HoverClear = ClearButton.Board });
+        var restOps = Build(c);
+        for (int i = ViewModel.Flop1; i <= ViewModel.River; i++)
+        {
+            Assert.Equal(0.35f, SlotAlpha(board, i), 4);
+            Assert.Equal(DropAlpha(restOps, i) * 0.35f, DropAlpha(board, i), 4);
+        }
+
+        Assert.Equal(1f, SlotAlpha(board, ViewModel.You1), 4);
+        Assert.Equal(1f, SlotAlpha(board, ViewModel.You2), 4);
+
+        var card = Build(c with { HoverClear = ClearButton.Card });
+        Assert.Equal(0.35f, SlotAlpha(card, ViewModel.River), 4);
+        Assert.Equal(1f, SlotAlpha(card, ViewModel.Turn), 4);
+
+        var all = Build(c with { HoverClear = ClearButton.All });
+        foreach (int i in new[] { 0, 1, 4, 5, 6, 7, 8 })
+        {
+            Assert.Equal(0.35f, SlotAlpha(all, i), 4);
+        }
+
+        // The empty off known slots and the deck don't change.
+        Assert.Equal(
+            restOps.OfType<SpriteOp>().Where(s => !s.Key.StartsWith("slot/", StringComparison.Ordinal)),
+            all.OfType<SpriteOp>().Where(s => !s.Key.StartsWith("slot/", StringComparison.Ordinal)));
+
+        // A disabled button (Board in state b) dims nothing.
+        var b = MockStates.Deal('b');
+        var bBoard = Build(b with { HoverClear = ClearButton.Board });
+        Assert.Equal(1f, Assert.Single(bBoard.OfType<SpriteOp>(), s => s.Key == CardAtlas.Slot(Card.Parse("As"))).Tint.A, 4);
+    }
+
     [Fact]
     public void Exact_complete_run_shows_the_finished_look()
     {

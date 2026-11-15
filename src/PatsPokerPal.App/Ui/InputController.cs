@@ -8,6 +8,7 @@ public enum InputKey
 {
     Backspace,
     ShiftBackspace,
+    CtrlBackspace,
     Left,
     Right,
     Space,
@@ -78,21 +79,50 @@ public static class InputController
     // pointer
     // =====================================================================================================
 
-    /// <summary>Hover state for the target under the pointer (returns the same instance when nothing changes).</summary>
+    /// <summary>
+    /// Hover state for the target under the pointer (returns the same instance when nothing changes). A clear button
+    /// sets <see cref="ViewModel.HoverClear"/> only while it is enabled; a disabled one leaves it None.
+    /// </summary>
     public static ViewModel Hover(ViewModel vm, HitTarget target)
     {
         int slot = target.Kind is HitKind.Slot or HitKind.SlotClear ? target.Index : -1;
         Card? card = target.Kind == HitKind.DeckCard ? Card.FromIndex(target.Index) : null;
         int cell = target.Kind == HitKind.RangeCell ? target.Index : -1;
-        return vm.HoverSlot == slot && vm.HoverDeckCard == card && vm.HoverRangeCell == cell
+        var clear = ClearButtonOf(target.Kind);
+        if (!CanClear(vm, clear))
+        {
+            clear = ClearButton.None;
+        }
+
+        return vm.HoverSlot == slot && vm.HoverDeckCard == card && vm.HoverRangeCell == cell && vm.HoverClear == clear
             ? vm
-            : vm with { HoverSlot = slot, HoverDeckCard = card, HoverRangeCell = cell };
+            : vm with { HoverSlot = slot, HoverDeckCard = card, HoverRangeCell = cell, HoverClear = clear };
     }
 
-    /// <summary>A left click on a target. Any click clears the entry error and the pending separator.</summary>
+    /// <summary>
+    /// A left click on a target. Any click clears the entry error and the pending separator. A click on a disabled
+    /// clear button does nothing more; an enabled one acts on press and sets <see cref="ViewModel.PressedClear"/>.
+    /// </summary>
     public static ViewModel Click(ViewModel vm, HitTarget target, double now)
     {
         var v = vm.EntryError is null && !vm.EntrySeparatorPending ? vm : vm with { EntryError = null, EntrySeparatorPending = false };
+        var clear = ClearButtonOf(target.Kind);
+        if (clear != ClearButton.None)
+        {
+            if (!CanClear(v, clear))
+            {
+                return v;
+            }
+
+            var cleared = clear switch
+            {
+                ClearButton.Card => ClearCard(v),
+                ClearButton.Board => ClearBoard(v),
+                _ => ClearAll(v),
+            };
+            return cleared with { PressedClear = clear };
+        }
+
         switch (target.Kind)
         {
             case HitKind.Slot:
@@ -116,10 +146,6 @@ public static class InputController
                 return v.HeadsUp || target.Index is < 1 or > 9 ? v : v with { Opponents = target.Index == v.Opponents ? 0 : target.Index };
             case HitKind.RunStop:
                 return RunStop(v);
-            case HitKind.ClearCard:
-                return ClearCard(v);
-            case HitKind.ClearAll:
-                return ClearAll(v);
             case HitKind.RangePreset:
                 // The strip is off in heads-up: the known hand has fixed cards.
                 return v.HeadsUp || target.Index < 0 || target.Index >= Range.PresetNames.Count
@@ -189,8 +215,76 @@ public static class InputController
         }
     }
 
-    /// <summary>The left button went up: the drag ends (same instance when there was none).</summary>
-    public static ViewModel Release(ViewModel vm) => vm.Drag == PointerDrag.None ? vm : vm with { Drag = PointerDrag.None };
+    /// <summary>The left button went up: the drag and the held clear button end (same instance when there was neither).</summary>
+    public static ViewModel Release(ViewModel vm) => vm.Drag == PointerDrag.None && vm.PressedClear == ClearButton.None
+        ? vm
+        : vm with { Drag = PointerDrag.None, PressedClear = ClearButton.None };
+
+    // =====================================================================================================
+    // clear buttons
+    // =====================================================================================================
+
+    /// <summary>
+    /// The slot Clear card (and Bksp) empties, backspace-style: from the selection (or the end of the order when
+    /// nothing is selected) back through <see cref="Order"/> to the nearest filled slot, the selection itself first.
+    /// No wrap; −1 when no slot at or before the selection holds a card.
+    /// </summary>
+    public static int ClearCardTarget(ViewModel vm)
+    {
+        var o = Order(vm.KnownOn);
+        int start = vm.SelectedSlot < 0 ? o.Count - 1 : IndexOf(o, vm.SelectedSlot);
+        for (int k = start; k >= 0; k--)
+        {
+            if (vm.Slots[o[k]] is not null)
+            {
+                return o[k];
+            }
+        }
+
+        return -1;
+    }
+
+    /// <summary>
+    /// Whether a clear button is enabled: Card while <see cref="ClearCardTarget"/> finds a card, Board while a board
+    /// slot (Flop 1 to River) holds one, All while any slot does. None is never enabled.
+    /// </summary>
+    public static bool CanClear(ViewModel vm, ClearButton button) => button switch
+    {
+        ClearButton.Card => ClearCardTarget(vm) >= 0,
+        ClearButton.Board => BoardSlots().Any(i => vm.Slots[i] is not null),
+        ClearButton.All => vm.AnyCard,
+        _ => false,
+    };
+
+    /// <summary>The filled slots a clear button would empty (the hover preview dims these); empty for None.</summary>
+    public static IReadOnlyList<int> ClearedSlots(ViewModel vm, ClearButton button)
+    {
+        switch (button)
+        {
+            case ClearButton.Card:
+            {
+                int t = ClearCardTarget(vm);
+                return t >= 0 ? [t] : [];
+            }
+
+            case ClearButton.Board:
+                return BoardSlots().Where(i => vm.Slots[i] is not null).ToArray();
+            case ClearButton.All:
+                return Enumerable.Range(0, ViewModel.SlotCount).Where(i => vm.Slots[i] is not null).ToArray();
+            default:
+                return [];
+        }
+    }
+
+    private static IEnumerable<int> BoardSlots() => Enumerable.Range(ViewModel.Flop1, ViewModel.River - ViewModel.Flop1 + 1);
+
+    private static ClearButton ClearButtonOf(HitKind kind) => kind switch
+    {
+        HitKind.ClearCard => ClearButton.Card,
+        HitKind.ClearBoard => ClearButton.Board,
+        HitKind.ClearAll => ClearButton.All,
+        _ => ClearButton.None,
+    };
 
     /// <summary>A bluff share snapped to the slider's steps of 5, within 0..100 (the mock's Math.round(frac·20)·5).</summary>
     public static int SnapBluff(int value) =>
@@ -226,7 +320,11 @@ public static class InputController
     // keys
     // =====================================================================================================
 
-    /// <summary>A key press: Bksp, Shift+Bksp, ← →, Space, + and −.</summary>
+    /// <summary>
+    /// A key press: Bksp (deletes a typed character, else Clear card), Ctrl+Bksp (Clear board), Shift+Bksp (Clear
+    /// all), ← →, Space, + and −. Ctrl+Bksp and Shift+Bksp also empty the typed buffer and the pending separator;
+    /// their slot change is skipped when the button would be disabled.
+    /// </summary>
     public static ViewModel Key(ViewModel vm, InputKey key, double now)
     {
         switch (key)
@@ -238,6 +336,8 @@ public static class InputController
                 }
 
                 return ClearCard(NoSeparator(vm));
+            case InputKey.CtrlBackspace:
+                return ClearBoard(NoSeparator(vm) with { TypedBuffer = "" });
             case InputKey.ShiftBackspace:
                 return ClearAll(NoSeparator(vm) with { TypedBuffer = "" });
             case InputKey.Space:
@@ -387,11 +487,34 @@ public static class InputController
         _ => vm,
     };
 
-    private static ViewModel ClearCard(ViewModel vm) =>
-        vm.SelectedSlot >= 0 && vm.Slots[vm.SelectedSlot] is not null ? vm with { Slots = Set(vm.Slots, vm.SelectedSlot, null) } : vm;
+    /// <summary>Clear card: empties <see cref="ClearCardTarget"/> and selects it (same instance when disabled).</summary>
+    private static ViewModel ClearCard(ViewModel vm)
+    {
+        int t = ClearCardTarget(vm);
+        return t < 0 ? vm : vm with { Slots = Set(vm.Slots, t, null), SelectedSlot = t };
+    }
 
-    private static ViewModel ClearAll(ViewModel vm) =>
-        vm with { Slots = new Card?[ViewModel.SlotCount], SelectedSlot = ViewModel.You1 };
+    /// <summary>Clear board: empties Flop 1 to River and selects Flop 1 (same instance when disabled).</summary>
+    private static ViewModel ClearBoard(ViewModel vm)
+    {
+        if (!CanClear(vm, ClearButton.Board))
+        {
+            return vm;
+        }
+
+        var slots = vm.Slots;
+        foreach (int i in BoardSlots())
+        {
+            slots = Set(slots, i, null);
+        }
+
+        return vm with { Slots = slots, SelectedSlot = ViewModel.Flop1 };
+    }
+
+    /// <summary>Clear all: empties every slot and selects You 1 (same instance when disabled).</summary>
+    private static ViewModel ClearAll(ViewModel vm) => !CanClear(vm, ClearButton.All)
+        ? vm
+        : vm with { Slots = new Card?[ViewModel.SlotCount], SelectedSlot = ViewModel.You1 };
 
     /// <summary>Known 1 and Known 2 only take cards while the known hand is on.</summary>
     private static bool IsSelectable(ViewModel vm, int slot) =>

@@ -253,8 +253,9 @@ public sealed class PokerPalApp : IApplication
         }
 
         bool shift = input.IsKeyCurrentlyPressed(KeyCode.ShiftLeft) || input.IsKeyCurrentlyPressed(KeyCode.ShiftRight);
+        bool ctrl = input.IsKeyCurrentlyPressed(KeyCode.ControlLeft) || input.IsKeyCurrentlyPressed(KeyCode.ControlRight);
         var pressed = input.KeysPressedThisFrame();
-        foreach (var e in KeyMap.Events(pressed, shift))
+        foreach (var e in KeyMap.Events(pressed, shift, ctrl))
         {
             vm = e.Key is InputKey key
                 ? InputController.Key(vm, key, now)

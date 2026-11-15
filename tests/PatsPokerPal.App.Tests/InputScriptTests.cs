@@ -24,6 +24,7 @@ public class InputScriptTests
     [InlineData("Space", InputKey.Space)]
     [InlineData("Bksp", InputKey.Backspace)]
     [InlineData("ShiftBksp", InputKey.ShiftBackspace)]
+    [InlineData("CtrlBksp", InputKey.CtrlBackspace)]
     [InlineData("Left", InputKey.Left)]
     [InlineData("Right", InputKey.Right)]
     [InlineData("Plus", InputKey.Plus)]

@@ -24,7 +24,7 @@ public sealed record ScriptStep(int Tick, ScriptAction Action);
 /// <summary>
 /// The scripted input replay for frame checks (the environment key is in <see cref="CaptureSettings"/>):
 /// comma-separated entries <c>t:click=x/y</c>, <c>t:move=x/y</c> and <c>t:key=value</c>, where t is the fixed
-/// update number and x/y are virtual px. Key values <c>Space|Bksp|ShiftBksp|Left|Right|Plus|Minus</c> (and
+/// update number and x/y are virtual px. Key values <c>Space|Bksp|CtrlBksp|ShiftBksp|Left|Right|Plus|Minus</c> (and
 /// <c>+</c> / <c>-</c>) are keys; any other value is typed text. Malformed entries are ignored; steps are sorted by
 /// tick, keeping the given order within a tick.
 /// </summary>
@@ -118,6 +118,7 @@ public sealed class InputScript
             "Space" => InputKey.Space,
             "Bksp" => InputKey.Backspace,
             "ShiftBksp" => InputKey.ShiftBackspace,
+            "CtrlBksp" => InputKey.CtrlBackspace,
             "Left" => InputKey.Left,
             "Right" => InputKey.Right,
             "Plus" or "+" => InputKey.Plus,

@@ -27,8 +27,9 @@ Keys:
 | key | does |
 |---|---|
 | type a card anywhere | `As Kd`, `10h`, `Th`, `qc`, `A♠`: each complete rank + suit goes into the selected slot at once; a used or invalid card is rejected with a red message in the entry field |
-| Bksp | clears the selected slot (or the last typed character) |
-| Shift+Bksp | clears all |
+| Bksp | deletes the last typed character; otherwise clears a card: the selected slot if it holds one, else the nearest filled slot before it (which it then selects) |
+| Ctrl+Bksp | clears the board (flop, turn and river) and selects Flop 1 |
+| Shift+Bksp | clears all (also with Ctrl) |
 | ← → | move the selection |
 | Space | Run / Stop (right after a typed card it is the separator of `As Kd`) |
 | + − | opponents, 0 to 9 |
@@ -65,7 +66,7 @@ The app reads these keys at start (all of them live in `src/PatsPokerPal.App/Too
 | `PPP_SHOT_DIR` | Directory to save `<dir>/state-<x>.png` of the window after the first full frame (`state-a.png` for the live app). With `PPP_INPUT_SCRIPT` the shot waits until the last scripted tick has run. |
 | `PPP_SHOT_EXIT` | `1` exits after the shot is written (only the exact value `1`). |
 | `PPP_WINDOW` | Forces the window size, `WxH` (e.g. `1920x1080`), for the scale checks. |
-| `PPP_INPUT_SCRIPT` | Replays input in the live app (ignored with `PPP_STATE`), for frame checks. Comma-separated entries `t:click=x/y`, `t:move=x/y` and `t:key=value`, where `t` is the fixed update number (60 per second, the first update is 1) and `x/y` are in the 1280×800 virtual space whatever the window size. `key=` values `Space`, `Bksp`, `ShiftBksp`, `Left`, `Right`, `Plus`, `Minus` (or `+`, `-`) press that key; any other value is typed, e.g. `key=As`, `key=10h`, `key=A♠`. Malformed entries are ignored. |
+| `PPP_INPUT_SCRIPT` | Replays input in the live app (ignored with `PPP_STATE`), for frame checks. Comma-separated entries `t:click=x/y`, `t:move=x/y` and `t:key=value`, where `t` is the fixed update number (60 per second, the first update is 1) and `x/y` are in the 1280×800 virtual space whatever the window size. `key=` values `Space`, `Bksp`, `CtrlBksp`, `ShiftBksp`, `Left`, `Right`, `Plus`, `Minus` (or `+`, `-`) press that key; any other value is typed, e.g. `key=As`, `key=10h`, `key=A♠`. Malformed entries are ignored. |
 
 Setting `PPP_SHOT_DIR`, `PPP_SHOT_EXIT`, `PPP_WINDOW` or `PPP_INPUT_SCRIPT` is check mode: the window isn't sized
 from the monitor and no minimum size is set.

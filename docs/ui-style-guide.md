@@ -19,6 +19,7 @@ Draft for `docs/ui-style-guide.md`. Status: **proposed** (mock v1, 2026-11-10), 
 14. Bluff/range controls use amber for the bluff share and slate for the range, matching the opponent colour.
 15. Shadows and glows are faked with offset or larger translucent shapes. No blur.
 16. Every probability shows 1 decimal place, rounded half away from zero: headline equity (`82.3%`), win/tie/lose (`Win 82.1%`), the hand-category table and the ± margin. A table value that is non-zero but rounds to 0.0 shows `<0.1`; a true zero shows `0`. The margin reads `±x.x`, `±<0.1` when it rounds to 0.0 but isn't zero, and `±0` when exact and complete. While an exact count is still running its figures are dimmed and show progress (`n%`) instead of a margin. Speed (`0.4M/s`), hand counts and times keep their own formats. (Decision 2ea95b9a; the 2 dp in the mock PNGs is superseded.)
+17. Anything that acts is a real button. The clear buttons (Card, Board, All, with their key hints underneath) use the Default button chrome, the same as Stop and "+ Known hand": surface-2 with a 1 px border-strong border, surface-3 on hover, surface with a 1 px bg top line and the content 1 px lower while held, 40% with no hover when there is nothing to clear. They are not ghost buttons. (Decision 9333b1c4, clear-mock v1.)
 
 ## Tokens
 ```

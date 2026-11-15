@@ -116,10 +116,11 @@ Scale: 11 · 12 · 13 · 14 · 16 · 20 · 22 · 26 · 28 · 40.
 | **"+ Known hand" button** | 36 tall | over the ghosted known-hand slots when off; same as the switch |
 | **Opponents stepper** | − / + 36×36, count Mono 28 | count 0-9. *disabled* in heads-up: group at 40%, count shows 0, pips empty, caption explains |
 | **Seat pips** | 9 × 14 px, gap 6 | filled slate = a random opponent at the table. Click a pip to set the count (click the last one again for 0). Later: per-seat ranges |
-| **Buttons** | 36 tall (ghost 32), r8, Sans 13/600 | *primary* accent (Run), *default* surface-2, *ghost* text-2 (Clear card, Clear all). hover one step lighter; *disabled* 40%. A `kbd` chip shows the key |
+| **Buttons** | 36 tall (ghost 32), r8, Sans 13/600 | *primary* accent (Run), *default* surface-2 with a 1 px border-strong border, *ghost* text-2 (the range tab's Done). hover one step lighter; *disabled* 40%. A `kbd` chip shows the key |
+| **Clear buttons** | caps "CLEAR" at (480, 274); three 84×36 at y 298, x 480 / 568 / 656 (gap 4) | Default chrome, labelled **Card** / **Board** / **All**, each with a drawn card pictogram (outlines, no glyphs) 6 px left of the label. Plain Mono 11 text-3 key hints centred under each at y 338, no chip: "Bksp", "Ctrl Bksp", "Shift Bksp". *hover*: surface-3, and the filled slots it would clear dim to 35%. *held*: surface fill, a 1 px bg line inside the top edge, content 1 px lower. *disabled* (nothing to clear): button and hint at 40%, no hover or held look, a click does nothing |
 | **Status** (top bar) | 8 px dot + text | *Running* green dot + 4 px halo, plus a 2 px green sweep along the bottom of the bar. *Exact · finished* violet dot. *Waiting for cards* amber. *Paused* grey |
 | **Mode chip** | 28 tall pill | "**vs 3 random** opponents · Preflop", "**Heads-up** vs known hand · Flop", "**Team** you + partner vs 3 random · Flop", "Flop, incomplete" |
-| **Warn line** | 260 wide, ≥32 tall | amber 10% box under the clear buttons: the reason odds can't run |
+| **Warn line** | 260 wide, ≥32 tall | amber 10% box at (480, 366), 12 px under the clear buttons' key hints: the reason odds can't run |
 | **Equity block** | 452 wide; 96 tall (headline) / 80 (secondary) | 3 px left rule in the person's colour; name; mini cards; big equity + "±margin"; "Now/Final: made hand"; win/tie/lose bar 8 px r4; legend in Mono 12 |
 | **Stat bar** (W/T/L) | full width × 8 | green, amber, rest grey. Animate width with a 120 ms ease as numbers settle |
 | **Hand-category table** | rows 22-30 (fills the panel per mode) | hand name; one column per person (You, Known/Partner, Avg opp.). Value Mono 13 right-aligned, 3 px bar along the cell bottom in the column colour (100% = cell width). *most likely*: bold, coloured, 12% pill. *0*: text-3. tiny: "<0.01". Last row "Most likely" names the category |
@@ -132,7 +133,7 @@ Scale: 11 · 12 · 13 · 14 · 16 · 20 · 22 · 26 · 28 · 40.
 
 Range keys (app): **R** toggles the Deck/Range tab; **[ ]** bluff −/+5%.
 
-Keys: type cards anywhere (`As Kd`, `10h`, `qc`, `A♠`); **Bksp** clears the selected slot; **Shift+Bksp** clears all; **← →** move the selection; **Space** run/stop; **+ / −** opponents.
+Keys: type cards anywhere (`As Kd`, `10h`, `qc`, `A♠`); **Bksp** deletes the last typed character, else clears a card (Clear card: the selected slot if it holds one, otherwise the nearest filled slot back through the order, no wrap, which it then selects); **Ctrl+Bksp** clears the board (Flop 1 to River) and selects Flop 1; **Shift+Bksp** (also with Ctrl) clears all; **← →** move the selection; **Space** run/stop; **+ / −** opponents.
 
 ## Building it in Yak2D
 

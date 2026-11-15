@@ -142,10 +142,15 @@ public sealed class SceneBuilder
     {
         Panel(Layout.DealPanel);
 
+        // Hover preview: while the pointer is over an enabled clear button, the filled slots it would clear dim.
+        var dim = vm.HoverClear != ClearButton.None && InputController.CanClear(vm, vm.HoverClear)
+            ? new HashSet<int>(InputController.ClearedSlots(vm, vm.HoverClear))
+            : new HashSet<int>();
+
         // You.
         GroupLabel(Layout.LeftInnerX, "You", Theme.You);
-        Slot(vm, ViewModel.You1, off: false);
-        Slot(vm, ViewModel.You2, off: false);
+        Slot(vm, ViewModel.You1, off: false, dim.Contains(ViewModel.You1));
+        Slot(vm, ViewModel.You2, off: false, dim.Contains(ViewModel.You2));
         Rect(new RectF(208, Layout.SeparatorTop, 1, Layout.SeparatorBottom - Layout.SeparatorTop), Theme.Border);
 
         // Known hand.
@@ -158,8 +163,8 @@ public sealed class SceneBuilder
         Hit(HitKind.KnownSwitch, switchRect);
         if (vm.KnownOn)
         {
-            Slot(vm, ViewModel.Known1, off: false);
-            Slot(vm, ViewModel.Known2, off: false);
+            Slot(vm, ViewModel.Known1, off: false, dim.Contains(ViewModel.Known1));
+            Slot(vm, ViewModel.Known2, off: false, dim.Contains(ViewModel.Known2));
             Segment(Layout.Slots[ViewModel.Known1].Y, "Against you", "heads-up", !vm.WithPartner, Theme.Known);
             Hit(HitKind.Against, SegmentRect(Layout.Slots[ViewModel.Known1].Y));
             Segment(Layout.Slots[ViewModel.Known1].Y + Layout.SegmentHeight + Layout.SegmentGap, "With you",
@@ -240,18 +245,11 @@ public sealed class SceneBuilder
         Text(Theme.Caps, "River", Layout.Slots[ViewModel.River].X, Layout.BoardLabelY, Theme.Text3);
         for (int i = ViewModel.Flop1; i <= ViewModel.River; i++)
         {
-            Slot(vm, i, off: false);
+            Slot(vm, i, off: false, dim.Contains(i));
         }
 
         // Clear buttons and the warn line.
-        float clearCardW = ButtonWidth("Clear card", "Bksp", 10);
-        var clearCard = new RectF(Layout.LeftInnerRight - clearCardW, Layout.ClearCardY, clearCardW, Layout.GhostButtonHeight);
-        Button(clearCard, "Clear card", "Bksp", ButtonKind.Ghost, false);
-        Hit(HitKind.ClearCard, clearCard);
-        float clearAllW = ButtonWidth("Clear all", "Shift Bksp", 10);
-        var clearAll = new RectF(Layout.LeftInnerRight - clearAllW, Layout.ClearAllY, clearAllW, Layout.GhostButtonHeight);
-        Button(clearAll, "Clear all", "Shift Bksp", ButtonKind.Ghost, false);
-        Hit(HitKind.ClearAll, clearAll);
+        ClearButtons(vm);
 
         string? gate = vm.Gate();
         if (gate is not null && vm.AnyCard)
@@ -259,6 +257,109 @@ public sealed class SceneBuilder
             var warn = Layout.WarnLine;
             Bordered(warn, 8, Theme.Warn.WithAlpha(Theme.WarnFillAlpha), Theme.Warn.WithAlpha(Theme.WarnBorderAlpha));
             Text(Theme.Body13Line16, "▲ " + gate, warn.X + 13, warn.CentreY - 8, Theme.Warn);
+        }
+    }
+
+    /// <summary>
+    /// The CLEAR label and the Card / Board / All buttons with their key hints (clear-mock shape.md): Default chrome,
+    /// Surface3 on hover, Surface with a 1 px Bg top line and the content 1 px lower while held over, and the button
+    /// and its hint at <see cref="Theme.DisabledAlpha"/> with no hover or held look when disabled. Every button keeps
+    /// its hit region; <see cref="InputController.Click"/> ignores a disabled one.
+    /// </summary>
+    private void ClearButtons(ViewModel vm)
+    {
+        const float w = Layout.ClearButtonWidth;
+        const float h = Layout.ClearButtonHeight;
+        const float gap = Layout.ClearButtonGap;
+        float x0 = Layout.LeftInnerRight - 3 * w - 2 * gap; // 480, the right edge on LeftInnerRight (740)
+        Text(Theme.Caps, "Clear", x0, Layout.ClearLabelY, Theme.Text3);
+
+        (ClearButton Button, HitKind Kind, string Label, string Hint)[] buttons =
+        [
+            (ClearButton.Card, HitKind.ClearCard, "Card", "Bksp"),
+            (ClearButton.Board, HitKind.ClearBoard, "Board", "Ctrl Bksp"),
+            (ClearButton.All, HitKind.ClearAll, "All", "Shift Bksp"),
+        ];
+        for (int i = 0; i < buttons.Length; i++)
+        {
+            var (button, kind, label, hint) = buttons[i];
+            var r = new RectF(x0 + i * (w + gap), Layout.ClearRowY, w, h);
+            Hit(kind, r);
+            bool enabled = InputController.CanClear(vm, button);
+            bool hover = enabled && vm.HoverClear == button;
+            bool pressed = hover && vm.PressedClear == button;
+            WithOpacity(enabled ? 1f : Theme.DisabledAlpha, () =>
+            {
+                float dy = 0;
+                if (pressed)
+                {
+                    // Held: Surface fill with a 1 px Bg line inside the top edge (the fill offset 1 px down).
+                    var inner = r.Inflate(-1);
+                    RRect(inner, 7, Theme.Bg);
+                    RRect(new RectF(inner.X, inner.Y + 1, inner.W, inner.H - 1), 7, Theme.Surface);
+                    Ring(r, 8, 1, Theme.BorderStrong);
+                    dy = 1;
+                }
+                else
+                {
+                    Bordered(r, 8, hover ? Theme.Surface3 : Theme.Surface2, Theme.BorderStrong);
+                }
+
+                // Pictogram 6 px left of the label, the pair centred in the button.
+                float iconW = ClearIconWidth(button);
+                float labelW = Measure(Theme.Button13, label);
+                float ix = r.X + (r.W - (iconW + 6 + labelW)) / 2f;
+                ClearIcon(button, ix, r.CentreY + dy);
+                Text(Theme.Button13, label, ix + iconW + 6, r.CentreY - 10 + dy, Theme.Text);
+
+                Text(Theme.Kbd, hint, r.CentreX, Layout.ClearHintY, Theme.Text3, Align.Centre);
+            });
+        }
+    }
+
+    /// <summary>The pictogram widths: Card one 9 px card, Board three 6 px cards (gap 2), All three 5 px cards (gap 1.5).</summary>
+    private static float ClearIconWidth(ClearButton button) => button switch
+    {
+        ClearButton.Card => 9,
+        ClearButton.Board => 3 * 6 + 2 * 2,
+        _ => 3 * 5 + 2 * 1.5f,
+    };
+
+    /// <summary>
+    /// A clear button's pictogram as Text2 rounded-rect outlines (no glyphs), left edge <paramref name="x"/>, centred
+    /// on <paramref name="cy"/>: Card one 9×12 card; Board three 6×9 cards; All two 5×6.5 cards over three.
+    /// </summary>
+    private void ClearIcon(ClearButton button, float x, float cy)
+    {
+        switch (button)
+        {
+            case ClearButton.Card:
+                Ring(new RectF(x, cy - 6, 9, 12), 2, 1.5f, Theme.Text2);
+                break;
+            case ClearButton.Board:
+                for (int k = 0; k < 3; k++)
+                {
+                    Ring(new RectF(x + k * (6 + 2), cy - 4.5f, 6, 9), 2, 1.5f, Theme.Text2);
+                }
+
+                break;
+            default:
+            {
+                const float cw = 5, ch = 6.5f, g = 1.5f;
+                float top = cy - (2 * ch + g) / 2f;
+                float topX = x + (3 * cw + 2 * g - (2 * cw + g)) / 2f;
+                for (int k = 0; k < 2; k++)
+                {
+                    Ring(new RectF(topX + k * (cw + g), top, cw, ch), 1.5f, 1.25f, Theme.Text2);
+                }
+
+                for (int k = 0; k < 3; k++)
+                {
+                    Ring(new RectF(x + k * (cw + g), top + ch + g, cw, ch), 1.5f, 1.25f, Theme.Text2);
+                }
+
+                break;
+            }
         }
     }
 
@@ -398,8 +499,11 @@ public sealed class SceneBuilder
         Text(Theme.Medium12, sub, r.X + 11, r.Y + 23, Theme.Text2);
     }
 
-    /// <summary>A card slot with its draw-time states: empty, hover, selected ring, filled, off.</summary>
-    private void Slot(ViewModel vm, int index, bool off)
+    /// <summary>
+    /// A card slot with its draw-time states: empty, hover, selected ring, filled, off. <paramref name="dim"/> draws a
+    /// filled slot's drop line and card at <see cref="Theme.OffAlpha"/> (the clear buttons' hover preview).
+    /// </summary>
+    private void Slot(ViewModel vm, int index, bool off, bool dim = false)
     {
         var r = Layout.Slots[index];
         var card = vm.Slots[index];
@@ -426,8 +530,12 @@ public sealed class SceneBuilder
             }
             else
             {
-                RRect(r.Offset(0, 2), Layout.SlotRadius, Theme.Black.WithAlpha(Theme.DropLineAlpha));
-                Sprite(CardAtlas.Slot(card.Value), r, Theme.White);
+                string face = CardAtlas.Slot(card.Value);
+                WithOpacity(dim ? Theme.OffAlpha : 1f, () =>
+                {
+                    RRect(r.Offset(0, 2), Layout.SlotRadius, Theme.Black.WithAlpha(Theme.DropLineAlpha));
+                    Sprite(face, r, Theme.White);
+                });
                 if (hover)
                 {
                     var x = new RectF(r.Right - 12, r.Y - 8, 20, 20);

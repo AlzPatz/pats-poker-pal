@@ -108,9 +108,18 @@ public static class Layout
     /// <summary>Board row: caps labels at 274, slots at 298.</summary>
     public const float BoardLabelY = 274;
 
-    /// <summary>Clear card / Clear all ghost buttons (32 tall, gap 4) and the warn line (260 wide, bottom 398).</summary>
-    public const float ClearCardY = 274;
-    public const float ClearAllY = 310;
+    /// <summary>
+    /// Clear buttons (clear-mock shape.md): the CLEAR caps label on the board label row, three 84×36 Default buttons
+    /// (Card, Board, All) on the slot top at x 480 / 568 / 656 (gap 4, right edge 740) and their key hints at 338.
+    /// </summary>
+    public const float ClearLabelY = 274;
+    public const float ClearRowY = 298;
+    public const float ClearButtonWidth = 84;
+    public const float ClearButtonHeight = 36;
+    public const float ClearButtonGap = 4;
+    public const float ClearHintY = 338;
+
+    /// <summary>Ghost button height (the range editor's Done) and the warn line (260 wide, bottom 398).</summary>
     public const float GhostButtonHeight = 32;
     public static readonly RectF WarnLine = new(480, 366, 260, 32);
 

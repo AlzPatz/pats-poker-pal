@@ -143,11 +143,23 @@ public class HitTestTests
     [Fact]
     public void Clear_buttons_are_hit_testable()
     {
+        // Card / Board / All at x 480 / 568 / 656, y 298, 84×36 (clear-mock shape.md). Board is disabled in state b
+        // but keeps its region: the click is ignored by the input rules, it doesn't fall through.
         var scene = SceneOf(MockStates.Deal('b'));
-        var clearCard = Assert.Single(scene.Hits, h => h.Target.Kind == HitKind.ClearCard);
-        var clearAll = Assert.Single(scene.Hits, h => h.Target.Kind == HitKind.ClearAll);
-        Assert.Equal(HitKind.ClearCard, scene.HitAt(clearCard.Rect.CentreX, clearCard.Rect.CentreY).Kind);
-        Assert.Equal(HitKind.ClearAll, scene.HitAt(clearAll.Rect.CentreX, clearAll.Rect.CentreY).Kind);
+        var expected = new[]
+        {
+            (HitKind.ClearCard, new RectF(480, 298, 84, 36)),
+            (HitKind.ClearBoard, new RectF(568, 298, 84, 36)),
+            (HitKind.ClearAll, new RectF(656, 298, 84, 36)),
+        };
+        foreach (var (kind, rect) in expected)
+        {
+            var hit = Assert.Single(scene.Hits, h => h.Target.Kind == kind);
+            Assert.Equal(rect, hit.Rect);
+            Assert.Equal(kind, scene.HitAt(rect.CentreX, rect.CentreY).Kind);
+        }
+
+        Assert.Equal(Layout.LeftInnerRight, expected[2].Item2.Right);
     }
 
     [Fact]

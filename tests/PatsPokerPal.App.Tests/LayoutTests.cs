@@ -22,6 +22,25 @@ public class LayoutTests
     }
 
     [Fact]
+    public void Clear_row_matches_the_clear_mock_and_the_warn_line_stays()
+    {
+        Assert.Equal(274f, Layout.ClearLabelY);
+        Assert.Equal(298f, Layout.ClearRowY);
+        Assert.Equal(84f, Layout.ClearButtonWidth);
+        Assert.Equal(36f, Layout.ClearButtonHeight);
+        Assert.Equal(4f, Layout.ClearButtonGap);
+        Assert.Equal(338f, Layout.ClearHintY);
+        Assert.Equal(32f, Layout.GhostButtonHeight);
+        Assert.Equal(new RectF(480, 366, 260, 32), Layout.WarnLine);
+
+        // Three buttons and two gaps fill 480..740; the hints (16 tall) end 12 above the warn line.
+        Assert.Equal(Layout.WarnLine.X, Layout.LeftInnerRight - 3 * Layout.ClearButtonWidth - 2 * Layout.ClearButtonGap);
+        Assert.Equal(Layout.WarnLine.Y - 12, Layout.ClearHintY + Theme.Kbd.LineHeight);
+        Assert.Equal(Layout.BoardLabelY, Layout.ClearLabelY);
+        Assert.Equal(Layout.Slots[ViewModel.Flop1].Y, Layout.ClearRowY);
+    }
+
+    [Fact]
     public void Every_slot_is_72_by_100_and_inside_the_deal_panel()
     {
         Assert.Equal(9, Layout.Slots.Length);

@@ -149,29 +149,221 @@ public class InputControllerTests
     [Fact]
     public void Clear_card_empties_the_selected_slot_by_button_and_by_Bksp()
     {
+        // Criterion 4: the selected slot holds a card, so only it empties and the selection stays.
         var vm = Vm(you: "As Kd", board: "2c 3c 4c", selected: ViewModel.Flop2);
         foreach (var after in new[] { Click(vm, HitKind.ClearCard), Key(vm, InputKey.Backspace) })
         {
             Assert.Null(after.Slots[ViewModel.Flop2]);
             Assert.Equal(C("2c"), after.Slots[ViewModel.Flop1]);
+            Assert.Equal(C("4c"), after.Slots[ViewModel.Flop3]);
+            Assert.Equal(C("As"), after.Slots[ViewModel.You1]);
+            Assert.Equal(C("Kd"), after.Slots[ViewModel.You2]);
             Assert.Equal(ViewModel.Flop2, after.SelectedSlot);
         }
 
-        // Nothing selected: nothing changes.
+        // Nothing selected: the last filled slot in the order empties and is selected (it used to do nothing).
         var none = Vm(you: "As Kd", selected: -1);
-        AssertSameSlots(none, Click(none, HitKind.ClearCard));
+        var cleared = Click(none, HitKind.ClearCard);
+        Assert.Null(cleared.Slots[ViewModel.You2]);
+        Assert.Equal(C("As"), cleared.Slots[ViewModel.You1]);
+        Assert.Equal(ViewModel.You2, cleared.SelectedSlot);
+    }
+
+    [Fact]
+    public void Clear_card_walks_back_from_an_empty_selection_in_state_b_then_turns_disabled()
+    {
+        // Criterion 5: You As Ah, Flop 1 selected (empty).
+        var b = MockStates.Deal('b');
+        foreach (var step in new Func<ViewModel, ViewModel>[] { v => Click(v, HitKind.ClearCard), v => Key(v, InputKey.Backspace) })
+        {
+            var first = step(b);
+            Assert.Null(first.Slots[ViewModel.You2]);
+            Assert.Equal(C("As"), first.Slots[ViewModel.You1]);
+            Assert.Equal(ViewModel.You2, first.SelectedSlot);
+
+            var second = step(first);
+            Assert.Null(second.Slots[ViewModel.You1]);
+            Assert.Equal(ViewModel.You1, second.SelectedSlot);
+
+            Assert.False(InputController.CanClear(second, ClearButton.Card));
+            Assert.Equal(-1, InputController.ClearCardTarget(second));
+        }
+
+        var emptied = Click(Click(b, HitKind.ClearCard), HitKind.ClearCard);
+        Assert.Same(emptied, Click(emptied, HitKind.ClearCard));
+        Assert.Same(emptied, Key(emptied, InputKey.Backspace));
+    }
+
+    [Fact]
+    public void Clear_card_with_nothing_selected_clears_and_selects_the_river_in_state_c()
+    {
+        // Criterion 6: full board, SelectedSlot == -1.
+        var c = MockStates.Deal('c');
+        Assert.Equal(-1, c.SelectedSlot);
+        foreach (var after in new[] { Click(c, HitKind.ClearCard), Key(c, InputKey.Backspace) })
+        {
+            Assert.Null(after.Slots[ViewModel.River]);
+            Assert.Equal(C("4c"), after.Slots[ViewModel.Turn]);
+            Assert.Equal(ViewModel.River, after.SelectedSlot);
+        }
+    }
+
+    [Fact]
+    public void Clear_card_walks_back_through_the_known_hand_when_it_is_on()
+    {
+        // Criterion 7: Order(true) puts Known 1 and Known 2 between You 2 and Flop 1; the walk doesn't wrap.
+        var vm = Vm(you: "As Kd", known: "Qc Qs", knownOn: true, selected: ViewModel.Flop1);
+        var k2 = Click(vm, HitKind.ClearCard);
+        Assert.Null(k2.Slots[ViewModel.Known2]);
+        Assert.Equal(ViewModel.Known2, k2.SelectedSlot);
+        var k1 = Click(k2, HitKind.ClearCard);
+        Assert.Null(k1.Slots[ViewModel.Known1]);
+        Assert.Equal(ViewModel.Known1, k1.SelectedSlot);
+        var y2 = Click(k1, HitKind.ClearCard);
+        Assert.Null(y2.Slots[ViewModel.You2]);
+        Assert.Equal(ViewModel.You2, y2.SelectedSlot);
+        Assert.Equal(C("As"), y2.Slots[ViewModel.You1]);
+
+        // No wrap: with You 1 selected and empty, a card further on doesn't count.
+        var noWrap = Vm(you: "- Kd", board: "2c 3c 4c", selected: ViewModel.You1);
+        Assert.Equal(-1, InputController.ClearCardTarget(noWrap));
+        Assert.Same(noWrap, Click(noWrap, HitKind.ClearCard));
+
+        // Known slots off: the walk skips them.
+        var off = Vm(you: "As Kd", known: "Qc Qs", knownOn: false, selected: ViewModel.Flop1);
+        Assert.Equal(ViewModel.You2, InputController.ClearCardTarget(off));
+    }
+
+    [Fact]
+    public void Bksp_with_typed_text_deletes_one_character_and_clears_no_card()
+    {
+        // Criterion 8.
+        var vm = InputController.Type(Vm(you: "As Kd", board: "2c 3c 4c", selected: ViewModel.Flop2), "10", Now);
+        Assert.Equal("10", vm.TypedBuffer);
+        var after = Key(vm, InputKey.Backspace);
+        Assert.Equal("1", after.TypedBuffer);
+        AssertSameSlots(vm, after);
+        Assert.Equal(ViewModel.Flop2, after.SelectedSlot);
+    }
+
+    [Fact]
+    public void Clear_board_empties_the_board_selects_Flop1_and_leaves_the_rest_by_button_and_by_Ctrl_Bksp()
+    {
+        // Criterion 9.
+        var vm = Vm(you: "As Kd", known: "Qc Qs", board: "2c 3c 4c 5c 6c", knownOn: true, partner: true, opponents: 3,
+            selected: ViewModel.You2) with { OpponentRange = Tight, BluffPercent = 40 };
+        var typing = vm with { TypedBuffer = "K", EntrySeparatorPending = true };
+        foreach (var after in new[] { Click(vm, HitKind.ClearBoard), Key(typing, InputKey.CtrlBackspace) })
+        {
+            for (int i = ViewModel.Flop1; i <= ViewModel.River; i++)
+            {
+                Assert.Null(after.Slots[i]);
+            }
+
+            Assert.Equal(C("As"), after.Slots[ViewModel.You1]);
+            Assert.Equal(C("Kd"), after.Slots[ViewModel.You2]);
+            Assert.Equal(C("Qc"), after.Slots[ViewModel.Known1]);
+            Assert.Equal(C("Qs"), after.Slots[ViewModel.Known2]);
+            Assert.Equal(ViewModel.Flop1, after.SelectedSlot);
+            Assert.True(after.KnownOn);
+            Assert.True(after.WithPartner);
+            Assert.Equal(3, after.Opponents);
+            Assert.Same(Tight, after.OpponentRange);
+            Assert.Equal(40, after.BluffPercent);
+            Assert.Equal("", after.TypedBuffer);
+            Assert.False(after.EntrySeparatorPending);
+        }
     }
 
     [Fact]
     public void Clear_all_empties_every_slot_and_selects_You1_by_button_and_by_Shift_Bksp()
     {
-        var vm = Vm(you: "As Kd", known: "Qc Qs", board: "2c 3c 4c 5c 6c", knownOn: true, selected: ViewModel.River);
+        // Criterion 10.
+        var vm = Vm(you: "As Kd", known: "Qc Qs", board: "2c 3c 4c 5c 6c", knownOn: true, selected: ViewModel.River)
+            with { TypedBuffer = "K" };
         foreach (var after in new[] { Click(vm, HitKind.ClearAll), Key(vm, InputKey.ShiftBackspace) })
         {
             Assert.All(after.Slots, s => Assert.Null(s));
             Assert.Equal(ViewModel.You1, after.SelectedSlot);
             Assert.True(after.KnownOn);
         }
+
+        Assert.Equal("", Key(vm, InputKey.ShiftBackspace).TypedBuffer);
+    }
+
+    [Fact]
+    public void Disabled_clear_buttons_change_nothing_and_keep_the_instance()
+    {
+        // Criterion 11: Card with no card at or before the selection, Board with an empty board, All with no card.
+        var empty = MockStates.Deal('a');
+        Assert.False(InputController.CanClear(empty, ClearButton.Card));
+        Assert.False(InputController.CanClear(empty, ClearButton.Board));
+        Assert.False(InputController.CanClear(empty, ClearButton.All));
+        Assert.Same(empty, Click(empty, HitKind.ClearCard));
+        Assert.Same(empty, Click(empty, HitKind.ClearBoard));
+        Assert.Same(empty, Click(empty, HitKind.ClearAll));
+        Assert.Same(empty, Key(empty, InputKey.Backspace));
+
+        var b = MockStates.Deal('b'); // You As Ah, empty board
+        Assert.True(InputController.CanClear(b, ClearButton.Card));
+        Assert.False(InputController.CanClear(b, ClearButton.Board));
+        Assert.True(InputController.CanClear(b, ClearButton.All));
+        Assert.Same(b, Click(b, HitKind.ClearBoard));
+        var ctrl = Key(b, InputKey.CtrlBackspace);
+        AssertSameSlots(b, ctrl);
+        Assert.Equal(ViewModel.Flop1, ctrl.SelectedSlot);
+
+        // A disabled click still clears the entry error, as every click does, but touches no slot.
+        var error = InputController.Type(b, "zz", Now);
+        var afterError = Click(error, HitKind.ClearBoard);
+        Assert.Null(afterError.EntryError);
+        AssertSameSlots(b, afterError);
+        Assert.Equal(ClearButton.None, afterError.PressedClear);
+
+        Assert.Empty(InputController.ClearedSlots(empty, ClearButton.All));
+        Assert.Empty(InputController.ClearedSlots(b, ClearButton.Board));
+        Assert.Equal(new[] { ViewModel.You2 }, InputController.ClearedSlots(b, ClearButton.Card).ToArray());
+        Assert.Equal(new[] { ViewModel.You1, ViewModel.You2 }, InputController.ClearedSlots(b, ClearButton.All).ToArray());
+        var c = MockStates.Deal('c');
+        Assert.Equal(new[] { 4, 5, 6, 7, 8 }, InputController.ClearedSlots(c, ClearButton.Board).ToArray());
+    }
+
+    [Fact]
+    public void Hover_tracks_enabled_clear_buttons_only()
+    {
+        var b = MockStates.Deal('b');
+        var overCard = InputController.Hover(b, new HitTarget(HitKind.ClearCard));
+        Assert.Equal(ClearButton.Card, overCard.HoverClear);
+        Assert.Same(overCard, InputController.Hover(overCard, new HitTarget(HitKind.ClearCard)));
+        Assert.Equal(ClearButton.All, InputController.Hover(b, new HitTarget(HitKind.ClearAll)).HoverClear);
+
+        // Board is disabled in state b: hovering it changes nothing.
+        Assert.Same(b, InputController.Hover(b, new HitTarget(HitKind.ClearBoard)));
+        Assert.Equal(ClearButton.None, InputController.Hover(overCard, new HitTarget(HitKind.ClearBoard)).HoverClear);
+
+        // Moving off restores it.
+        Assert.Equal(ClearButton.None, InputController.Hover(overCard, HitTarget.None).HoverClear);
+        Assert.Equal(ClearButton.None, InputController.Hover(overCard, new HitTarget(HitKind.Slot, ViewModel.You1)).HoverClear);
+
+        var c = MockStates.Deal('c');
+        Assert.Equal(ClearButton.Board, InputController.Hover(c, new HitTarget(HitKind.ClearBoard)).HoverClear);
+    }
+
+    [Fact]
+    public void Click_on_an_enabled_clear_button_holds_it_until_release()
+    {
+        var c = MockStates.Deal('c');
+        foreach (var (kind, button) in new[] { (HitKind.ClearCard, ClearButton.Card), (HitKind.ClearBoard, ClearButton.Board), (HitKind.ClearAll, ClearButton.All) })
+        {
+            var down = Click(c, kind);
+            Assert.Equal(button, down.PressedClear);
+            var up = InputController.Release(down);
+            Assert.Equal(ClearButton.None, up.PressedClear);
+            Assert.Same(up, InputController.Release(up));
+        }
+
+        // Other clicks don't hold a clear button.
+        Assert.Equal(ClearButton.None, Click(c, HitKind.Slot, ViewModel.Flop1).PressedClear);
     }
 
     [Fact]
