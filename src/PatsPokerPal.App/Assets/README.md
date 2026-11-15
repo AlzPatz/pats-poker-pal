@@ -13,7 +13,7 @@ Assets/
 
 ## Fonts
 
-All fonts use AngelCode BMFont text format, the only format Yak2D 1.2.3 reads (`Yak2D.Font/SubFontGenerator.cs`). Each page is white RGBA with coverage in alpha, so `DrawString`'s colour tints it. Each glyph has a 1 px transparent border and offsets that allow for it (`padding=1,1,1,1`). Every subfont has a single page, between 128×128 and 1024×1024. Scales up to ×3 cover the laptop's default window (scale 2.16), maximised (2.53) and fullscreen (2.7) without upscaling text.
+All fonts use AngelCode BMFont text format, the only format Yak2D 1.3.0 reads (`Yak2D.Font/SubFontGenerator.cs`). Each page is white RGBA with coverage in alpha, so `DrawString`'s colour tints it. Each glyph has a 1 px transparent border and offsets that allow for it (`padding=1,1,1,1`). Every subfont has a single page, between 128×128 and 1024×1024. Scales up to ×3 cover the laptop's default window (scale 2.16), maximised (2.53) and fullscreen (2.7) without upscaling text.
 
 | LoadFont name | face | weight | style-guide / mock sizes | baked sizes (×1, ×1.5, ×2, ×2.5, ×3, rounded half up) |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ The size lists are the style guide's Type table plus what the mock's CSS actuall
 - At ×1 and ×2 the bake is exact. At 1.5 it's exact or rounds by ½ px. Scales in between are downsampled from the next bake up.
 - Page textures load with mipmaps (`CreateFontTextureFromFile`, anisotropic sampler).
 
-**Things the app has to do itself** (Yak2D 1.2.3 can't):
+**Things the app has to do itself** (Yak2D 1.3.0 can't):
 - **Letter spacing.** Caps labels use +0.08em (`.cats th` +0.06em), and the headline equity and card ranks use −0.02em. `DrawString` has no tracking, so draw these per character, adding `tracking × size` after each `xadvance` (`verify.py`'s `draw_text` does exactly that).
 - **Uppercase.** Caps labels are uppercased in code (`"YOU"`).
 - **Missing characters.** These draw as `?`.

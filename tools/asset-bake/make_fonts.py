@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Bake Pat's Poker Pal's UI fonts as AngelCode BMFont text files (.fnt + PNG pages)
-in the exact shape Yak2D 1.2.3's font loader reads (see Yak2D.Font/SubFontGenerator.cs).
+in the exact shape Yak2D 1.3.0's font loader reads (see Yak2D.Font/SubFontGenerator.cs).
 
 Usage: python3 make_fonts.py <out-dir>      (writes <out-dir>/Fonts/*)
 

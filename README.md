@@ -5,7 +5,7 @@ number of random opponents and the board, and it shows your equity, win/tie/lose
 hand-category odds by the river. It is a modern rewrite of a 2009 WinForms app (kept read-only in `legacy/`).
 
 - `src/PatsPokerPal.Engine`: the odds engine (hand ranking, exact enumeration and Monte Carlo).
-- `src/PatsPokerPal.App`: the desktop app on [Yak2D](https://www.nuget.org/packages/Yak2D) 1.2.3, drawing the
+- `src/PatsPokerPal.App`: the desktop app on [Yak2D](https://www.nuget.org/packages/Yak2D) 1.3.0, drawing the
   approved mock (`docs/ui-mock/`) in a 1280×800 virtual space scaled uniformly to the window (minimum 1152×720).
   Pick cards with the mouse or by typing, switch the known hand and partner mode, set the opponents, and the odds
   run live, restarting by themselves whenever the deal changes.

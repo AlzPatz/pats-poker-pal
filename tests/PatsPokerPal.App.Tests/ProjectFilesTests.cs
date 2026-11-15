@@ -38,7 +38,7 @@ public class ProjectFilesTests
             .Select(e => $"{e.Attribute("Include")?.Value}={e.Attribute("Version")?.Value}")
             .OrderBy(s => s, StringComparer.Ordinal)
             .ToArray();
-        Assert.Equal("Silk.NET.SDL=2.23.0|Yak2D=1.2.3", string.Join("|", packages));
+        Assert.Equal("Silk.NET.SDL=2.23.0|Yak2D=1.3.0", string.Join("|", packages));
 
         var projects = doc.Descendants("ProjectReference").Select(e => e.Attribute("Include")?.Value ?? "").ToList();
         Assert.Single(projects);
@@ -55,14 +55,14 @@ public class ProjectFilesTests
     }
 
     [Fact]
-    public void Yak2D_resolves_to_1_2_3_in_the_restore_output()
+    public void Yak2D_resolves_to_1_3_0_in_the_restore_output()
     {
         string assets = Path.Combine(RepoPaths.AppProject, "obj", "project.assets.json");
         Assert.True(File.Exists(assets), "Restore the solution first: " + assets);
         using var doc = JsonDocument.Parse(File.ReadAllText(assets));
         var libraries = doc.RootElement.GetProperty("libraries").EnumerateObject().Select(p => p.Name).ToList();
-        Assert.Contains("Yak2D/1.2.3", libraries);
-        Assert.DoesNotContain(libraries, l => l.StartsWith("Yak2D/", StringComparison.Ordinal) && l != "Yak2D/1.2.3");
+        Assert.Contains("Yak2D/1.3.0", libraries);
+        Assert.DoesNotContain(libraries, l => l.StartsWith("Yak2D/", StringComparison.Ordinal) && l != "Yak2D/1.3.0");
         Assert.Contains(libraries, l => l == "Silk.NET.SDL/2.23.0");
     }
 

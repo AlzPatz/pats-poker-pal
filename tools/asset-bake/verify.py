@@ -3,7 +3,7 @@
 
 Usage: python3 verify.py <assets-dir> <mock-dir> <out-dir>
 
-1. Parses every Fonts/*.fnt the way Yak2D 1.2.3 does (a line-for-line port of
+1. Parses every Fonts/*.fnt the way Yak2D 1.3.0 does (a line-for-line port of
    Yak2D.Font/SubFontGenerator.cs + SubFontTools.cs + FontLoader/FontManager's file matching)
    and fails on anything Yak2D would reject or warn about.
 2. Writes preview-text.png: sample UI strings drawn from the atlases with Yak2D's text layout
