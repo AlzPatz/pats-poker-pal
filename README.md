@@ -1,5 +1,9 @@
 # Pat's Poker Pal
 
+[Legacy Code Updated: A Texas Holdem Live Odds Calculator from many moons ago. GUI updated to use yak2d for fun]
+
+AI generated talky below:
+
 A Texas Hold'em odds calculator: pick your hole cards, an optional known hand (against you, or as a partner), the
 number of random opponents and the board, and it shows your equity, win/tie/lose, the made hand and the
 hand-category odds by the river. It is a modern rewrite of a 2009 WinForms app (kept read-only in `legacy/`).
